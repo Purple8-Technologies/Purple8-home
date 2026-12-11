@@ -10,6 +10,7 @@ tags:
 - enterprise-ai
 - architecture
 - explainer
+cover: /uploads/2026/12/purple8-blog-part1-cover-0bda13.jpg
 ---
 
 *Between the AI Model and the Business | Part 1*
