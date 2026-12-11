@@ -46,8 +46,7 @@ That is where Purple8 fits.
 **AI applications** are what people see and use. *Examples: a copilot that drafts client emails, an assistant that answers policy questions, a tool that flags suspicious transactions for review.*
 
 Between the models, the data and the application sits a layer that is often underestimated: **the AI application backend.**
-![
-[INSERT DIAGRAM HERE with the Image button: Purple8_AI_Ecosystem_Visual. Alt text: Diagram of the AI ecosystem in four layers: AI applications at the top, Purple8 as the AI application backend in the middle, AI models and your data and systems side by side feeding into it, and compute infrastructure at the base.]](/uploads/2026/12/where-purple8-fits-in-the-ai-ecosystem-2f0697.jpg)
+(/uploads/2026/12/where-purple8-fits-in-the-ai-ecosystem-2f0697.jpg)
 
 *The four layers of the AI ecosystem, and where Purple8 sits.*
 
