@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
+import { OG_IMAGE, SITE_ORIGIN } from "@/lib/seo";
 import "./globals.css";
 // Canvas animation loader - ssr:false lives in a Client Component wrapper so
 // ParticleNetwork JS is never included in the initial Server Component bundle.
@@ -24,7 +25,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.purple8.ai"),  title: {
+  metadataBase: new URL(SITE_ORIGIN),
+  title: {
     default: "Purple8 - AI-Native Infrastructure",
     template: "%s | Purple8",
   },
@@ -64,15 +66,7 @@ export const metadata: Metadata = {
     siteName: "Purple8",
     type: "website",
     locale: "en_US",
-    images: [
-      {
-        url: "https://www.purple8.ai/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        type: "image/png",
-        alt: "Purple8 - Your entire backend. One process.",
-      },
-    ],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
@@ -80,7 +74,7 @@ export const metadata: Metadata = {
     description:
       "Unified graph + vector + document engine with Journey Engine, native MCP tools, and 70-format document intelligence.",
     creator: "@purple8ai",
-    images: ["https://www.purple8.ai/opengraph-image.png"],
+    images: [OG_IMAGE],
   },
   alternates: {
     canonical: "https://www.purple8.ai",

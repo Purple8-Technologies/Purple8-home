@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
+import sharp from "sharp";
 import ts from "typescript";
 
 const root = new URL("../", import.meta.url);
@@ -152,4 +153,19 @@ test("NVIDIA Inception badge and legal attribution render on homepage without pr
     homeHtml,
     /© 2025 NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and\/or registered trademarks of NVIDIA Corporation/,
   );
+});
+
+test("exported homepage and product share cards reference the same valid PNG", async () => {
+  const image = "https://www.purple8.ai/og.png";
+  for (const page of ["out/index.html", "out/products/docintel/index.html"]) {
+    const html = readFileSync(new URL(page, root), "utf8");
+    const head = html.slice(0, html.indexOf("</head>"));
+    for (const tag of ['property="og:image"', 'name="twitter:image"']) {
+      const urls = Array.from(head.matchAll(new RegExp(`<meta ${tag} content="([^"]+)"`, "g")), (match) => match[1]);
+      assert.deepEqual(urls, [image], `${page} ${tag}`);
+    }
+  }
+  const data = readFileSync(new URL("out/og.png", root));
+  const { format, width, height } = await sharp(data).metadata();
+  assert.deepEqual({ format, width, height }, { format: "png", width: 1200, height: 630 });
 });

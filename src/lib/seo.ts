@@ -6,8 +6,14 @@ import type { Metadata } from "next";
  */
 export const SITE_ORIGIN = "https://www.purple8.ai";
 
-/** Absolute, stable Open Graph image URL served as image/png (see issue #13). */
-export const OG_IMAGE_URL = `${SITE_ORIGIN}/og.png`;
+/** Shared preview image exported as a normal PNG for GitHub Pages. */
+export const OG_IMAGE = {
+  url: `${SITE_ORIGIN}/og.png`,
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: "Purple8 logo",
+};
 
 export interface PageMetaOptions {
   /** Bare page title WITHOUT the brand suffix - the layout template adds " | Purple8". */
@@ -56,13 +62,13 @@ export function pageMetadata({
       siteName: "Purple8",
       type: "website",
       locale: "en_US",
-      images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, type: "image/png" }],
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [OG_IMAGE_URL],
+      images: [OG_IMAGE],
     },
   };
 }
