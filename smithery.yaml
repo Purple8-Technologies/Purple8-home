@@ -36,6 +36,6 @@ startCommand:
         '--api-key',
         config.apiKey,
         '--profile',
-        config.profile || 'starter'
+        config.profile || 'full'
       ]
     })
