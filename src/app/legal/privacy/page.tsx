@@ -119,7 +119,9 @@ export default function PrivacyPage() {
       <ul>
         <li>
           <strong>Infrastructure providers</strong> - Amazon Web Services for
-          hosted compute, storage, and logs.
+          hosted compute, storage, and logs; GitHub Pages for static website
+          hosting; and Fly.io for the Command Center, including sandbox
+          registration and hosted account services.
         </li>
         <li>
           <strong>Payment providers</strong> - Stripe for billing and fraud
@@ -164,9 +166,12 @@ export default function PrivacyPage() {
           been claimed.
         </li>
         <li>
-          <strong>Paid hosted tenants</strong> - retained while the
-          subscription is active and then handled under the account-closure and
-          legal-retention schedule.
+          <strong>Paid hosted tenants</strong> - hosted documents and graph
+          data are retained while the subscription is active and after
+          cancellation until you delete the content or request account
+          deletion. Cancellation alone does not delete them. We may retain
+          specific records longer where required by law or subject to a legal
+          hold.
         </li>
         <li>
           <strong>Hosted security and request logs</strong> - retained for up
