@@ -83,9 +83,19 @@
   let appUrl = '';
   let claimUrl = '';
 
-  function show(id, text, ok = true) {
+  function show(id, text, ok = true, link = null) {
     const el = document.getElementById(id);
     el.textContent = text;
+    if (link) {
+      el.appendChild(document.createElement('br'));
+      const a = document.createElement('a');
+      a.href = link.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = link.label;
+      a.style.cssText = 'display:inline-block;margin-top:10px;color:#ddd6fe;font-weight:700';
+      el.appendChild(a);
+    }
     el.className = 'result ' + (ok ? 'ok' : 'error');
   }
 
@@ -119,19 +129,19 @@
       show('demo-result', `${demo.headline}\n\n${leaders}`);
       statusEl.textContent = 'Searching the graph…';
 
-      const search = await call('graph.text_search', { query_text: 'Northwind Trading', k: 5 });
+      const search = await call('graph.text_search', { q: 'Northwind Trading', k: 5 });
       const hits = (search.results || search.nodes || []).slice(0, 3);
       show('search-result', hits.length ? hits.map(h => `• ${h.node_id || h.id || JSON.stringify(h)}`).join('\n') : JSON.stringify(search).slice(0, 500));
       statusEl.textContent = 'Creating the app launch…';
 
       const app = await call('sandbox.app');
       appUrl = app.app_url;
-      show('app-result', 'Single-use app link created. It expires in 5 minutes and opens the live workspace.');
+      show('app-result', 'Single-use app link created. It expires in 5 minutes and opens the live workspace.', true, { url: appUrl, label: 'Open the live workspace' });
       statusEl.textContent = 'Creating the save link…';
 
       const save = await call('sandbox.save');
       claimUrl = save.claim_url;
-      show('save-result', 'Claim link created. A human can verify their email, keep this exact graph, and receive a developer API key.');
+      show('save-result', 'Claim link created. A human can verify their email, keep this exact graph, and receive a developer API key.', true, { url: claimUrl, label: 'Claim this sandbox' });
       statusEl.textContent = 'Done — the five-minute journey is working.';
     } catch (error) {
       statusEl.textContent = 'Demo failed';
