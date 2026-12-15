@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       title="Privacy Policy"
       subtitle="How Purple8, Inc. handles information for purple8.ai, Purple8 software, Cloud Sandbox, and MCP integrations."
       effective="December 15, 2026"
-      version="1.1"
+      version="1.2"
     >
       <blockquote>
         <strong>The short version.</strong> Purple8 has two deployment models.
@@ -119,7 +119,9 @@ export default function PrivacyPage() {
       <ul>
         <li>
           <strong>Infrastructure providers</strong> - Amazon Web Services for
-          hosted compute, storage, and logs.
+          hosted compute, storage, and logs; GitHub Pages for static website
+          hosting; and Fly.io for the Command Center, including sandbox
+          registration and hosted account services.
         </li>
         <li>
           <strong>Payment providers</strong> - Stripe for billing and fraud
@@ -158,15 +160,26 @@ export default function PrivacyPage() {
       <h2>8. Data retention timelines</h2>
       <ul>
         <li>
-          <strong>Cloud Sandbox and MCP sandboxes</strong> - deleted 30 days
-          after creation while on the free sandbox plan, including graph data
-          and associated API keys. This applies whether or not the sandbox has
-          been claimed.
+          <strong>Cloud Sandbox and MCP sandboxes</strong> - live data is
+          scheduled for deletion 30 days after creation while on the free
+          sandbox plan, including graph data and associated API keys. This
+          applies whether or not the sandbox has been claimed.
         </li>
         <li>
-          <strong>Paid hosted tenants</strong> - retained while the
-          subscription is active and then handled under the account-closure and
-          legal-retention schedule.
+          <strong>Paid hosted tenants</strong> - hosted documents and graph
+          data are retained while the subscription is active and after
+          cancellation until you delete the content or request account
+          deletion. Cancellation alone does not delete them. We may retain
+          specific records longer where required by law or subject to a legal
+          hold.
+        </li>
+        <li>
+          <strong>Hosted backups</strong> - encrypted daily snapshots are
+          retained for 14 days for disaster recovery. After data is deleted
+          from live storage, residual copies remain only in snapshots already
+          created and age out within 14 days. As a result, free sandbox data is
+          normally removed from live storage within 30 days and from backups
+          within 44 days of creation.
         </li>
         <li>
           <strong>Hosted security and request logs</strong> - retained for up
