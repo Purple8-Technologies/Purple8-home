@@ -59,7 +59,7 @@ export const GRAPH_TIERS: GraphTier[] = [
     agents: null,
     family: "free",
     tagline:
-      "Evaluate Purple8 AI Engine immediately in the Cloud Sandbox (or locally via Docker up to 50K nodes) - all 176 MCP tools, unlimited MCP agent connections, LPG + RDF + Vector + Tables + Journey workflows.",
+      "Evaluate Purple8 AI Engine immediately in the Cloud Sandbox (or locally via Docker up to 50K nodes) - all 194 MCP tools, unlimited MCP agent connections, LPG + RDF + Vector + Tables + Journey workflows.",
     cta: "Try Cloud Sandbox",
   },
   {

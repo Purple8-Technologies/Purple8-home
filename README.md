@@ -1,5 +1,20 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Hosted MCP servers
+
+Purple8 publishes two hosted MCP servers. The tool counts below track the
+product repositories' `main` branches; a live deployment can run a different
+build, so its MCP `tools/list` response is authoritative.
+
+| Server | Streamable HTTP endpoint | MCP tools | Source |
+|---|---|---|---|
+| **Purple8 Hyper Graph / AI Engine (v1.0.5)** | `https://core.purple8.ai/mcp` | 194 across 22 namespaces | [Server manifest](https://github.com/Purple8-Technologies/Purple8-home/blob/main/server.json) · [Discovery manifest](https://github.com/Purple8-Technologies/Purple8-home/blob/main/public/.well-known/mcp.json) |
+| **Purple8 DocIntel (v0.12.7)** | `https://docintel.purple8.ai/mcp` | 13 | [DocIntel changelog](https://github.com/Purple8-Technologies/Purple8-DocIntel/blob/main/CHANGELOG.md) · [Hosted service](https://github.com/Purple8-Technologies/Purple8-home/blob/main/README.md#unified-docintel-workspace) |
+
+Both also expose a legacy SSE endpoint at `/mcp/sse`. Hyper Graph accepts
+`X-API-Key`, OAuth 2.1, or `Authorization: Bearer`; DocIntel accepts
+`X-API-Key` or `Authorization: Bearer`.
+
 ## Getting Started
 
 DocIntel Cloud pricing for new subscriptions is $100/month including 10,000
@@ -90,9 +105,6 @@ vs hosted CTAs. CI and the Pages build run these checks before publishing.
 For local browser checks, serve `out/` with an existing static server rather than
 `next start`. A successful local build does not deploy the website or complete a
 Stripe transaction.
-
-Open Graph and X link previews use `/og.png`, generated from the Purple8 logo
-at build time. Keep the `.png` extension so GitHub Pages serves it as `image/png`.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 

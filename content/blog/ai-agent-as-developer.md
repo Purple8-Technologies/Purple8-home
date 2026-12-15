@@ -20,7 +20,7 @@ We did not write a single line of application code. This is what happened.
 ## Why this is even possible
 
 Most databases expose a query interface. Most workflow engines expose an API.
-Purple8 exposes **170+ MCP tools (176 across 19 namespaces)** - `graph.*`, `journey.*`, `rag.*`, `data.*`,
+Purple8 exposes **170+ MCP tools (194 across 22 namespaces)** - `graph.*`, `journey.*`, `rag.*`, `data.*`,
 `schema.*`, `memory.*` - that map directly to backend operations. An AI agent with access
 to those tools can design a schema, build a workflow, ingest documents, and
 start handling requests, all through natural language.

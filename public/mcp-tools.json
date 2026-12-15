@@ -1,32 +1,33 @@
 {
   "name": "purple8-hyper-graph",
-  "version": "0.72.0",
-  "tool_count": 176,
-  "namespace_count": 19,
+  "version": "1.0.5",
+  "tool_count": 194,
+  "namespace_count": 22,
+  "default_profile": "full",
   "profiles": [
     {
       "id": "starter",
-      "name": "Starter (Core 28)",
-      "description": "Focused 28-tool starter belt for Claude Desktop, Cursor, Copilot, and rapid app building: Schema modeling, Unified LPG + RDF graph CRUD/queries, hybrid search, structured table & Markdown commit, and Journey workflows + HITL.",
-      "tool_count": 28
+      "name": "Starter (Task-aware 35, optional)",
+      "description": "Optional focused 35-tool starter belt for task-based app building: project discovery and lifecycle, bounded tests, schema modeling, Unified LPG + RDF graph operations, ingestion, retrieval, and Journey workflows.",
+      "tool_count": 35
     },
     {
       "id": "builder",
-      "name": "App Builder (117 tools)",
+      "name": "App Builder",
       "description": "Full application-building toolbelt for Cursor, Claude Code, and Copilot: all Starter tools plus schema modeling, structured tables, memory, model routing, webhooks, scheduled triggers, feedback loops, and tool federation.",
-      "tool_count": 117
+      "tool_count": 128
     },
     {
       "id": "ops",
       "name": "Operations & Governance (37 tools)",
       "description": "Operational monitoring, SLA alerts, HITL approvals, Sentinel findings, guardrails, and audit/retention compliance.",
-      "tool_count": 37
+      "tool_count": 39
     },
     {
       "id": "full",
-      "name": "Full Platform (All 176 tools)",
-      "description": "Complete 176-tool manifest across all 19 namespaces, including AEC/BIM engineering, SOC, SuperGraph, quantum optimization, evolutionary search, Sentinel, and system administration.",
-      "tool_count": 176
+      "name": "Full Platform (all tools)",
+      "description": "Complete tool manifest across every namespace, including project lifecycle, AEC/BIM engineering, SOC, SuperGraph, quantum optimization, evolutionary search, Sentinel, and system administration.",
+      "tool_count": 194
     }
   ],
   "tools": [
@@ -42,10 +43,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "question"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -57,7 +54,11 @@
         "required": [
           "question"
         ]
-      }
+      },
+      "required_params": [
+        "question"
+      ],
+      "optional_params": []
     },
     {
       "name": "rag.graph_query",
@@ -71,18 +72,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "question"
-      ],
-      "optional_params": [
-        "max_hops",
-        "seed_k",
-        "max_nodes",
-        "write_inferred",
-        "label_filter",
-        "max_tokens",
-        "temperature"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -131,7 +120,19 @@
         "required": [
           "question"
         ]
-      }
+      },
+      "required_params": [
+        "question"
+      ],
+      "optional_params": [
+        "label_filter",
+        "max_hops",
+        "max_nodes",
+        "max_tokens",
+        "seed_k",
+        "temperature",
+        "write_inferred"
+      ]
     },
     {
       "name": "rag.hybrid_query",
@@ -145,23 +146,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "question"
-      ],
-      "optional_params": [
-        "mode",
-        "fusion_alpha",
-        "max_hops",
-        "seed_k",
-        "max_nodes",
-        "write_inferred",
-        "vector_expansion",
-        "semantic_path_scoring",
-        "label_filter",
-        "max_tokens",
-        "temperature",
-        "collection_profile"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -238,7 +222,24 @@
         "required": [
           "question"
         ]
-      }
+      },
+      "required_params": [
+        "question"
+      ],
+      "optional_params": [
+        "collection_profile",
+        "fusion_alpha",
+        "label_filter",
+        "max_hops",
+        "max_nodes",
+        "max_tokens",
+        "mode",
+        "seed_k",
+        "semantic_path_scoring",
+        "temperature",
+        "vector_expansion",
+        "write_inferred"
+      ]
     },
     {
       "name": "rag.profile_collection",
@@ -252,10 +253,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "label_filter"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -268,7 +265,11 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "label_filter"
+      ]
     },
     {
       "name": "rag.tune_collection",
@@ -282,14 +283,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "eval_set"
-      ],
-      "optional_params": [
-        "label_filter",
-        "max_iterations",
-        "save_as"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -334,7 +327,15 @@
         "required": [
           "eval_set"
         ]
-      }
+      },
+      "required_params": [
+        "eval_set"
+      ],
+      "optional_params": [
+        "label_filter",
+        "max_iterations",
+        "save_as"
+      ]
     },
     {
       "name": "graph.query",
@@ -348,12 +349,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "cypher"
-      ],
-      "optional_params": [
-        "parameters"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -370,7 +365,13 @@
         "required": [
           "cypher"
         ]
-      }
+      },
+      "required_params": [
+        "cypher"
+      ],
+      "optional_params": [
+        "parameters"
+      ]
     },
     {
       "name": "graph.vector_search",
@@ -384,13 +385,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "query_text"
-      ],
-      "optional_params": [
-        "label",
-        "k"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -411,7 +405,14 @@
         "required": [
           "query_text"
         ]
-      }
+      },
+      "required_params": [
+        "query_text"
+      ],
+      "optional_params": [
+        "k",
+        "label"
+      ]
     },
     {
       "name": "graph.hybrid_search",
@@ -425,13 +426,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "query_text"
-      ],
-      "optional_params": [
-        "label",
-        "k"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -452,7 +446,14 @@
         "required": [
           "query_text"
         ]
-      }
+      },
+      "required_params": [
+        "query_text"
+      ],
+      "optional_params": [
+        "k",
+        "label"
+      ]
     },
     {
       "name": "graph.traverse",
@@ -466,14 +467,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "node_id"
-      ],
-      "optional_params": [
-        "depth",
-        "edge_type",
-        "direction"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -504,7 +497,15 @@
         "required": [
           "node_id"
         ]
-      }
+      },
+      "required_params": [
+        "node_id"
+      ],
+      "optional_params": [
+        "depth",
+        "direction",
+        "edge_type"
+      ]
     },
     {
       "name": "graph.add_node",
@@ -517,16 +518,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "node_id"
-      ],
-      "optional_params": [
-        "type",
-        "label",
-        "node_type",
-        "labels",
-        "properties"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -562,7 +553,17 @@
         "required": [
           "node_id"
         ]
-      }
+      },
+      "required_params": [
+        "node_id"
+      ],
+      "optional_params": [
+        "label",
+        "labels",
+        "node_type",
+        "properties",
+        "type"
+      ]
     },
     {
       "name": "graph.add_edge",
@@ -575,16 +576,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "source_id",
-        "target_id",
-        "edge_type"
-      ],
-      "optional_params": [
-        "edge_id",
-        "properties",
-        "weight"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -620,7 +611,17 @@
           "target_id",
           "edge_type"
         ]
-      }
+      },
+      "required_params": [
+        "edge_type",
+        "source_id",
+        "target_id"
+      ],
+      "optional_params": [
+        "edge_id",
+        "properties",
+        "weight"
+      ]
     },
     {
       "name": "graph.update_node",
@@ -633,13 +634,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "node_id"
-      ],
-      "optional_params": [
-        "properties",
-        "labels"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -657,12 +651,25 @@
               "type": "string"
             },
             "description": "Replacement label set (replaces all existing labels when provided)."
+          },
+          "if_version": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optimistic precondition: fail with 409 unless the node's current __version equals this value (AG-4)."
           }
         },
         "required": [
           "node_id"
         ]
-      }
+      },
+      "required_params": [
+        "node_id"
+      ],
+      "optional_params": [
+        "if_version",
+        "labels",
+        "properties"
+      ]
     },
     {
       "name": "graph.get_node",
@@ -676,10 +683,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "node_id"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -691,7 +694,11 @@
         "required": [
           "node_id"
         ]
-      }
+      },
+      "required_params": [
+        "node_id"
+      ],
+      "optional_params": []
     },
     {
       "name": "graph.pagerank",
@@ -705,11 +712,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "label",
-        "top_k"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -724,7 +726,12 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "label",
+        "top_k"
+      ]
     },
     {
       "name": "graph.communities",
@@ -738,10 +745,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "label"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -751,7 +754,11 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "label"
+      ]
     },
     {
       "name": "data.ingest_text",
@@ -764,17 +771,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "text",
-        "source_name"
-      ],
-      "optional_params": [
-        "profile_hint",
-        "auto_commit",
-        "job_id",
-        "wait_seconds",
-        "file_ref"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -797,6 +793,10 @@
               "general"
             ],
             "description": "Extraction profile; omit for auto-detection."
+          },
+          "dedupe_scope": {
+            "type": "string",
+            "description": "AG-6 content-addressed idempotent ingest: the same content in this scope is extracted and indexed only once \u2014 repeats return duplicate_of_existing without re-running DocIntel."
           },
           "auto_commit": {
             "type": "boolean",
@@ -823,7 +823,19 @@
           "text",
           "source_name"
         ]
-      }
+      },
+      "required_params": [
+        "source_name",
+        "text"
+      ],
+      "optional_params": [
+        "auto_commit",
+        "dedupe_scope",
+        "file_ref",
+        "job_id",
+        "profile_hint",
+        "wait_seconds"
+      ]
     },
     {
       "name": "data.commit",
@@ -836,41 +848,14 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "entities",
-        "relationships"
-      ],
-      "optional_params": [
-        "identity_policy",
-        "source_name",
-        "metadata",
-        "doc_type",
-        "chunking_hint",
-        "section_boundaries",
-        "suggested_embedding_model",
-        "markdown",
-        "markdown_sections",
-        "tables",
-        "pages",
-        "links",
-        "file_ref",
-        "file_bytes_b64",
-        "context",
-        "session_id",
-        "build_similarity_edges",
-        "similarity_threshold",
-        "similarity_k",
-        "file_id",
-        "raw_text",
-        "upsert",
-        "update_entities"
-      ],
       "inputSchema": {
         "$defs": {
           "CommitPage": {
             "description": "A page/slide/sheet as a ``[char_start, char_end)`` range of ``markdown``.",
             "properties": {
               "page_number": {
+                "maximum": 18446744073709551615,
+                "minimum": 1,
                 "title": "Page Number",
                 "type": "integer"
               },
@@ -1231,6 +1216,33 @@
             "title": "Relationships",
             "type": "array"
           },
+          "dedupe_scope": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Dedupe Scope"
+          },
+          "dedupe_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Dedupe Sha256"
+          },
           "identity_policy": {
             "default": "trust_ids",
             "description": "review_conflicts rejects conflicting names/types/identifiers and cross-document name-only matches before writes. Supply matching stable identifiers, same-source provenance, or explicit link_existing confirmation. trust_ids preserves caller-managed ID semantics. Explicit identifier evidence is checked in either mode.",
@@ -1454,7 +1466,38 @@
         ],
         "title": "CommitRequest",
         "type": "object"
-      }
+      },
+      "required_params": [
+        "entities",
+        "relationships"
+      ],
+      "optional_params": [
+        "build_similarity_edges",
+        "chunking_hint",
+        "context",
+        "dedupe_scope",
+        "dedupe_sha256",
+        "doc_type",
+        "file_bytes_b64",
+        "file_id",
+        "file_ref",
+        "identity_policy",
+        "links",
+        "markdown",
+        "markdown_sections",
+        "metadata",
+        "pages",
+        "raw_text",
+        "section_boundaries",
+        "session_id",
+        "similarity_k",
+        "similarity_threshold",
+        "source_name",
+        "suggested_embedding_model",
+        "tables",
+        "update_entities",
+        "upsert"
+      ]
     },
     {
       "name": "data.replace_file",
@@ -1467,15 +1510,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "file_id",
-        "url"
-      ],
-      "optional_params": [
-        "re_extract",
-        "intent",
-        "base_version"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1529,12 +1563,21 @@
             }
           }
         ]
-      }
+      },
+      "required_params": [
+        "file_id",
+        "url"
+      ],
+      "optional_params": [
+        "base_version",
+        "intent",
+        "re_extract"
+      ]
     },
     {
       "name": "data.patch_file_properties",
       "namespace": "data",
-      "description": "Update mutable metadata on a File node without touching the stored blob or bumping the version number. Fields: filename, description, tags (list of strings), classification. Only the supplied fields are updated; omitted fields are left unchanged. Requires editor role.",
+      "description": "Replace supplied file metadata values (filename, description, tags, or classification) in place. Omitted fields are unchanged. This does not modify the file bytes or create a new version. File version history does not record these edits. Requires node:create permission and write access to the file.",
       "required_roles": [
         "admin",
         "contributor",
@@ -1542,15 +1585,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "file_id"
-      ],
-      "optional_params": [
-        "filename",
-        "description",
-        "tags",
-        "classification"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1581,7 +1615,16 @@
         "required": [
           "file_id"
         ]
-      }
+      },
+      "required_params": [
+        "file_id"
+      ],
+      "optional_params": [
+        "classification",
+        "description",
+        "filename",
+        "tags"
+      ]
     },
     {
       "name": "data.list_file_versions",
@@ -1595,10 +1638,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "file_id"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1610,7 +1649,11 @@
         "required": [
           "file_id"
         ]
-      }
+      },
+      "required_params": [
+        "file_id"
+      ],
+      "optional_params": []
     },
     {
       "name": "data.get_table",
@@ -1624,10 +1667,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "table_id"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1638,7 +1677,11 @@
         "required": [
           "table_id"
         ]
-      }
+      },
+      "required_params": [
+        "table_id"
+      ],
+      "optional_params": []
     },
     {
       "name": "data.link_table_rows",
@@ -1651,13 +1694,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "table_id",
-        "rules"
-      ],
-      "optional_params": [
-        "replace"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1715,7 +1751,14 @@
           "table_id",
           "rules"
         ]
-      }
+      },
+      "required_params": [
+        "rules",
+        "table_id"
+      ],
+      "optional_params": [
+        "replace"
+      ]
     },
     {
       "name": "data.index_table_columns",
@@ -1728,11 +1771,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "table_id",
-        "columns"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1750,7 +1788,12 @@
           "table_id",
           "columns"
         ]
-      }
+      },
+      "required_params": [
+        "columns",
+        "table_id"
+      ],
+      "optional_params": []
     },
     {
       "name": "data.query_table_rows",
@@ -1764,13 +1807,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "table_id"
-      ],
-      "optional_params": [
-        "where",
-        "limit"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1790,7 +1826,14 @@
         "required": [
           "table_id"
         ]
-      }
+      },
+      "required_params": [
+        "table_id"
+      ],
+      "optional_params": [
+        "limit",
+        "where"
+      ]
     },
     {
       "name": "journey.start",
@@ -1803,11 +1846,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "journey_type",
-        "entity_id"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1824,7 +1862,12 @@
           "journey_type",
           "entity_id"
         ]
-      }
+      },
+      "required_params": [
+        "entity_id",
+        "journey_type"
+      ],
+      "optional_params": []
     },
     {
       "name": "journey.advance",
@@ -1837,13 +1880,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "instance_id",
-        "to_stage"
-      ],
-      "optional_params": [
-        "notes"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1864,7 +1900,14 @@
           "instance_id",
           "to_stage"
         ]
-      }
+      },
+      "required_params": [
+        "instance_id",
+        "to_stage"
+      ],
+      "optional_params": [
+        "notes"
+      ]
     },
     {
       "name": "journey.status",
@@ -1878,10 +1921,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "instance_id"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1893,26 +1932,21 @@
         "required": [
           "instance_id"
         ]
-      }
+      },
+      "required_params": [
+        "instance_id"
+      ],
+      "optional_params": []
     },
     {
       "name": "journey.define",
       "namespace": "journey",
-      "description": "Define a new journey type (workflow template) with ordered stages, owner systems, and per-stage SLA policies.  Once defined, instances can be started with journey.start.  Call this first when building any new workflow \u2014 the agent can define the entire process in one call.  Use overwrite=true to update an existing definition. Requires journey:admin permission (admin or super_admin by default). Use operation=configure_ai with ai_enabled to persistently enable/disable this tenant's advisor. Generation uses tenant LLM settings; delivery is currently best-effort.",
+      "description": "Create a journey type (workflow template) with ordered stages, owner systems, and per-stage SLA policies. With overwrite=true, replace the existing definition for the same journey type. With operation=configure_ai, persistently enable or disable the tenant's AI advisor via ai_enabled. This setting controls automatic LLM calls using the tenant's model settings; configuration itself does not run the advisor. Requires journey:admin permission.",
       "required_roles": [
         "admin",
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "operation",
-        "ai_enabled",
-        "journey_type",
-        "description",
-        "stages",
-        "overwrite"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2088,7 +2122,16 @@
             ]
           }
         ]
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "ai_enabled",
+        "description",
+        "journey_type",
+        "operation",
+        "overwrite",
+        "stages"
+      ]
     },
     {
       "name": "journey.list",
@@ -2102,14 +2145,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "journey_type",
-        "entity_id",
-        "status",
-        "list_types",
-        "runtime_status"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2143,7 +2178,15 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "entity_id",
+        "journey_type",
+        "list_types",
+        "runtime_status",
+        "status"
+      ]
     },
     {
       "name": "journey.sla_alerts",
@@ -2157,18 +2200,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "journey_type",
-        "operation",
-        "instance_id",
-        "event_id",
-        "notes",
-        "reason",
-        "expected_stage_entered_at",
-        "limit",
-        "offset"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2279,12 +2310,24 @@
             }
           }
         ]
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "event_id",
+        "expected_stage_entered_at",
+        "instance_id",
+        "journey_type",
+        "limit",
+        "notes",
+        "offset",
+        "operation",
+        "reason"
+      ]
     },
     {
       "name": "journey.list_hitl",
       "namespace": "journey",
-      "description": "List pending Human-In-The-Loop (HITL) tasks \u2014 decisions that require a human (or agent acting as human proxy) to approve, reject, or escalate before the journey can continue.  Returns task ID, title, assigned role, description, and the stage the journey is waiting on.  An agent can use this to surface pending decisions to the user or take autonomous action if authorised.",
+      "description": "List Human-In-The-Loop (HITL) tasks for operator review without changing them. With instance_id, list all tasks for that instance regardless of status or role. Without instance_id, list pending tasks by default and optionally filter by status or assigned role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2293,12 +2336,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "instance_id",
-        "assigned_role",
-        "status"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2308,7 +2345,7 @@
           },
           "assigned_role": {
             "type": "string",
-            "description": "Filter by role (e.g. 'compliance_officer')."
+            "description": "Filter by role only when instance_id is omitted."
           },
           "status": {
             "type": "string",
@@ -2319,16 +2356,22 @@
               "rejected",
               "expired"
             ],
-            "description": "Filter by task status.  Default: pending."
+            "description": "Filter by task status only when instance_id is omitted. Default: pending."
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "assigned_role",
+        "instance_id",
+        "status"
+      ]
     },
     {
       "name": "journey.resolve_hitl",
       "namespace": "journey",
-      "description": "Resolve a Human-In-The-Loop (HITL) task \u2014 approve, reject, or escalate it.  On approval the journey automatically advances to the next stage if advance_to_stage is set.  The decision is written to the immutable graph audit trail with the actor and timestamp.  An AI agent acting as a human proxy must set actor to the user or role it is acting on behalf of.  Requires editor role.",
+      "description": "Record an authorized operator's decision to complete, reject, or escalate a Human-In-The-Loop (HITL) task. Completion can advance the journey to advance_to_stage when supplied. Requires the caller's Journey write permission and the editor role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2336,17 +2379,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "task_id",
-        "action",
-        "actor"
-      ],
-      "optional_params": [
-        "decision",
-        "advance_to_stage",
-        "notes",
-        "new_assigned_role"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2365,7 +2397,7 @@
           },
           "actor": {
             "type": "string",
-            "description": "User or system making the decision (written to audit trail)."
+            "description": "Operator attribution for the decision; must match the assignee when one is set."
           },
           "decision": {
             "type": "string",
@@ -2391,7 +2423,18 @@
           "action",
           "actor"
         ]
-      }
+      },
+      "required_params": [
+        "action",
+        "actor",
+        "task_id"
+      ],
+      "optional_params": [
+        "advance_to_stage",
+        "decision",
+        "new_assigned_role",
+        "notes"
+      ]
     },
     {
       "name": "journey.audit",
@@ -2405,12 +2448,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "instance_id"
-      ],
-      "optional_params": [
-        "limit"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2427,7 +2464,13 @@
         "required": [
           "instance_id"
         ]
-      }
+      },
+      "required_params": [
+        "instance_id"
+      ],
+      "optional_params": [
+        "limit"
+      ]
     },
     {
       "name": "data.ingest_file",
@@ -2440,17 +2483,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "url",
-        "source_name"
-      ],
-      "optional_params": [
-        "profile_hint",
-        "auto_commit",
-        "job_id",
-        "wait_seconds",
-        "file_ref"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2473,6 +2505,10 @@
               "general"
             ],
             "description": "Extraction profile; omit for auto-detection."
+          },
+          "dedupe_scope": {
+            "type": "string",
+            "description": "AG-6 content-addressed idempotent ingest: the same content in this scope is extracted and indexed only once \u2014 repeats return duplicate_of_existing without re-running DocIntel."
           },
           "auto_commit": {
             "type": "boolean",
@@ -2499,7 +2535,19 @@
           "url",
           "source_name"
         ]
-      }
+      },
+      "required_params": [
+        "source_name",
+        "url"
+      ],
+      "optional_params": [
+        "auto_commit",
+        "dedupe_scope",
+        "file_ref",
+        "job_id",
+        "profile_hint",
+        "wait_seconds"
+      ]
     },
     {
       "name": "graph.poll_changes",
@@ -2513,12 +2561,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "since_sequence",
-        "limit",
-        "event_type"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2538,7 +2580,13 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "event_type",
+        "limit",
+        "since_sequence"
+      ]
     },
     {
       "name": "graph.wait_for_changes",
@@ -2552,13 +2600,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "since_sequence",
-        "timeout",
-        "limit",
-        "event_type"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2583,7 +2624,14 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "event_type",
+        "limit",
+        "since_sequence",
+        "timeout"
+      ]
     },
     {
       "name": "graph.auto_config",
@@ -2597,15 +2645,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "M",
-        "ef_construction",
-        "segment_size",
-        "batch_size",
-        "max_hot_segments",
-        "alpha"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2644,7 +2683,16 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "M",
+        "alpha",
+        "batch_size",
+        "ef_construction",
+        "max_hot_segments",
+        "segment_size"
+      ]
     },
     {
       "name": "graph.delete_node",
@@ -2657,14 +2705,6 @@
         "super_admin"
       ],
       "human_only": true,
-      "required_params": [
-        "node_id"
-      ],
-      "optional_params": [
-        "file",
-        "erase",
-        "reason"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2686,12 +2726,145 @@
             "type": "string",
             "minLength": 10,
             "description": "Required documented reason when erase=true."
+          },
+          "if_version": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optimistic precondition: fail with 409 unless the node's current __version equals this value (AG-4)."
           }
         },
         "required": [
           "node_id"
         ]
-      }
+      },
+      "required_params": [
+        "node_id"
+      ],
+      "optional_params": [
+        "erase",
+        "file",
+        "if_version",
+        "reason"
+      ]
+    },
+    {
+      "name": "graph.acquire_lease",
+      "namespace": "graph",
+      "description": "Acquire an exclusive, TTL-bounded lease on an arbitrary key.  Use leases instead of claim nodes for single-flight work (e.g. 'only one agent processes document X').  Returns the lease with its secret token \u2014 keep it to renew or release.  The lease expires automatically after ttl_s seconds, so a crashed holder never blocks forever.  409 if another owner holds a live lease.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Lease key, e.g. 'docintel:vault:123'."
+          },
+          "owner": {
+            "type": "string",
+            "description": "Human-readable owner identity."
+          },
+          "ttl_s": {
+            "type": "number",
+            "default": 30.0,
+            "minimum": 0.1,
+            "maximum": 86400,
+            "description": "Lease lifetime in seconds."
+          }
+        },
+        "required": [
+          "key",
+          "owner"
+        ]
+      },
+      "required_params": [
+        "key",
+        "owner"
+      ],
+      "optional_params": [
+        "ttl_s"
+      ]
+    },
+    {
+      "name": "graph.renew_lease",
+      "namespace": "graph",
+      "description": "Extend a held lease before it expires.  Requires the secret token returned by graph.acquire_lease.  409 on token mismatch, 404 when the lease already expired.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Lease key."
+          },
+          "token": {
+            "type": "string",
+            "description": "Secret token from acquire."
+          },
+          "ttl_s": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 86400,
+            "description": "New lifetime in seconds; defaults to the original TTL."
+          }
+        },
+        "required": [
+          "key",
+          "token"
+        ]
+      },
+      "required_params": [
+        "key",
+        "token"
+      ],
+      "optional_params": [
+        "ttl_s"
+      ]
+    },
+    {
+      "name": "graph.release_lease",
+      "namespace": "graph",
+      "description": "Release a held lease when the work is done.  Requires the secret token returned by graph.acquire_lease.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Lease key."
+          },
+          "token": {
+            "type": "string",
+            "description": "Secret token from acquire."
+          }
+        },
+        "required": [
+          "key",
+          "token"
+        ]
+      },
+      "required_params": [
+        "key",
+        "token"
+      ],
+      "optional_params": []
     },
     {
       "name": "rag.rerank",
@@ -2705,13 +2878,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "candidates"
-      ],
-      "optional_params": [
-        "top_k",
-        "alpha"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2738,7 +2904,14 @@
         "required": [
           "candidates"
         ]
-      }
+      },
+      "required_params": [
+        "candidates"
+      ],
+      "optional_params": [
+        "alpha",
+        "top_k"
+      ]
     },
     {
       "name": "quantum.anneal",
@@ -2751,20 +2924,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "n",
-        "Q"
-      ],
-      "optional_params": [
-        "problem_id",
-        "n_steps",
-        "t_start",
-        "t_end",
-        "schedule",
-        "seed",
-        "hybrid",
-        "warm_start"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2834,7 +2993,21 @@
           "n",
           "Q"
         ]
-      }
+      },
+      "required_params": [
+        "Q",
+        "n"
+      ],
+      "optional_params": [
+        "hybrid",
+        "n_steps",
+        "problem_id",
+        "schedule",
+        "seed",
+        "t_end",
+        "t_start",
+        "warm_start"
+      ]
     },
     {
       "name": "quantum.optimize",
@@ -2847,15 +3020,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "n",
-        "Q"
-      ],
-      "optional_params": [
-        "problem_id",
-        "domain",
-        "force_method"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2903,7 +3067,16 @@
           "n",
           "Q"
         ]
-      }
+      },
+      "required_params": [
+        "Q",
+        "n"
+      ],
+      "optional_params": [
+        "domain",
+        "force_method",
+        "problem_id"
+      ]
     },
     {
       "name": "quantum.simulate",
@@ -2916,16 +3089,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "n_sites"
-      ],
-      "optional_params": [
-        "bond_dim",
-        "phys_dim",
-        "seed",
-        "operator",
-        "ising_h"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2966,12 +3129,22 @@
         "required": [
           "n_sites"
         ]
-      }
+      },
+      "required_params": [
+        "n_sites"
+      ],
+      "optional_params": [
+        "bond_dim",
+        "ising_h",
+        "operator",
+        "phys_dim",
+        "seed"
+      ]
     },
     {
       "name": "quantum.encode_state",
       "namespace": "quantum",
-      "description": "Encode a quantum state vector and store it as a Purple8 graph node.  The state is HNSW-indexed via an interleaved real/imag embedding so it can be retrieved by fidelity similarity or compared pair-wise via quantum.compare.  Accepts a complex amplitude vector split into real and imaginary lists.  The state is automatically normalised.  Returns the HilbertStateRecord with the assigned state_id and node_id.  Requires editor role.",
+      "description": "Encode a quantum state vector and store it as a Purple8 graph node.  The state is HNSW-indexed via an interleaved real/imag embedding so it can be retrieved by fidelity similarity or compared pair-wise via quantum.compare.  Accepts a complex amplitude vector split into real and imaginary lists.  The state is automatically normalised.  Returns the HilbertStateRecord with the assigned state_id and node_id.  An existing state_id is rejected rather than overwritten.  Requires editor role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2979,15 +3152,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "amplitudes_real"
-      ],
-      "optional_params": [
-        "amplitudes_imag",
-        "state_id",
-        "domain",
-        "metadata"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3022,7 +3186,16 @@
         "required": [
           "amplitudes_real"
         ]
-      }
+      },
+      "required_params": [
+        "amplitudes_real"
+      ],
+      "optional_params": [
+        "amplitudes_imag",
+        "domain",
+        "metadata",
+        "state_id"
+      ]
     },
     {
       "name": "quantum.measure",
@@ -3036,13 +3209,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "state_id"
-      ],
-      "optional_params": [
-        "n_shots",
-        "seed"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3065,7 +3231,14 @@
         "required": [
           "state_id"
         ]
-      }
+      },
+      "required_params": [
+        "state_id"
+      ],
+      "optional_params": [
+        "n_shots",
+        "seed"
+      ]
     },
     {
       "name": "quantum.vqe_step",
@@ -3078,22 +3251,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "n_visible",
-        "n_hidden"
-      ],
-      "optional_params": [
-        "hamiltonian",
-        "J",
-        "h",
-        "n_samples",
-        "learning_rate",
-        "use_sr",
-        "seed",
-        "weights_a",
-        "weights_b",
-        "weights_W_flat"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3171,7 +3328,23 @@
           "n_visible",
           "n_hidden"
         ]
-      }
+      },
+      "required_params": [
+        "n_hidden",
+        "n_visible"
+      ],
+      "optional_params": [
+        "J",
+        "h",
+        "hamiltonian",
+        "learning_rate",
+        "n_samples",
+        "seed",
+        "use_sr",
+        "weights_W_flat",
+        "weights_a",
+        "weights_b"
+      ]
     },
     {
       "name": "quantum.compare",
@@ -3185,11 +3358,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "state_id_a",
-        "state_id_b"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3206,7 +3374,12 @@
           "state_id_a",
           "state_id_b"
         ]
-      }
+      },
+      "required_params": [
+        "state_id_a",
+        "state_id_b"
+      ],
+      "optional_params": []
     },
     {
       "name": "quantum.profile",
@@ -3220,13 +3393,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "n"
-      ],
-      "optional_params": [
-        "density",
-        "domain"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3256,7 +3422,14 @@
         "required": [
           "n"
         ]
-      }
+      },
+      "required_params": [
+        "n"
+      ],
+      "optional_params": [
+        "density",
+        "domain"
+      ]
     },
     {
       "name": "graph.import_nquads",
@@ -3269,14 +3442,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "nquads",
-        "blank_node_scope"
-      ],
-      "optional_params": [
-        "max_input_bytes",
-        "max_statements"
-      ],
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -3310,7 +3475,15 @@
         ],
         "title": "SemanticImportRequest",
         "type": "object"
-      }
+      },
+      "required_params": [
+        "blank_node_scope",
+        "nquads"
+      ],
+      "optional_params": [
+        "max_input_bytes",
+        "max_statements"
+      ]
     },
     {
       "name": "graph.assert_statement",
@@ -3323,10 +3496,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "statement"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "$defs": {
           "RDFStatement": {
@@ -3435,7 +3604,11 @@
         ],
         "title": "SemanticStatementRequest",
         "type": "object"
-      }
+      },
+      "required_params": [
+        "statement"
+      ],
+      "optional_params": []
     },
     {
       "name": "graph.retract_statement",
@@ -3446,10 +3619,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "statement"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "$defs": {
           "RDFStatement": {
@@ -3558,7 +3727,11 @@
         ],
         "title": "SemanticStatementRequest",
         "type": "object"
-      }
+      },
+      "required_params": [
+        "statement"
+      ],
+      "optional_params": []
     },
     {
       "name": "graph.semantic_query",
@@ -3572,17 +3745,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "patterns"
-      ],
-      "optional_params": [
-        "bindings",
-        "node_bindings",
-        "limit",
-        "limits",
-        "max_output_bytes",
-        "output_format"
-      ],
       "inputSchema": {
         "$defs": {
           "GraphSelection": {
@@ -4054,7 +4216,18 @@
         ],
         "title": "SemanticReadRequest",
         "type": "object"
-      }
+      },
+      "required_params": [
+        "patterns"
+      ],
+      "optional_params": [
+        "bindings",
+        "limit",
+        "limits",
+        "max_output_bytes",
+        "node_bindings",
+        "output_format"
+      ]
     },
     {
       "name": "graph.get_edge",
@@ -4068,10 +4241,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "edge_id"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4083,7 +4252,11 @@
         "required": [
           "edge_id"
         ]
-      }
+      },
+      "required_params": [
+        "edge_id"
+      ],
+      "optional_params": []
     },
     {
       "name": "graph.delete_edge",
@@ -4096,10 +4269,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "edge_id"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4111,7 +4280,11 @@
         "required": [
           "edge_id"
         ]
-      }
+      },
+      "required_params": [
+        "edge_id"
+      ],
+      "optional_params": []
     },
     {
       "name": "graph.edges_exist",
@@ -4125,10 +4298,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "pairs"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4143,7 +4312,11 @@
         "required": [
           "pairs"
         ]
-      }
+      },
+      "required_params": [
+        "pairs"
+      ],
+      "optional_params": []
     },
     {
       "name": "graph.shortest_path",
@@ -4157,14 +4330,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "node_id",
-        "target_id"
-      ],
-      "optional_params": [
-        "weight_property",
-        "edge_type"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4189,7 +4354,15 @@
           "node_id",
           "target_id"
         ]
-      }
+      },
+      "required_params": [
+        "node_id",
+        "target_id"
+      ],
+      "optional_params": [
+        "edge_type",
+        "weight_property"
+      ]
     },
     {
       "name": "graph.morans_i",
@@ -4203,16 +4376,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "node_label",
-        "value_property",
-        "weight_edge_type"
-      ],
-      "optional_params": [
-        "weight_property",
-        "row_standardise",
-        "permutations"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4248,7 +4411,17 @@
           "value_property",
           "weight_edge_type"
         ]
-      }
+      },
+      "required_params": [
+        "node_label",
+        "value_property",
+        "weight_edge_type"
+      ],
+      "optional_params": [
+        "permutations",
+        "row_standardise",
+        "weight_property"
+      ]
     },
     {
       "name": "graph.local_morans_i",
@@ -4262,17 +4435,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "node_label",
-        "value_property",
-        "weight_edge_type"
-      ],
-      "optional_params": [
-        "weight_property",
-        "row_standardise",
-        "permutations",
-        "significance_level"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4314,7 +4476,18 @@
           "value_property",
           "weight_edge_type"
         ]
-      }
+      },
+      "required_params": [
+        "node_label",
+        "value_property",
+        "weight_edge_type"
+      ],
+      "optional_params": [
+        "permutations",
+        "row_standardise",
+        "significance_level",
+        "weight_property"
+      ]
     },
     {
       "name": "graph.centrality",
@@ -4328,13 +4501,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "top_k",
-        "normalise",
-        "sample_size",
-        "pivot_strategy"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4362,7 +4528,14 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "normalise",
+        "pivot_strategy",
+        "sample_size",
+        "top_k"
+      ]
     },
     {
       "name": "graph.link_prediction",
@@ -4376,14 +4549,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "node_id"
-      ],
-      "optional_params": [
-        "method",
-        "top_k",
-        "label"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4409,7 +4574,15 @@
         "required": [
           "node_id"
         ]
-      }
+      },
+      "required_params": [
+        "node_id"
+      ],
+      "optional_params": [
+        "label",
+        "method",
+        "top_k"
+      ]
     },
     {
       "name": "graph.personalised_pagerank",
@@ -4423,14 +4596,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "seed_id"
-      ],
-      "optional_params": [
-        "alpha",
-        "max_iterations",
-        "top_k"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4457,7 +4622,15 @@
         "required": [
           "seed_id"
         ]
-      }
+      },
+      "required_params": [
+        "seed_id"
+      ],
+      "optional_params": [
+        "alpha",
+        "max_iterations",
+        "top_k"
+      ]
     },
     {
       "name": "graph.triangles",
@@ -4471,13 +4644,13 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {},
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "graph.bridges",
@@ -4491,13 +4664,13 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {},
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "graph.articulation_points",
@@ -4511,13 +4684,13 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {},
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "graph.bipartite_check",
@@ -4531,11 +4704,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "label_a",
-        "label_b"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4549,7 +4717,12 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "label_a",
+        "label_b"
+      ]
     },
     {
       "name": "graph.bipartite_matching",
@@ -4563,13 +4736,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "label_a",
-        "label_b"
-      ],
-      "optional_params": [
-        "edge_type"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4590,7 +4756,14 @@
           "label_a",
           "label_b"
         ]
-      }
+      },
+      "required_params": [
+        "label_a",
+        "label_b"
+      ],
+      "optional_params": [
+        "edge_type"
+      ]
     },
     {
       "name": "graph.mst",
@@ -4604,10 +4777,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "weight_property"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4617,7 +4786,11 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "weight_property"
+      ]
     },
     {
       "name": "graph.motifs",
@@ -4631,11 +4804,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "size",
-        "node_limit"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4651,7 +4819,12 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "node_limit",
+        "size"
+      ]
     },
     {
       "name": "graph.temporal_pagerank",
@@ -4665,15 +4838,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "decay_lambda",
-        "reference_time",
-        "damping",
-        "max_iterations",
-        "tolerance",
-        "top_k"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4708,7 +4872,16 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "damping",
+        "decay_lambda",
+        "max_iterations",
+        "reference_time",
+        "tolerance",
+        "top_k"
+      ]
     },
     {
       "name": "graph.dynamic_pagerank",
@@ -4722,16 +4895,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "added_edges",
-        "removed_edges",
-        "prev_scores",
-        "damping",
-        "max_iterations",
-        "tolerance",
-        "top_k"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4777,7 +4940,17 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "added_edges",
+        "damping",
+        "max_iterations",
+        "prev_scores",
+        "removed_edges",
+        "tolerance",
+        "top_k"
+      ]
     },
     {
       "name": "graph.dynamic_communities",
@@ -4791,14 +4964,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "added_edges",
-        "removed_edges",
-        "prev_communities",
-        "max_iterations",
-        "seed"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4836,12 +5001,20 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "added_edges",
+        "max_iterations",
+        "prev_communities",
+        "removed_edges",
+        "seed"
+      ]
     },
     {
       "name": "graph.structural_roles",
       "namespace": "graph",
-      "description": "Fingerprint nodes into structural role classes using logarithmic degree bins and clustering-coefficient bins (Phase 7.4).",
+      "description": "Fingerprint nodes into structural role classes using logarithmic degree bins and clustering-coefficient bins. By default, write or replace the derived metrics and role IDs on nodes. Set persist=false to compute without writing.",
       "required_roles": [
         "admin",
         "contributor",
@@ -4850,12 +5023,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "degree_bins",
-        "clustering_bins",
-        "persist"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4877,7 +5044,13 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "clustering_bins",
+        "degree_bins",
+        "persist"
+      ]
     },
     {
       "name": "graph.rolesim",
@@ -4891,13 +5064,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "node_id"
-      ],
-      "optional_params": [
-        "top_k",
-        "clustering_bins"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4921,7 +5087,14 @@
         "required": [
           "node_id"
         ]
-      }
+      },
+      "required_params": [
+        "node_id"
+      ],
+      "optional_params": [
+        "clustering_bins",
+        "top_k"
+      ]
     },
     {
       "name": "graph.fraud_rings",
@@ -4935,13 +5108,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "min_density",
-        "min_ring_size",
-        "max_iterations",
-        "seed"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4970,7 +5136,14 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "max_iterations",
+        "min_density",
+        "min_ring_size",
+        "seed"
+      ]
     },
     {
       "name": "graph.simrank",
@@ -4984,14 +5157,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "node_id"
-      ],
-      "optional_params": [
-        "top_k",
-        "iterations",
-        "decay"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5021,7 +5186,15 @@
         "required": [
           "node_id"
         ]
-      }
+      },
+      "required_params": [
+        "node_id"
+      ],
+      "optional_params": [
+        "decay",
+        "iterations",
+        "top_k"
+      ]
     },
     {
       "name": "graph.laundering_paths",
@@ -5035,15 +5208,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "source_id",
-        "target_id"
-      ],
-      "optional_params": [
-        "max_paths",
-        "max_depth",
-        "edge_type"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5076,7 +5240,16 @@
           "source_id",
           "target_id"
         ]
-      }
+      },
+      "required_params": [
+        "source_id",
+        "target_id"
+      ],
+      "optional_params": [
+        "edge_type",
+        "max_depth",
+        "max_paths"
+      ]
     },
     {
       "name": "graph.supply_chain_route",
@@ -5090,15 +5263,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "source_id",
-        "target_id"
-      ],
-      "optional_params": [
-        "cost_property",
-        "heuristic_property",
-        "edge_type"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5127,7 +5291,16 @@
           "source_id",
           "target_id"
         ]
-      }
+      },
+      "required_params": [
+        "source_id",
+        "target_id"
+      ],
+      "optional_params": [
+        "cost_property",
+        "edge_type",
+        "heuristic_property"
+      ]
     },
     {
       "name": "graph.attack_paths",
@@ -5141,16 +5314,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "entry_node",
-        "asset_node"
-      ],
-      "optional_params": [
-        "max_depth",
-        "max_paths",
-        "risk_property",
-        "edge_type"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5187,7 +5350,17 @@
           "entry_node",
           "asset_node"
         ]
-      }
+      },
+      "required_params": [
+        "asset_node",
+        "entry_node"
+      ],
+      "optional_params": [
+        "edge_type",
+        "max_depth",
+        "max_paths",
+        "risk_property"
+      ]
     },
     {
       "name": "graph.recommend",
@@ -5201,13 +5374,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "user_node"
-      ],
-      "optional_params": [
-        "item_edge_type",
-        "top_k"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5229,7 +5395,14 @@
         "required": [
           "user_node"
         ]
-      }
+      },
+      "required_params": [
+        "user_node"
+      ],
+      "optional_params": [
+        "item_edge_type",
+        "top_k"
+      ]
     },
     {
       "name": "graph.text_search",
@@ -5243,13 +5416,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "q"
-      ],
-      "optional_params": [
-        "k",
-        "label"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5272,7 +5438,14 @@
         "required": [
           "q"
         ]
-      }
+      },
+      "required_params": [
+        "q"
+      ],
+      "optional_params": [
+        "k",
+        "label"
+      ]
     },
     {
       "name": "graph.explain_query",
@@ -5286,12 +5459,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "cypher"
-      ],
-      "optional_params": [
-        "parameters"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5307,7 +5474,13 @@
         "required": [
           "cypher"
         ]
-      }
+      },
+      "required_params": [
+        "cypher"
+      ],
+      "optional_params": [
+        "parameters"
+      ]
     },
     {
       "name": "graph.edges_count",
@@ -5321,18 +5494,18 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {},
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "graph.add_nodes_bulk",
       "namespace": "graph",
-      "description": "Batch-insert up to 1,000 nodes in a single WAL-batched transaction (20x faster than individual graph.add_node calls).",
+      "description": "Batch-create nodes. By default, generate missing text embeddings before writing anything; if an embedding fails, no nodes are created. Nodes without text and nodes with supplied vectors do not require generation. Set auto_embed=false for graph-only creation. Use graph.embed_nodes for existing nodes.",
       "required_roles": [
         "admin",
         "contributor",
@@ -5340,13 +5513,13 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "nodes"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
+          "auto_embed": {
+            "type": "boolean",
+            "default": true
+          },
           "nodes": {
             "type": "array",
             "maxItems": 1000,
@@ -5368,10 +5541,26 @@
                 },
                 "properties": {
                   "type": "object"
+                },
+                "embedding": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "embeddings": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
                 }
               },
               "required": [
-                "node_id"
+                "node_id",
+                "node_type"
               ]
             }
           }
@@ -5379,7 +5568,61 @@
         "required": [
           "nodes"
         ]
-      }
+      },
+      "required_params": [
+        "nodes"
+      ],
+      "optional_params": [
+        "auto_embed"
+      ]
+    },
+    {
+      "name": "graph.embed_nodes",
+      "namespace": "graph",
+      "description": "Generate and index missing default embeddings for existing nodes, using the tenant's embedding provider. Does not change labels or properties or replace existing default vectors. Optionally restrict generation to selected text properties. Returns a status per node.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "node_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "minItems": 1,
+            "maxItems": 32,
+            "description": "Text property names to embed."
+          }
+        },
+        "required": [
+          "node_ids"
+        ]
+      },
+      "required_params": [
+        "node_ids"
+      ],
+      "optional_params": [
+        "fields"
+      ]
     },
     {
       "name": "graph.add_edges_bulk",
@@ -5392,10 +5635,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "edges"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5437,7 +5676,11 @@
         "required": [
           "edges"
         ]
-      }
+      },
+      "required_params": [
+        "edges"
+      ],
+      "optional_params": []
     },
     {
       "name": "graph.counts",
@@ -5451,10 +5694,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "label"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5464,7 +5703,11 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "label"
+      ]
     },
     {
       "name": "graph.labels",
@@ -5478,13 +5721,13 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {},
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "schema.get",
@@ -5498,13 +5741,13 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {},
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "schema.validate",
@@ -5518,13 +5761,13 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {},
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "schema.list_node_types",
@@ -5538,13 +5781,13 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {},
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "schema.get_node_type",
@@ -5558,10 +5801,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "type_name"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5573,29 +5812,21 @@
         "required": [
           "type_name"
         ]
-      }
+      },
+      "required_params": [
+        "type_name"
+      ],
+      "optional_params": []
     },
     {
       "name": "schema.define_node_type",
       "namespace": "schema",
-      "description": "Define a new node type \u2014 the primitive that lets an agent build the data model itself.  The type_name becomes the canonical label for nodes of this type.  Set app_id to make the type a per-app IAM boundary (only matching API keys may touch its nodes).  Declare properties with per-field type / required / enum constraints, and immutable_properties that cannot change after creation.  Fails 409 if the type already exists (use schema.update_node_type to change).",
+      "description": "Define a new node type and its property constraints. The type_name becomes its canonical label; app_id records application ownership. An existing type is rejected (409). This also synchronizes the schema-managed retention policy for the label: it can replace or remove that policy. A later retention sweep can affect existing matching nodes.",
       "required_roles": [
         "admin",
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "type_name"
-      ],
-      "optional_params": [
-        "description",
-        "app_id",
-        "data_classification",
-        "properties",
-        "required_labels",
-        "immutable_properties",
-        "allowed_edge_types"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5643,12 +5874,29 @@
               "type": "string"
             },
             "description": "Outgoing edge types this node type may participate in.  Omit for unrestricted."
+          },
+          "retention": {
+            "type": "object",
+            "description": "AG-8 declarative lifecycle: {days: number > 0, action: purge|archive|anonymise, age_field?: string}.  Upserts a label-matched retention policy enforced by the retention sweep; legal holds always win."
           }
         },
         "required": [
           "type_name"
         ]
-      }
+      },
+      "required_params": [
+        "type_name"
+      ],
+      "optional_params": [
+        "allowed_edge_types",
+        "app_id",
+        "data_classification",
+        "description",
+        "immutable_properties",
+        "properties",
+        "required_labels",
+        "retention"
+      ]
     },
     {
       "name": "schema.update_node_type",
@@ -5659,18 +5907,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "type_name"
-      ],
-      "optional_params": [
-        "description",
-        "app_id",
-        "data_classification",
-        "properties",
-        "required_labels",
-        "immutable_properties",
-        "allowed_edge_types"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5717,7 +5953,19 @@
         "required": [
           "type_name"
         ]
-      }
+      },
+      "required_params": [
+        "type_name"
+      ],
+      "optional_params": [
+        "allowed_edge_types",
+        "app_id",
+        "data_classification",
+        "description",
+        "immutable_properties",
+        "properties",
+        "required_labels"
+      ]
     },
     {
       "name": "schema.delete_node_type",
@@ -5728,10 +5976,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "type_name"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5743,7 +5987,11 @@
         "required": [
           "type_name"
         ]
-      }
+      },
+      "required_params": [
+        "type_name"
+      ],
+      "optional_params": []
     },
     {
       "name": "schema.list_edge_types",
@@ -5757,13 +6005,13 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {},
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "schema.get_edge_type",
@@ -5777,10 +6025,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "type_name"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5792,7 +6036,11 @@
         "required": [
           "type_name"
         ]
-      }
+      },
+      "required_params": [
+        "type_name"
+      ],
+      "optional_params": []
     },
     {
       "name": "schema.define_edge_type",
@@ -5803,18 +6051,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "type_name"
-      ],
-      "optional_params": [
-        "description",
-        "app_id",
-        "source_node_types",
-        "target_node_types",
-        "properties",
-        "cardinality",
-        "data_classification"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5863,7 +6099,19 @@
         "required": [
           "type_name"
         ]
-      }
+      },
+      "required_params": [
+        "type_name"
+      ],
+      "optional_params": [
+        "app_id",
+        "cardinality",
+        "data_classification",
+        "description",
+        "properties",
+        "source_node_types",
+        "target_node_types"
+      ]
     },
     {
       "name": "schema.update_edge_type",
@@ -5874,18 +6122,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "type_name"
-      ],
-      "optional_params": [
-        "description",
-        "app_id",
-        "source_node_types",
-        "target_node_types",
-        "properties",
-        "cardinality",
-        "data_classification"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5930,7 +6166,19 @@
         "required": [
           "type_name"
         ]
-      }
+      },
+      "required_params": [
+        "type_name"
+      ],
+      "optional_params": [
+        "app_id",
+        "cardinality",
+        "data_classification",
+        "description",
+        "properties",
+        "source_node_types",
+        "target_node_types"
+      ]
     },
     {
       "name": "schema.delete_edge_type",
@@ -5941,10 +6189,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "type_name"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5956,7 +6200,11 @@
         "required": [
           "type_name"
         ]
-      }
+      },
+      "required_params": [
+        "type_name"
+      ],
+      "optional_params": []
     },
     {
       "name": "data.list_files",
@@ -5970,11 +6218,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "limit",
-        "offset"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5991,7 +6234,12 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "limit",
+        "offset"
+      ]
     },
     {
       "name": "memory.history",
@@ -6005,12 +6253,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "session_id"
-      ],
-      "optional_params": [
-        "last_n"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6027,7 +6269,13 @@
         "required": [
           "session_id"
         ]
-      }
+      },
+      "required_params": [
+        "session_id"
+      ],
+      "optional_params": [
+        "last_n"
+      ]
     },
     {
       "name": "memory.search",
@@ -6041,13 +6289,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "query"
-      ],
-      "optional_params": [
-        "entity_id",
-        "k"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6069,35 +6310,24 @@
         "required": [
           "query"
         ]
-      }
+      },
+      "required_params": [
+        "query"
+      ],
+      "optional_params": [
+        "entity_id",
+        "k"
+      ]
     },
     {
       "name": "scheduler.add_trigger",
       "namespace": "scheduler",
-      "description": "Register a temporal or event-driven trigger that fires an action.  Trigger types: 'interval' (every N seconds), 'cron' (5-field cron: 'm h dom mon dow'), or 'event' (a CDC event, optionally crossing a numeric threshold \u2014 this is how drift-crossing automations are built).  Action types: 'webhook' (HMAC-signed POST), 'emit_event' (chain a new CDC event onto the bus), or 'callback' (a named in-process handler such as starting/advancing a journey).  This is the time+condition entry point \u2014 no external scheduler needed.  Requires admin role.",
+      "description": "Register an interval, cron, or CDC event trigger. Reusing trigger_id replaces the previous trigger. When an enabled trigger fires, a webhook sends a POST to the configured URL (HMAC-signed if configured), emit_event publishes to the internal CDC bus, or callback runs a named in-process handler. Requires admin role.",
       "required_roles": [
         "admin",
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "trigger_id",
-        "trigger_type",
-        "action_type"
-      ],
-      "optional_params": [
-        "interval_seconds",
-        "cron",
-        "event_type",
-        "condition",
-        "tenant_id",
-        "webhook_url",
-        "signing_secret",
-        "emit_event_type",
-        "callback_name",
-        "payload",
-        "enabled"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6175,7 +6405,25 @@
           "trigger_type",
           "action_type"
         ]
-      }
+      },
+      "required_params": [
+        "action_type",
+        "trigger_id",
+        "trigger_type"
+      ],
+      "optional_params": [
+        "callback_name",
+        "condition",
+        "cron",
+        "emit_event_type",
+        "enabled",
+        "event_type",
+        "interval_seconds",
+        "payload",
+        "signing_secret",
+        "tenant_id",
+        "webhook_url"
+      ]
     },
     {
       "name": "scheduler.list_triggers",
@@ -6186,12 +6434,12 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {}
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "scheduler.remove_trigger",
@@ -6202,10 +6450,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "trigger_id"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6217,7 +6461,11 @@
         "required": [
           "trigger_id"
         ]
-      }
+      },
+      "required_params": [
+        "trigger_id"
+      ],
+      "optional_params": []
     },
     {
       "name": "scheduler.status",
@@ -6228,38 +6476,28 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {}
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "egress.add_sink",
       "namespace": "egress",
-      "description": "Register an outbound webhook sink that delivers graph change events (nodes/edges/journeys) to an external system as HMAC-signed JSON.  The mirror image of inbound connectors \u2014 this is how Purple8 pushes changes out to downstream systems in real time.  Optionally filter by event types and tenant, and reshape the payload with field mappings.  Requires admin role.",
+      "description": "Register or replace an outbound webhook sink by sink_id. After registration, matching graph change events are sent as JSON to the configured URL. Event-type and tenant filters and HMAC signing are optional. Registration does not send an event. Requires admin role.",
       "required_roles": [
         "admin",
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "sink_id",
-        "url"
-      ],
-      "optional_params": [
-        "signing_secret",
-        "event_types",
-        "tenant_id",
-        "headers"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
           "sink_id": {
             "type": "string",
-            "description": "Unique, URL-safe identifier."
+            "description": "URL-safe identifier. Reusing it replaces the sink."
           },
           "url": {
             "type": "string",
@@ -6289,7 +6527,17 @@
           "sink_id",
           "url"
         ]
-      }
+      },
+      "required_params": [
+        "sink_id",
+        "url"
+      ],
+      "optional_params": [
+        "event_types",
+        "headers",
+        "signing_secret",
+        "tenant_id"
+      ]
     },
     {
       "name": "egress.list_sinks",
@@ -6300,12 +6548,12 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {}
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "egress.remove_sink",
@@ -6316,10 +6564,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "sink_id"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6331,7 +6575,11 @@
         "required": [
           "sink_id"
         ]
-      }
+      },
+      "required_params": [
+        "sink_id"
+      ],
+      "optional_params": []
     },
     {
       "name": "egress.status",
@@ -6342,12 +6590,12 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {}
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "feedback.record",
@@ -6360,20 +6608,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "target_id"
-      ],
-      "optional_params": [
-        "target_kind",
-        "kind",
-        "rating",
-        "label",
-        "comment",
-        "correction",
-        "source",
-        "context",
-        "link_to_target"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6436,7 +6670,21 @@
         "required": [
           "target_id"
         ]
-      }
+      },
+      "required_params": [
+        "target_id"
+      ],
+      "optional_params": [
+        "comment",
+        "context",
+        "correction",
+        "kind",
+        "label",
+        "link_to_target",
+        "rating",
+        "source",
+        "target_kind"
+      ]
     },
     {
       "name": "feedback.open",
@@ -6450,10 +6698,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "limit"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6464,7 +6708,11 @@
             "minimum": 1
           }
         }
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "limit"
+      ]
     },
     {
       "name": "feedback.summary",
@@ -6478,12 +6726,12 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {}
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "feedback.resolve",
@@ -6496,11 +6744,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "feedback_id",
-        "resolution"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6517,32 +6760,22 @@
           "feedback_id",
           "resolution"
         ]
-      }
+      },
+      "required_params": [
+        "feedback_id",
+        "resolution"
+      ],
+      "optional_params": []
     },
     {
       "name": "registry.register_tool",
       "namespace": "registry",
-      "description": "Federate an EXTERNAL tool into this Purple8 gateway so every agent can call it alongside the built-in tools \u2014 Jira, a database HTTP API, Slack, a model endpoint, anything with an HTTP interface.  Purple8 holds the credential (envelope-encrypted) and proxies the call; the agent never sees the secret.  Give a namespaced name (e.g. 'jira.create_issue'), the transport ('rest' or 'mcp'), the base_url (SSRF-guarded), an optional credential and JSON input_schema, and the roles allowed to call it.  This is how the AI agent installs new capabilities for other agents.  Requires admin role.",
+      "description": "Register an external tool for later use by authorized callers in this tenant. Reusing a name replaces the existing registration, including its endpoint, stored credentials, and invocation roles. Endpoint validation may resolve the hostname but does not invoke the remote tool. Any supplied credential secret is encrypted at rest. Requires admin:settings permission.",
       "required_roles": [
         "admin",
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "name",
-        "base_url"
-      ],
-      "optional_params": [
-        "transport",
-        "description",
-        "method",
-        "credential",
-        "input_schema",
-        "static_headers",
-        "required_roles",
-        "timeout_s",
-        "allow_insecure"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6607,28 +6840,32 @@
           "name",
           "base_url"
         ]
-      }
+      },
+      "required_params": [
+        "base_url",
+        "name"
+      ],
+      "optional_params": [
+        "allow_insecure",
+        "credential",
+        "description",
+        "input_schema",
+        "method",
+        "required_roles",
+        "static_headers",
+        "timeout_s",
+        "transport"
+      ]
     },
     {
       "name": "registry.register_mcp_server",
       "namespace": "registry",
-      "description": "Federate a whole downstream MCP server (any Model / IDE / Bedrock / vendor MCP endpoint that speaks JSON-RPC 2.0).  Purple8 calls tools/list on it and registers EVERY advertised tool under '{prefix}.{tool}', so a single call imports an entire external toolbelt.  This is how any model or IDE 'registers itself' into the gateway.  Requires admin role.",
+      "description": "Fetch a downstream MCP server's tools/list and register each advertised tool as '{prefix}.{tool}'. An existing registration with the same name is replaced. This imports tool definitions; it does not call the imported tools. Requires admin role.",
       "required_roles": [
         "admin",
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "prefix",
-        "base_url"
-      ],
-      "optional_params": [
-        "credential",
-        "static_headers",
-        "required_roles",
-        "timeout_s",
-        "allow_insecure"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6670,28 +6907,28 @@
           "prefix",
           "base_url"
         ]
-      }
+      },
+      "required_params": [
+        "base_url",
+        "prefix"
+      ],
+      "optional_params": [
+        "allow_insecure",
+        "credential",
+        "required_roles",
+        "static_headers",
+        "timeout_s"
+      ]
     },
     {
       "name": "registry.register_a2a_agent",
       "namespace": "registry",
-      "description": "Federate a peer AI agent that speaks the A2A (Agent2Agent) protocol.  Purple8 fetches its Agent Card and registers one tool per advertised skill as '{prefix}.{skill_id}'.  Calling such a tool delegates a task to the remote agent (args: message, optional data / skill / arguments / task_id / context_id) and returns {state, text, artifacts, task_id}.  Requires admin role.",
+      "description": "Fetch a peer A2A agent's Agent Card and register each advertised skill as '{prefix}.{skill_id}'. An existing registration with the same name is replaced. This imports skill definitions; it does not send a task to the agent. Requires admin role.",
       "required_roles": [
         "admin",
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "prefix",
-        "card_url"
-      ],
-      "optional_params": [
-        "credential",
-        "static_headers",
-        "required_roles",
-        "timeout_s",
-        "allow_insecure"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6733,7 +6970,18 @@
           "prefix",
           "card_url"
         ]
-      }
+      },
+      "required_params": [
+        "card_url",
+        "prefix"
+      ],
+      "optional_params": [
+        "allow_insecure",
+        "credential",
+        "required_roles",
+        "static_headers",
+        "timeout_s"
+      ]
     },
     {
       "name": "sentinel.list_findings",
@@ -6747,13 +6995,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "status",
-        "source",
-        "min_severity",
-        "limit"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6785,7 +7026,14 @@
             "default": 50
           }
         }
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "limit",
+        "min_severity",
+        "source",
+        "status"
+      ]
     },
     {
       "name": "sentinel.get_finding",
@@ -6799,10 +7047,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "finding_id"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6813,7 +7057,11 @@
         "required": [
           "finding_id"
         ]
-      }
+      },
+      "required_params": [
+        "finding_id"
+      ],
+      "optional_params": []
     },
     {
       "name": "sentinel.summary",
@@ -6827,12 +7075,12 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {}
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "sentinel.reject",
@@ -6843,12 +7091,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "finding_id"
-      ],
-      "optional_params": [
-        "note"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6862,7 +7104,13 @@
         "required": [
           "finding_id"
         ]
-      }
+      },
+      "required_params": [
+        "finding_id"
+      ],
+      "optional_params": [
+        "note"
+      ]
     },
     {
       "name": "sentinel.drift_check",
@@ -6876,15 +7124,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "kind",
-        "name"
-      ],
-      "optional_params": [
-        "values",
-        "vectors",
-        "score"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6922,7 +7161,16 @@
           "kind",
           "name"
         ]
-      }
+      },
+      "required_params": [
+        "kind",
+        "name"
+      ],
+      "optional_params": [
+        "score",
+        "values",
+        "vectors"
+      ]
     },
     {
       "name": "evolution.routing_policy",
@@ -6933,14 +7181,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "outcomes"
-      ],
-      "optional_params": [
-        "cost_weight",
-        "generations",
-        "min_gain"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6966,7 +7206,15 @@
         "required": [
           "outcomes"
         ]
-      }
+      },
+      "required_params": [
+        "outcomes"
+      ],
+      "optional_params": [
+        "cost_weight",
+        "generations",
+        "min_gain"
+      ]
     },
     {
       "name": "evolution.rag_retrieval",
@@ -6977,14 +7225,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "eval_set",
-        "profile_name"
-      ],
-      "optional_params": [
-        "label_filter",
-        "generations"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7020,7 +7260,15 @@
           "eval_set",
           "profile_name"
         ]
-      }
+      },
+      "required_params": [
+        "eval_set",
+        "profile_name"
+      ],
+      "optional_params": [
+        "generations",
+        "label_filter"
+      ]
     },
     {
       "name": "evolution.create_experiment",
@@ -7033,16 +7281,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "name",
-        "genes"
-      ],
-      "optional_params": [
-        "description",
-        "maximize",
-        "population_size",
-        "min_trials"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7075,7 +7313,17 @@
           "name",
           "genes"
         ]
-      }
+      },
+      "required_params": [
+        "genes",
+        "name"
+      ],
+      "optional_params": [
+        "description",
+        "maximize",
+        "min_trials",
+        "population_size"
+      ]
     },
     {
       "name": "evolution.list_experiments",
@@ -7089,12 +7337,12 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {}
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "evolution.suggest",
@@ -7108,10 +7356,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "name"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7122,7 +7366,11 @@
         "required": [
           "name"
         ]
-      }
+      },
+      "required_params": [
+        "name"
+      ],
+      "optional_params": []
     },
     {
       "name": "evolution.report",
@@ -7135,12 +7383,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "name",
-        "genome_id",
-        "score"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7159,7 +7401,13 @@
           "genome_id",
           "score"
         ]
-      }
+      },
+      "required_params": [
+        "genome_id",
+        "name",
+        "score"
+      ],
+      "optional_params": []
     },
     {
       "name": "evolution.production",
@@ -7173,10 +7421,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "name"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7187,7 +7431,11 @@
         "required": [
           "name"
         ]
-      }
+      },
+      "required_params": [
+        "name"
+      ],
+      "optional_params": []
     },
     {
       "name": "evolution.propose",
@@ -7200,12 +7448,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "name"
-      ],
-      "optional_params": [
-        "min_gain"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7219,12 +7461,18 @@
         "required": [
           "name"
         ]
-      }
+      },
+      "required_params": [
+        "name"
+      ],
+      "optional_params": [
+        "min_gain"
+      ]
     },
     {
       "name": "registry.list_tools",
       "namespace": "registry",
-      "description": "List the externally-federated tools registered on this gateway for the current tenant (credentials redacted).  Requires viewer role.",
+      "description": "Read the current tenant's locally stored external-tool registrations with credentials redacted. Does not contact or invoke external tools. Requires viewer role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -7233,12 +7481,12 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {}
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "registry.remove_tool",
@@ -7249,10 +7497,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "name"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7264,23 +7508,21 @@
         "required": [
           "name"
         ]
-      }
+      },
+      "required_params": [
+        "name"
+      ],
+      "optional_params": []
     },
     {
       "name": "registry.test_tool",
       "namespace": "registry",
-      "description": "Dry-run invoke a federated tool to validate connectivity and credentials before relying on it.  Returns the downstream response.  Requires admin role.",
+      "description": "Invoke one named external tool with the supplied arguments and return the downstream response. This is a real invocation, not a dry run; it can change external data. Requires admin role.",
       "required_roles": [
         "admin",
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "name"
-      ],
-      "optional_params": [
-        "arguments"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7290,13 +7532,19 @@
           },
           "arguments": {
             "type": "object",
-            "description": "Arguments to send in the dry-run call."
+            "description": "Arguments sent to the named external tool in the real invocation."
           }
         },
         "required": [
           "name"
         ]
-      }
+      },
+      "required_params": [
+        "name"
+      ],
+      "optional_params": [
+        "arguments"
+      ]
     },
     {
       "name": "models.list",
@@ -7310,12 +7558,12 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {}
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "models.search_known",
@@ -7329,12 +7577,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "query",
-        "provider",
-        "limit"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7351,7 +7593,13 @@
             "description": "Max results (default 25)."
           }
         }
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "limit",
+        "provider",
+        "query"
+      ]
     },
     {
       "name": "models.upsert",
@@ -7362,21 +7610,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "model"
-      ],
-      "optional_params": [
-        "provider",
-        "tier",
-        "context_tokens",
-        "vision",
-        "local",
-        "strengths",
-        "cost_in_per_mtok",
-        "cost_out_per_mtok",
-        "enabled",
-        "notes"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7427,7 +7660,22 @@
         "required": [
           "model"
         ]
-      }
+      },
+      "required_params": [
+        "model"
+      ],
+      "optional_params": [
+        "context_tokens",
+        "cost_in_per_mtok",
+        "cost_out_per_mtok",
+        "enabled",
+        "local",
+        "notes",
+        "provider",
+        "strengths",
+        "tier",
+        "vision"
+      ]
     },
     {
       "name": "models.remove",
@@ -7438,10 +7686,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "model"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7452,7 +7696,11 @@
         "required": [
           "model"
         ]
-      }
+      },
+      "required_params": [
+        "model"
+      ],
+      "optional_params": []
     },
     {
       "name": "models.get_policy",
@@ -7466,12 +7714,12 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {}
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "models.set_policy",
@@ -7482,11 +7730,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "policy",
-        "include_builtin"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7497,7 +7740,12 @@
             "type": "boolean"
           }
         }
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "include_builtin",
+        "policy"
+      ]
     },
     {
       "name": "models.route_explain",
@@ -7511,19 +7759,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "task_type",
-        "input_tokens",
-        "needs_vision",
-        "needs_strict_json",
-        "tool_count",
-        "contains_pii",
-        "require_local",
-        "prior_failure_rate",
-        "high_stakes",
-        "provider"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7559,7 +7794,20 @@
             "type": "string"
           }
         }
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "contains_pii",
+        "high_stakes",
+        "input_tokens",
+        "needs_strict_json",
+        "needs_vision",
+        "prior_failure_rate",
+        "provider",
+        "require_local",
+        "task_type",
+        "tool_count"
+      ]
     },
     {
       "name": "guardrails.evaluate",
@@ -7573,18 +7821,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "text",
-        "check_type"
-      ],
-      "optional_params": [
-        "source_context",
-        "expected_schema",
-        "call_stack",
-        "total_tokens",
-        "retry_count",
-        "elapsed_s"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7633,43 +7869,43 @@
           "text",
           "check_type"
         ]
-      }
+      },
+      "required_params": [
+        "check_type",
+        "text"
+      ],
+      "optional_params": [
+        "call_stack",
+        "elapsed_s",
+        "expected_schema",
+        "retry_count",
+        "source_context",
+        "total_tokens"
+      ]
     },
     {
       "name": "admin.smtp_status",
       "namespace": "admin",
-      "description": "Return the current outbound email (SMTP) configuration status for this Purple8 instance.  Shows whether SMTP is active, the host, port, and FROM address.  The password is never returned.  Call this first to check whether email (password-reset, user-invite) is already configured before prompting the operator for credentials.  Requires admin+.",
+      "description": "Read this process's SMTP configuration and whether it is set. Returns host, port, username, and sender details, but not the password. Does not check connectivity or send mail. Requires super_admin.",
       "required_roles": [
-        "admin",
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {}
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "admin.smtp_configure",
       "namespace": "admin",
-      "description": "Configure outbound SMTP for this Purple8 instance so that password-reset and user-invite emails work.  HITL REQUIRED \u2014 you MUST ask the human operator for the SMTP credentials before calling this tool.  Never invent, guess, or reuse credentials from memory.  Present a form or prompt with: SMTP host, port (default 587), username, password, and optional from_name / from_address.  Only call this tool once the operator has explicitly provided all values.\n\nSettings take effect immediately for the running process.  Remind the operator to add EMAIL__SMTP_HOST / EMAIL__SMTP_USER / EMAIL__SMTP_PASSWORD / EMAIL__SMTP_PORT to their .env or Docker environment to persist across restarts.  Requires admin+.",
+      "description": "Replace outbound SMTP settings for the running process. This does not verify connectivity, send mail, or persist settings across restarts. Requires a human-authenticated super_admin session. Do not collect SMTP credentials in chat.",
       "required_roles": [
-        "admin",
         "super_admin"
       ],
-      "human_only": false,
-      "required_params": [
-        "host",
-        "username",
-        "password"
-      ],
-      "optional_params": [
-        "port",
-        "from_name",
-        "from_address"
-      ],
+      "human_only": true,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7688,7 +7924,7 @@
           },
           "password": {
             "type": "string",
-            "description": "SMTP password or app-password (obtain from the operator via HITL)"
+            "description": "SMTP password or app password supplied through an operator-controlled interface."
           },
           "from_name": {
             "type": "string",
@@ -7705,7 +7941,17 @@
           "username",
           "password"
         ]
-      }
+      },
+      "required_params": [
+        "host",
+        "password",
+        "username"
+      ],
+      "optional_params": [
+        "from_address",
+        "from_name",
+        "port"
+      ]
     },
     {
       "name": "admin.audit_verify",
@@ -7716,11 +7962,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "from_seq",
-        "to_seq"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7734,7 +7975,12 @@
             "minimum": 1
           }
         }
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "from_seq",
+        "to_seq"
+      ]
     },
     {
       "name": "admin.recovery_status",
@@ -7745,12 +7991,12 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {}
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "admin.retention_list",
@@ -7761,34 +8007,22 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {}
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "admin.retention_set",
       "namespace": "admin",
-      "description": "Create or update a retention policy: nodes matching match.labels (required) and optional classification/properties, older than retain_days, are purged, archived (soft-deleted) or anonymised by the scheduled sweeper.  Records under a legal hold are never touched.  Pass policy_id to update.  Audited.",
+      "description": "Create a retention policy or replace the one with the given policy_id. Omit policy_id to create a new ID. This does not run a sweep. A later sweep can purge, archive, or anonymise nodes matching the policy and older than retain_days, except records under legal hold. Audited.",
       "required_roles": [
         "admin",
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "match",
-        "retain_days",
-        "action"
-      ],
-      "optional_params": [
-        "policy_id",
-        "name",
-        "age_field",
-        "anonymise_fields",
-        "enabled"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7849,7 +8083,19 @@
           "retain_days",
           "action"
         ]
-      }
+      },
+      "required_params": [
+        "action",
+        "match",
+        "retain_days"
+      ],
+      "optional_params": [
+        "age_field",
+        "anonymise_fields",
+        "enabled",
+        "name",
+        "policy_id"
+      ]
     },
     {
       "name": "admin.retention_delete",
@@ -7860,10 +8106,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "policy_id"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7874,7 +8116,11 @@
         "required": [
           "policy_id"
         ]
-      }
+      },
+      "required_params": [
+        "policy_id"
+      ],
+      "optional_params": []
     },
     {
       "name": "admin.retention_sweep",
@@ -7885,11 +8131,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "dry_run",
-        "max_actions"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7903,7 +8144,95 @@
             "maximum": 10000
           }
         }
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "dry_run",
+        "max_actions"
+      ]
+    },
+    {
+      "name": "admin.agent_health",
+      "namespace": "admin",
+      "description": "AG-11 agent waste and health summary.  Per agent: live budget-window writes and violations, eliminated no-op writes, dedupe-rejected duplicates, budget throttles, and quarantine state \u2014 plus a waste-ranked top list so the most wasteful agents are identifiable in one call, without ad hoc queries.",
+      "required_roles": [
+        "admin",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "top": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 5,
+            "description": "How many agents to include in top_wasteful."
+          }
+        }
+      },
+      "required_params": [],
+      "optional_params": [
+        "top"
+      ]
+    },
+    {
+      "name": "admin.bulk_delete",
+      "namespace": "admin",
+      "description": "Safe bulk deletion (AG-8).  Select nodes by label (plus optional property equality filter) or explicit node_ids.  dry_run=true (default) returns the count and a sample of IDs without deleting.  A real run first writes a SHA-256 metadata manifest under the engine's archives/ directory, then deletes in bounded batches with verification after each batch.  Legal holds and system/governance records are never deleted \u2014 they are skipped and reported.  \u26a0 human_only \u2014 a human operator must perform real deletions.",
+      "required_roles": [
+        "admin",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Target labels (system labels rejected)."
+          },
+          "property_filter": {
+            "type": "object",
+            "description": "Equality filter on node properties."
+          },
+          "node_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Explicit node IDs instead of / besides labels."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "default": true
+          },
+          "archive": {
+            "type": "boolean",
+            "default": true,
+            "description": "Write a SHA-256 manifest before deletion."
+          },
+          "batch_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 200
+          }
+        }
+      },
+      "required_params": [],
+      "optional_params": [
+        "archive",
+        "batch_size",
+        "dry_run",
+        "labels",
+        "node_ids",
+        "property_filter"
+      ]
     },
     {
       "name": "admin.hold_list",
@@ -7914,10 +8243,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "include_released"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7926,7 +8251,11 @@
             "default": false
           }
         }
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "include_released"
+      ]
     },
     {
       "name": "admin.hold_place",
@@ -7937,13 +8266,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "reason"
-      ],
-      "optional_params": [
-        "node_ids",
-        "match"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7964,7 +8286,14 @@
         "required": [
           "reason"
         ]
-      }
+      },
+      "required_params": [
+        "reason"
+      ],
+      "optional_params": [
+        "match",
+        "node_ids"
+      ]
     },
     {
       "name": "admin.hold_release",
@@ -7975,11 +8304,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "hold_id",
-        "reason"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7995,7 +8319,12 @@
           "hold_id",
           "reason"
         ]
-      }
+      },
+      "required_params": [
+        "hold_id",
+        "reason"
+      ],
+      "optional_params": []
     },
     {
       "name": "admin.kms_status",
@@ -8009,13 +8338,13 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {},
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "admin.storage_scrub",
@@ -8026,13 +8355,13 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {},
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "admin.lineage_get",
@@ -8046,10 +8375,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "entity_id"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8061,7 +8386,11 @@
         "required": [
           "entity_id"
         ]
-      }
+      },
+      "required_params": [
+        "entity_id"
+      ],
+      "optional_params": []
     },
     {
       "name": "aec.buildings_list",
@@ -8075,18 +8404,18 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {},
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "aec.buildings_analyses",
       "namespace": "aec",
-      "description": "List all available analyses that can run against a stored BIM building (clashes, change_impact, compliance, egress, critical_members, rigidity, robustness, max_flow, fault_impact).",
+      "description": "List the built-in analyses available for a stored BIM building and report IFC import availability. This reads the catalog without executing an analysis.",
       "required_roles": [
         "admin",
         "contributor",
@@ -8095,13 +8424,13 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {},
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "aec.buildings_demo",
@@ -8114,10 +8443,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "name"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8128,7 +8453,11 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "name"
+      ]
     },
     {
       "name": "aec.buildings_get",
@@ -8142,10 +8471,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "building_id"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8157,7 +8482,11 @@
         "required": [
           "building_id"
         ]
-      }
+      },
+      "required_params": [
+        "building_id"
+      ],
+      "optional_params": []
     },
     {
       "name": "aec.buildings_delete",
@@ -8168,10 +8497,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "building_id"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8183,12 +8508,16 @@
         "required": [
           "building_id"
         ]
-      }
+      },
+      "required_params": [
+        "building_id"
+      ],
+      "optional_params": []
     },
     {
       "name": "aec.buildings_run",
       "namespace": "aec",
-      "description": "Run a Phase 8 AEC analysis against a stored building: clashes, change_impact, compliance, egress, critical_members, rigidity, robustness, max_flow, or fault_impact.",
+      "description": "Run one built-in analysis from the analysis enum against a stored BIM building. Returns the computed result without changing the stored building or contacting external tools.",
       "required_roles": [
         "admin",
         "contributor",
@@ -8197,13 +8526,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "building_id",
-        "analysis"
-      ],
-      "optional_params": [
-        "params"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8235,7 +8557,14 @@
           "building_id",
           "analysis"
         ]
-      }
+      },
+      "required_params": [
+        "analysis",
+        "building_id"
+      ],
+      "optional_params": [
+        "params"
+      ]
     },
     {
       "name": "aec.vga_build",
@@ -8249,12 +8578,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "floor_plan"
-      ],
-      "optional_params": [
-        "sample_points"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8317,7 +8640,13 @@
         "required": [
           "floor_plan"
         ]
-      }
+      },
+      "required_params": [
+        "floor_plan"
+      ],
+      "optional_params": [
+        "sample_points"
+      ]
     },
     {
       "name": "aec.structural_rigidity",
@@ -8331,13 +8660,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "nodes",
-        "edges"
-      ],
-      "optional_params": [
-        "dimension"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8426,7 +8748,14 @@
           "nodes",
           "edges"
         ]
-      }
+      },
+      "required_params": [
+        "edges",
+        "nodes"
+      ],
+      "optional_params": [
+        "dimension"
+      ]
     },
     {
       "name": "aec.structural_critical_members",
@@ -8440,13 +8769,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "nodes",
-        "edges"
-      ],
-      "optional_params": [
-        "dimension"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8531,7 +8853,14 @@
           "nodes",
           "edges"
         ]
-      }
+      },
+      "required_params": [
+        "edges",
+        "nodes"
+      ],
+      "optional_params": [
+        "dimension"
+      ]
     },
     {
       "name": "aec.bim_clashes",
@@ -8545,14 +8874,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "nodes",
-        "edges"
-      ],
-      "optional_params": [
-        "type_a",
-        "type_b_prefix"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8641,7 +8962,15 @@
           "nodes",
           "edges"
         ]
-      }
+      },
+      "required_params": [
+        "edges",
+        "nodes"
+      ],
+      "optional_params": [
+        "type_a",
+        "type_b_prefix"
+      ]
     },
     {
       "name": "aec.design_egress",
@@ -8655,12 +8984,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "nodes",
-        "edges",
-        "exit_node_ids"
-      ],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8748,7 +9071,13 @@
           "edges",
           "exit_node_ids"
         ]
-      }
+      },
+      "required_params": [
+        "edges",
+        "exit_node_ids",
+        "nodes"
+      ],
+      "optional_params": []
     },
     {
       "name": "aec.mep_max_flow",
@@ -8762,15 +9091,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "nodes",
-        "edges",
-        "source_id",
-        "sink_id"
-      ],
-      "optional_params": [
-        "system_type"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8863,7 +9183,16 @@
           "source_id",
           "sink_id"
         ]
-      }
+      },
+      "required_params": [
+        "edges",
+        "nodes",
+        "sink_id",
+        "source_id"
+      ],
+      "optional_params": [
+        "system_type"
+      ]
     },
     {
       "name": "aec.spectral_fiedler",
@@ -8877,15 +9206,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "nodes",
-        "edges"
-      ],
-      "optional_params": [
-        "normalised",
-        "safety_threshold",
-        "graph_id"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8978,7 +9298,16 @@
           "nodes",
           "edges"
         ]
-      }
+      },
+      "required_params": [
+        "edges",
+        "nodes"
+      ],
+      "optional_params": [
+        "graph_id",
+        "normalised",
+        "safety_threshold"
+      ]
     },
     {
       "name": "aec.topo_optimise",
@@ -8991,16 +9320,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "bounding_box"
-      ],
-      "optional_params": [
-        "resolution",
-        "load_node_ids",
-        "support_node_ids",
-        "volume_fraction",
-        "max_iter"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9040,7 +9359,17 @@
         "required": [
           "bounding_box"
         ]
-      }
+      },
+      "required_params": [
+        "bounding_box"
+      ],
+      "optional_params": [
+        "load_node_ids",
+        "max_iter",
+        "resolution",
+        "support_node_ids",
+        "volume_fraction"
+      ]
     },
     {
       "name": "aec.morl_generate",
@@ -9053,16 +9382,6 @@
         "super_admin"
       ],
       "human_only": false,
-      "required_params": [
-        "nodes",
-        "edges"
-      ],
-      "optional_params": [
-        "zone_labels",
-        "reward_weights",
-        "episodes",
-        "seed"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9160,7 +9479,17 @@
           "nodes",
           "edges"
         ]
-      }
+      },
+      "required_params": [
+        "edges",
+        "nodes"
+      ],
+      "optional_params": [
+        "episodes",
+        "reward_weights",
+        "seed",
+        "zone_labels"
+      ]
     },
     {
       "name": "aec.mpnn_propagate",
@@ -9174,16 +9503,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "nodes",
-        "edges"
-      ],
-      "optional_params": [
-        "load_vector",
-        "hidden_dim",
-        "message_steps",
-        "graph_id"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9279,7 +9598,17 @@
           "nodes",
           "edges"
         ]
-      }
+      },
+      "required_params": [
+        "edges",
+        "nodes"
+      ],
+      "optional_params": [
+        "graph_id",
+        "hidden_dim",
+        "load_vector",
+        "message_steps"
+      ]
     },
     {
       "name": "aec.hypergraph_build",
@@ -9293,13 +9622,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "nodes",
-        "hyperedges"
-      ],
-      "optional_params": [
-        "method"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9379,7 +9701,14 @@
           "nodes",
           "hyperedges"
         ]
-      }
+      },
+      "required_params": [
+        "hyperedges",
+        "nodes"
+      ],
+      "optional_params": [
+        "method"
+      ]
     },
     {
       "name": "aec.ifc_rewrite",
@@ -9393,13 +9722,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "nodes",
-        "edges"
-      ],
-      "optional_params": [
-        "target"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9489,7 +9811,14 @@
           "nodes",
           "edges"
         ]
-      }
+      },
+      "required_params": [
+        "edges",
+        "nodes"
+      ],
+      "optional_params": [
+        "target"
+      ]
     },
     {
       "name": "soc.stats",
@@ -9503,13 +9832,13 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {},
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "soc.containments_active",
@@ -9523,13 +9852,13 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {},
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "soc.audit_log",
@@ -9543,10 +9872,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [
-        "limit"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9558,7 +9883,11 @@
           }
         },
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": [
+        "limit"
+      ]
     },
     {
       "name": "supergraph.peers_list",
@@ -9572,13 +9901,13 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [],
-      "optional_params": [],
       "inputSchema": {
         "type": "object",
         "properties": {},
         "required": []
-      }
+      },
+      "required_params": [],
+      "optional_params": []
     },
     {
       "name": "supergraph.query",
@@ -9592,15 +9921,6 @@
         "viewer"
       ],
       "human_only": false,
-      "required_params": [
-        "query"
-      ],
-      "optional_params": [
-        "params",
-        "domains",
-        "journey_id",
-        "deduplicate"
-      ],
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9630,7 +9950,479 @@
         "required": [
           "query"
         ]
-      }
+      },
+      "required_params": [
+        "query"
+      ],
+      "optional_params": [
+        "deduplicate",
+        "domains",
+        "journey_id",
+        "params"
+      ]
+    },
+    {
+      "name": "project.discover",
+      "namespace": "project",
+      "description": "Return compact project-task recommendations, or selected-task prerequisites, tool sequence, and examples. Set include_schemas=true with a task ID to retrieve the registered schemas for that task only.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin",
+        "viewer"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string",
+            "enum": [
+              "configure_project",
+              "ingest_documents",
+              "define_workflow",
+              "query_knowledge",
+              "test_project"
+            ]
+          },
+          "include_schemas": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "required_params": [],
+      "optional_params": [
+        "include_schemas",
+        "task"
+      ]
+    },
+    {
+      "name": "project.plan",
+      "namespace": "project",
+      "description": "Validate a version-1 project manifest and preview supported schema and Journey changes without mutating tenant state. Preflight reports permissions, environment and capability support, resource ownership, and projected licensed brick capacity.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin",
+        "viewer"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "manifest": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "string",
+            "default": "development"
+          },
+          "expected_base_revision": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "manifest"
+        ]
+      },
+      "required_params": [
+        "manifest"
+      ],
+      "optional_params": [
+        "environment",
+        "expected_base_revision"
+      ]
+    },
+    {
+      "name": "project.apply",
+      "namespace": "project",
+      "description": "Apply a current project plan's supported schema and Journey definitions as a content-addressed project revision. Requires the exact plan hash and an idempotency key.",
+      "required_roles": [
+        "admin",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "manifest": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "string",
+            "default": "development"
+          },
+          "expected_base_revision": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "plan_hash": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          },
+          "approval_reference": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "manifest",
+          "plan_hash",
+          "idempotency_key"
+        ]
+      },
+      "required_params": [
+        "idempotency_key",
+        "manifest",
+        "plan_hash"
+      ],
+      "optional_params": [
+        "approval_reference",
+        "environment",
+        "expected_base_revision"
+      ]
+    },
+    {
+      "name": "project.status",
+      "namespace": "project",
+      "description": "Inspect a tenant-scoped project apply or blueprint-import receipt by project and operation ID. Optionally wait up to 30 seconds. Incomplete operations include recovery guidance and are not reported as successful. With project_id='docintel', resolves an existing DocIntel job ID to the same status contract, so a second session can resume by operation ID.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin",
+        "viewer"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string"
+          },
+          "operation_id": {
+            "type": "string"
+          },
+          "wait_seconds": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30,
+            "default": 0
+          }
+        },
+        "required": [
+          "project_id",
+          "operation_id"
+        ]
+      },
+      "required_params": [
+        "operation_id",
+        "project_id"
+      ],
+      "optional_params": [
+        "wait_seconds"
+      ]
+    },
+    {
+      "name": "project.context",
+      "namespace": "project",
+      "description": "Return a redacted project handoff summary with the selected environment, revision, schema and workflow outline, deployment limitations, recent operation IDs, and structured MCP call examples. Does not return credentials, raw graph records, or workflow prompt contents.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin",
+        "viewer"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string",
+            "default": "development"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "required_params": [
+        "project_id"
+      ],
+      "optional_params": [
+        "environment"
+      ]
+    },
+    {
+      "name": "project.build_index",
+      "namespace": "project",
+      "description": "Idempotently build a node property index reported missing by project.plan. Writes a durable receipt before the build starts; a second session can watch it via project.status (project_id='index-build') and an interrupted build is safe to retry.",
+      "required_roles": [
+        "admin",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "property": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "property"
+        ]
+      },
+      "required_params": [
+        "label",
+        "property"
+      ],
+      "optional_params": []
+    },
+    {
+      "name": "test.run",
+      "namespace": "test",
+      "description": "Run bounded schema, authorization-read, Journey, and versioned regression fixtures against fresh local storage. Checks extraction-preview normalization, vector retrieval, groundedness citations, and HITL review state with per-check trace IDs. Does not access live tenant records or call external integrations.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin",
+        "viewer"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "manifest": {
+            "type": "object"
+          },
+          "max_scenarios": {
+            "type": "integer",
+            "default": 100,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "manifest"
+        ]
+      },
+      "required_params": [
+        "manifest"
+      ],
+      "optional_params": [
+        "max_scenarios"
+      ]
+    },
+    {
+      "name": "release.export",
+      "namespace": "release",
+      "description": "Export this tenant's portable application blueprint (schema types, workflow definitions, optional seed records) with a deterministic content fingerprint, ready to promote into a paid target.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin",
+        "viewer"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "include_data": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "required_params": [],
+      "optional_params": [
+        "include_data"
+      ]
+    },
+    {
+      "name": "release.preview",
+      "namespace": "release",
+      "description": "Preview promoting an exported blueprint into this target without changing it: per-section create/update/unchanged changes, dependency findings, the paid-license requirement, rollback support, and whether this exact blueprint was already promoted.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin",
+        "viewer"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "type": "string"
+          },
+          "fingerprint": {
+            "type": "string"
+          },
+          "source_tenant_id": {
+            "type": "string"
+          },
+          "node_types": {
+            "type": "array"
+          },
+          "edge_types": {
+            "type": "array"
+          },
+          "journeys": {
+            "type": "array"
+          },
+          "seed_nodes": {
+            "type": "array"
+          },
+          "seed_edges": {
+            "type": "array"
+          }
+        }
+      },
+      "required_params": [],
+      "optional_params": [
+        "edge_types",
+        "fingerprint",
+        "journeys",
+        "node_types",
+        "schema_version",
+        "seed_edges",
+        "seed_nodes",
+        "source_tenant_id"
+      ]
+    },
+    {
+      "name": "release.promote",
+      "namespace": "release",
+      "description": "Promote an exported blueprint into this paid target as a recorded release. Verifies the fingerprint and dependencies before writing, requires a paid plan or license (free targets get the upgrade link), stores a durable receipt with the prior configuration, and returns the completed receipt on a repeat promotion.",
+      "required_roles": [
+        "admin",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "type": "string"
+          },
+          "fingerprint": {
+            "type": "string"
+          },
+          "source_tenant_id": {
+            "type": "string"
+          },
+          "node_types": {
+            "type": "array"
+          },
+          "edge_types": {
+            "type": "array"
+          },
+          "journeys": {
+            "type": "array"
+          },
+          "seed_nodes": {
+            "type": "array"
+          },
+          "seed_edges": {
+            "type": "array"
+          }
+        }
+      },
+      "required_params": [],
+      "optional_params": [
+        "edge_types",
+        "fingerprint",
+        "journeys",
+        "node_types",
+        "schema_version",
+        "seed_edges",
+        "seed_nodes",
+        "source_tenant_id"
+      ]
+    },
+    {
+      "name": "release.rollback",
+      "namespace": "release",
+      "description": "Restore the configuration recorded before the current promoted release and remove configuration records it created. Application data, including the release's seed records, is retained: configuration rollback is not data recovery.",
+      "required_roles": [
+        "admin",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "operation_id": {
+            "type": "string"
+          },
+          "confirmation": {
+            "type": "string",
+            "enum": [
+              "ROLLBACK"
+            ]
+          }
+        },
+        "required": [
+          "operation_id",
+          "confirmation"
+        ]
+      },
+      "required_params": [
+        "confirmation",
+        "operation_id"
+      ],
+      "optional_params": []
+    },
+    {
+      "name": "release.history",
+      "namespace": "release",
+      "description": "List this tenant's promotion history, newest event first: release version, actor, outcome, and rollbacks, plus the active release.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin",
+        "viewer"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "required_params": [],
+      "optional_params": [
+        "limit"
+      ]
     }
   ]
 }

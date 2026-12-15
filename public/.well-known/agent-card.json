@@ -1,6 +1,6 @@
 {
-  "name": "Purple8 AI Engine",
-  "description": "AI-native complete backend infrastructure: Unified LPG + RDF + Hypergraph, vector search, structured tables, hybrid RAG, stateful workflows (SLAs + HITL), AEC/BIM engineering, SOC & SuperGraph, event automation, and cryptographic governance in one process. Send a question as text or name a skill to call any of the 176 tools.",
+  "name": "Purple8 Hyper Graph",
+  "description": "AI-native complete backend infrastructure: Unified LPG + RDF + Hypergraph, vector search, structured tables, hybrid RAG, stateful workflows (SLAs + HITL), AEC/BIM engineering, SOC & SuperGraph, event automation, and cryptographic governance in one process. Send a question as text or name a skill to call any of the 194 tools.",
   "supportedInterfaces": [
     {
       "url": "https://core.purple8.ai/a2a",
@@ -12,7 +12,7 @@
     "organization": "Purple8 Inc.",
     "url": "https://www.purple8.ai"
   },
-  "version": "0",
+  "version": "1.0.5",
   "documentationUrl": "https://docs.graph.purple8.ai/guides/a2a",
   "capabilities": {
     "streaming": true,
@@ -63,7 +63,9 @@
       "name": "admin.*",
       "description": "Cryptographic audit chain verification, legal holds, data retention policies, and SMTP administration. Invoke a specific tool with message.metadata.skill = one of the tags.",
       "tags": [
+        "admin.agent_health",
         "admin.audit_verify",
+        "admin.bulk_delete",
         "admin.hold_list",
         "admin.hold_place",
         "admin.hold_release",
@@ -74,7 +76,6 @@
         "admin.retention_list",
         "admin.retention_set",
         "admin.retention_sweep",
-        "admin.smtp_configure",
         "admin.smtp_status",
         "admin.storage_scrub"
       ]
@@ -164,6 +165,7 @@
       "name": "graph.*",
       "description": "Unified LPG + RDF + Vector graph engine: read/write LPG nodes & edges, assert/import RDF quads, run conjunctive LPG+RDF semantic_query, hybrid_search, and graph algorithms (PageRank, communities, shortest_path, centrality, link_prediction, Moran's I). Invoke a specific tool with message.metadata.skill = one of the tags.",
       "tags": [
+        "graph.acquire_lease",
         "graph.add_edge",
         "graph.add_edges_bulk",
         "graph.add_node",
@@ -179,11 +181,11 @@
         "graph.communities",
         "graph.counts",
         "graph.delete_edge",
-        "graph.delete_node",
         "graph.dynamic_communities",
         "graph.dynamic_pagerank",
         "graph.edges_count",
         "graph.edges_exist",
+        "graph.embed_nodes",
         "graph.explain_query",
         "graph.fraud_rings",
         "graph.get_edge",
@@ -202,6 +204,8 @@
         "graph.poll_changes",
         "graph.query",
         "graph.recommend",
+        "graph.release_lease",
+        "graph.renew_lease",
         "graph.retract_statement",
         "graph.rolesim",
         "graph.semantic_query",
@@ -266,6 +270,19 @@
       ]
     },
     {
+      "id": "project",
+      "name": "project.*",
+      "description": "project tools. Invoke a specific tool with message.metadata.skill = one of the tags.",
+      "tags": [
+        "project.apply",
+        "project.build_index",
+        "project.context",
+        "project.discover",
+        "project.plan",
+        "project.status"
+      ]
+    },
+    {
       "id": "quantum",
       "name": "quantum.*",
       "description": "Quantum-inspired QUBO/Ising optimisation (routing, scheduling, portfolio allocation, tensor networks). Invoke a specific tool with message.metadata.skill = one of the tags.",
@@ -307,6 +324,18 @@
         "registry.register_tool",
         "registry.remove_tool",
         "registry.test_tool"
+      ]
+    },
+    {
+      "id": "release",
+      "name": "release.*",
+      "description": "release tools. Invoke a specific tool with message.metadata.skill = one of the tags.",
+      "tags": [
+        "release.export",
+        "release.history",
+        "release.preview",
+        "release.promote",
+        "release.rollback"
       ]
     },
     {
@@ -368,6 +397,14 @@
       "tags": [
         "supergraph.peers_list",
         "supergraph.query"
+      ]
+    },
+    {
+      "id": "test",
+      "name": "test.*",
+      "description": "test tools. Invoke a specific tool with message.metadata.skill = one of the tags.",
+      "tags": [
+        "test.run"
       ]
     }
   ]

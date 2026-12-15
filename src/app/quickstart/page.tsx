@@ -631,10 +631,10 @@ curl -s -X POST https://core.purple8.ai/sandbox/instant`}
           </div>
         </section>
 
-        {/* ── Complete 176-Tool MCP Catalog & App-Building Reference (For AI Agents & Developers) ── */}
+        {/* ── Complete 194-Tool MCP Catalog & App-Building Reference (For AI Agents & Developers) ── */}
         <section id="mcp-tool-catalog" className="mb-12 rounded-2xl border border-purple-800/40 bg-[#11111b] p-6 sm:p-8">
           <p className="text-xs font-semibold uppercase tracking-widest text-purple-400">
-            Complete MCP Tool Catalog (176 Tools · 19 Namespaces)
+            Complete MCP Tool Catalog (194 Tools · 22 Namespaces)
           </p>
           <h2 className="mt-2 text-xl font-bold text-white">
             Inspect Every MCP Tool &amp; Schema (Even Without a Connected MCP Client)

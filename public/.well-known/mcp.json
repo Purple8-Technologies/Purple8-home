@@ -2,8 +2,8 @@
   "schemaVersion": "1.0",
   "name": "purple8-hyper-graph",
   "title": "Purple8 AI Engine \u2014 AI-Native Complete Backend",
-  "version": "0.72.0",
-  "description": "In-process multi-model AI execution engine: Unified LPG (openCypher) + RDF (N-Quads) + Hypergraph, HNSW Vector Search, Structured Table & Document Store, Hybrid GraphRAG, Stateful Journey Workflows with SLAs & HITL Gates, AEC/BIM Engineering, SOC & SuperGraph, Event Scheduler, Signed Webhooks, Quantum-Inspired QUBO Optimisation, and Cryptographic Audit Governance exposed via 176 RBAC-governed MCP tools across 19 namespaces.",
+  "version": "1.0.5",
+  "description": "In-process multi-model AI execution engine: Unified LPG (openCypher) + RDF (N-Quads) + Hypergraph, HNSW Vector Search, Structured Table & Document Store, Hybrid GraphRAG, Stateful Journey Workflows with SLAs & HITL Gates, AEC/BIM Engineering, SOC & SuperGraph, Event Scheduler, Signed Webhooks, Quantum-Inspired QUBO Optimisation, Project Lifecycle, and Cryptographic Audit Governance exposed via 194 RBAC-governed MCP tools across 22 namespaces.",
   "provider": {
     "organization": "Purple8, Inc.",
     "url": "https://www.purple8.ai",
@@ -14,6 +14,7 @@
   "endpoints": {
     "streamableHttp": "https://core.purple8.ai/mcp",
     "sse": "https://core.purple8.ai/mcp/sse",
+    "recommendedDefault": "https://core.purple8.ai/mcp",
     "recommendedStarter": "https://core.purple8.ai/mcp?profile=starter",
     "recommendedBuilder": "https://core.purple8.ai/mcp?profile=builder",
     "invokeRest": "https://core.purple8.ai/mcp/invoke"
@@ -36,34 +37,34 @@
   "profiles": [
     {
       "id": "starter",
-      "name": "Starter (Core 28)",
-      "description": "Focused 28-tool starter belt for Claude Desktop, Cursor, Copilot, and rapid app building: Schema modeling, Unified LPG + RDF graph CRUD/queries, hybrid search, structured table & Markdown commit, and Journey workflows + HITL.",
-      "tool_count": 28,
+      "name": "Starter (Task-aware 35, optional)",
+      "description": "Optional focused 35-tool starter belt for task-based app building: project discovery and lifecycle, bounded tests, schema modeling, Unified LPG + RDF graph operations, ingestion, retrieval, and Journey workflows.",
+      "tool_count": 35,
       "url": "https://core.purple8.ai/mcp?profile=starter"
     },
     {
       "id": "builder",
-      "name": "App Builder (117 tools)",
+      "name": "App Builder",
       "description": "Full application-building toolbelt for Cursor, Claude Code, and Copilot: all Starter tools plus schema modeling, structured tables, memory, model routing, webhooks, scheduled triggers, feedback loops, and tool federation.",
-      "tool_count": 117,
+      "tool_count": 128,
       "url": "https://core.purple8.ai/mcp?profile=builder"
     },
     {
       "id": "ops",
-      "name": "Operations & Governance (37 tools)",
+      "name": "Operations & Governance (39 tools)",
       "description": "Operational monitoring, SLA alerts, HITL approvals, Sentinel findings, guardrails, and audit/retention compliance.",
-      "tool_count": 37,
+      "tool_count": 39,
       "url": "https://core.purple8.ai/mcp?profile=ops"
     },
     {
       "id": "full",
-      "name": "Full Platform (All 176 tools)",
-      "description": "Complete 176-tool manifest across all 19 namespaces, including AEC/BIM engineering, SOC, SuperGraph, quantum optimization, evolutionary search, Sentinel, and system administration.",
-      "tool_count": 176,
+      "name": "Full Platform (all tools)",
+      "description": "Complete tool manifest across every namespace, including project lifecycle, AEC/BIM engineering, SOC, SuperGraph, quantum optimization, evolutionary search, Sentinel, and system administration.",
+      "tool_count": 194,
       "url": "https://core.purple8.ai/mcp"
     }
   ],
-  "toolCount": 176,
+  "toolCount": 194,
   "namespaces": [
     "admin",
     "aec",
@@ -76,14 +77,17 @@
     "journey",
     "memory",
     "models",
+    "project",
     "quantum",
     "rag",
     "registry",
+    "release",
     "scheduler",
     "schema",
     "sentinel",
     "soc",
-    "supergraph"
+    "supergraph",
+    "test"
   ],
   "capabilities": {
     "unifiedLpgAndRdf": true,

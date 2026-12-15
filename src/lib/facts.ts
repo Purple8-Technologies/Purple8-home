@@ -10,7 +10,7 @@
 
 export const FACTS = {
   // ── Product surface ────────────────────────────────────────────────
-  mcpTools: "170+", //           source: purple8-graph mcp_server.py (176 exact)
+  mcpTools: "170+", //           source: purple8-graph Canonical Facts on main (194 exact in v1.0.5)
   docFormats: "70+", //          source: Purple8-DocIntel DocumentFormat enum
   languages: "75+", //           source: DocIntel lingua detector
 

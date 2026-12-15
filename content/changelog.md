@@ -1,10 +1,26 @@
 ---
 title: "Changelog"
 description: "What's new in Purple8 Hyper Graph and Purple8 DocIntel: bug fixes, new features, and improvements shipped to the developer tier."
-date: "2026-10-30"
+date: "2026-12-15"
 ---
 
 Every release shipped to the free developer tier is listed here. We follow [Semantic Versioning](https://semver.org/) and [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+---
+
+## MCP documentation refresh - 15 December 2026
+
+- **Current GitHub `main` MCP inventory**: Purple8 Hyper Graph / AI Engine is
+  `v1.0.5` with **194 MCP tools across 22 namespaces**. Purple8 DocIntel is
+  `v0.12.7` with **13 MCP tools**. The hosted server table, registry manifest,
+  discovery manifest, agent card, and generated tool manifest now use these
+  versions and counts.
+- **Endpoints and authentication**: Both products document Streamable HTTP at
+  `/mcp`, the legacy SSE endpoint at `/mcp/sse`, and `X-API-Key` authentication.
+  Hyper Graph also supports OAuth 2.1 and bearer authentication; DocIntel also
+  accepts bearer authentication. The documentation counts describe GitHub
+  `main`, while a deployed instance's `tools/list` response remains the
+  authoritative runtime inventory.
 
 ---
 
