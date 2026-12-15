@@ -8,12 +8,20 @@
 Purple8, Inc. builds self-contained, AI-native execution infrastructure that replaces the fragmented 8 to 12 vendor AI stack (relational database, property/RDF graph database, vector database, document intelligence parser, RAG pipeline, stateful workflow orchestrator, auth/RBAC, KMS encryption, and SIEM/governance) with **one unified execution substrate** operated directly by AI agents over the Model Context Protocol (MCP) and supervised by humans.
 
 ### Two Core Products
-1. **Purple8 AI Engine (`v0.72.0`)** - Documentation: https://docs.graph.purple8.ai (`https://docs.graph.purple8.ai/llms.txt` · Discovery: `https://www.purple8.ai/.well-known/mcp.json`)
+1. **Purple8 AI Engine (`v1.0.5`)** - Documentation: https://docs.graph.purple8.ai (`https://docs.graph.purple8.ai/llms.txt` · Discovery: `https://www.purple8.ai/.well-known/mcp.json`)
    - In-process multi-model execution engine: **Unified LPG (Labeled Property Graph / openCypher) + RDF (Semantic Triples / N-Quads) + Hypergraph + Temporal Graph**, Semantic Vector Search, Document & Structured Table Store, Full-Text Search, Self-Tuning Hybrid GraphRAG, Stateful Journey Workflows with SLAs & Human-in-the-Loop (HITL) Gates, AEC/BIM Engineering, SOC & SuperGraph, Event Scheduler, Signed Webhooks, Quantum-Inspired QUBO Optimisation, 4-Tier RBAC, AES-256-GCM Envelope Encryption (Local/Vault/AWS/GCP/Azure KMS), and Autonomous SOC Containment.
-   - Exposes **176 governed MCP tools across 19 namespaces** (`/mcp?profile=starter|builder|ops|full`).
-2. **Purple8 DocIntel (`v0.12.5`)** - Documentation: https://docs.docintel.purple8.ai (`https://docs.docintel.purple8.ai/llms.txt`)
+   - Exposes **194 governed MCP tools across 22 namespaces** (`/mcp?profile=starter|builder|ops|full`).
+2. **Purple8 DocIntel (`v0.12.7`)** - Documentation: https://docs.docintel.purple8.ai (`https://docs.docintel.purple8.ai/llms.txt`)
    - Universal document intelligence engine parsing **70+ document formats** (PDF, DOCX, XLSX, PPTX, HTML, EML, IFC/BIM, DXF/DWG/STEP CAD, SAP IDoc, OCR images) across **75+ languages**.
    - Exposes 13 native MCP tools at `/mcp` and A2A 1.0 at `/a2a`.
+
+### Hosted MCP Servers
+| Server | Streamable HTTP endpoint | Legacy SSE endpoint | Authentication |
+|---|---|---|---|
+| Purple8 AI Engine / Hyper Graph | `https://core.purple8.ai/mcp` | `https://core.purple8.ai/mcp/sse` | `X-API-Key`, OAuth 2.1, or `Authorization: Bearer <JWT/API key>` |
+| Purple8 DocIntel | `https://docintel.purple8.ai/mcp` | `https://docintel.purple8.ai/mcp/sse` | `X-API-Key` or `Authorization: Bearer <key>` |
+
+The published tool counts track the product repositories' `main` branches. A deployment may expose a different build; query its MCP `tools/list` for the authoritative runtime manifest.
 
 ---
 
@@ -22,7 +30,7 @@ Purple8, Inc. builds self-contained, AI-native execution infrastructure that rep
 Full step-by-step blueprint: https://docs.graph.purple8.ai/guides/ai-agent-blueprint
 
 ### Phase 1 — Configure the Complete Backend Over MCP (Zero Server LLM or DocIntel Required)
-When connected via MCP (`/mcp?profile=starter` [28 tools] or `/mcp?profile=builder` [117 tools]), **you (the AI agent) are the backend developer and reasoning engine**. You do **not** need a server-side LLM key or DocIntel configured to build or operate the backend:
+When connected via MCP (`/mcp?profile=starter` [35 tools] or `/mcp?profile=builder` [128 tools]), **you (the AI agent) are the backend developer and reasoning engine**. You do **not** need a server-side LLM key or DocIntel configured to build or operate the backend:
 - **Schema (`schema.*`):** `schema.define_node_type`, `schema.define_edge_type`, `schema.validate` (supports `string`, `integer`, `float`/`number`, `boolean`, `datetime`, `list`/`array`, `dict`/`object`).
 - **Unified LPG + RDF on a Single Instance (`graph.*`):**
   - Use **LPG** (`graph.add_node`, `graph.add_edge`) for operational entities, mutable state, and vector embeddings. *(Note: `graph.add_node` takes `type` as a singular string, not `labels` list.)*
@@ -84,7 +92,7 @@ Full methodology and conditions: https://www.purple8.ai/benchmarks/
 All tiers include **unlimited MCP agent connections** (we never meter by agent connection count; pricing scales by capacity and operational guarantees). Full comparison & Stripe checkout: https://www.purple8.ai/pricing/
 
 ### Product 1 — Purple8 AI Engine (AI-Native Application Backend)
-- **Free Playground ($0):** `10K` nodes Cloud Sandbox (`https://core.purple8.ai/mcp?profile=starter` / `POST /sandbox/instant`) or `50K` nodes Local Docker (`install.sh`) · All 176 MCP tools · 1-click blueprint export.
+- **Free Playground ($0):** `10K` nodes Cloud Sandbox (`https://core.purple8.ai/mcp?profile=starter` / `POST /sandbox/instant`) or `50K` nodes Local Docker (`install.sh`) · All 194 MCP tools · 1-click blueprint export.
 - **Builder ($39/mo · $32/mo annual):** `250K` nodes · Shared Purple8 Cloud *(or Self-Hosted license)* · Unlimited MCP connections · BYO LLM key · Email support (`/checkout/create-session/?plan=builder&billing=monthly`).
 - **Production ($149/mo · $124/mo annual):** `1M` nodes · Automated daily cloud backups & restore · High Availability (`SYNC` replication) · Health/SLA monitoring · Production support (`/checkout/create-session/?plan=production&billing=monthly`).
 - **Growth ($499/mo · $415/mo annual):** `5M` nodes · Multi-tenant RBAC & team controls · OIDC / SSO · Cloud KMS integration · Priority support (`/checkout/create-session/?plan=growth&billing=monthly`).

@@ -18,13 +18,13 @@ startCommand:
       profile:
         type: string
         title: MCP Tool Profile
-        description: Focused tool profile (starter=28 tools, builder=117 tools, ops=37 tools, full=176 tools).
+        description: Focused tool profile (starter=35 tools, builder=128 tools, ops=39 tools, full=194 tools).
         enum:
           - starter
           - builder
           - ops
           - full
-        default: starter
+        default: full
   commandFunction: |-
     (config) => ({
       command: 'python',
