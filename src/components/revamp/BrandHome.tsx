@@ -92,7 +92,7 @@ export default function BrandHome() {
             Read · Remember · Reason · Answer · Run · Protect · Prove · One Engine built to solve complex problems.
           </p>
           <p className="mt-3 max-w-2xl text-xs leading-relaxed text-[var(--p8-muted)] sm:text-sm">
-            The complete AI-native application backend (170+ MCP tools across 22 namespaces) &amp; 70+ format document intelligence - available as <strong className="text-[var(--p8-fg)]">Purple8 Cloud (from $39/mo)</strong> for builders &amp; startups, or <strong className="text-[var(--p8-fg)]">Self-Hosted / Sovereign VPC &amp; Air-Gapped</strong> for enterprises.
+            The complete AI-native application backend (220+ MCP tools across 24 namespaces) &amp; 70+ format document intelligence - available as <strong className="text-[var(--p8-fg)]">Purple8 Cloud (from $39/mo)</strong> for builders &amp; startups, or <strong className="text-[var(--p8-fg)]">Self-Hosted / Sovereign VPC &amp; Air-Gapped</strong> for enterprises.
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">

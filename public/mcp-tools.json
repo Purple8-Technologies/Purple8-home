@@ -1,40 +1,40 @@
 {
   "name": "purple8-hyper-graph",
-  "version": "1.0.5",
-  "tool_count": 194,
-  "namespace_count": 22,
+  "version": "1.0.6",
+  "tool_count": 222,
+  "namespace_count": 24,
   "default_profile": "full",
   "profiles": [
     {
       "id": "starter",
-      "name": "Starter (Task-aware 35, optional)",
-      "description": "Optional focused 35-tool starter belt for task-based app building: project discovery and lifecycle, bounded tests, schema modeling, Unified LPG + RDF graph operations, ingestion, retrieval, and Journey workflows.",
-      "tool_count": 35
+      "name": "Starter (Task-aware 39, optional)",
+      "description": "Optional focused 39-tool starter belt for task-based app building: guided first-five-minutes, project discovery and lifecycle, bounded tests, schema modeling, Unified LPG + RDF graph operations, ingestion, retrieval, and Journey workflows.",
+      "tool_count": 39
     },
     {
       "id": "builder",
       "name": "App Builder",
-      "description": "Full application-building toolbelt for Cursor, Claude Code, and Copilot: all Starter tools plus schema modeling, structured tables, memory, model routing, webhooks, scheduled triggers, feedback loops, and tool federation.",
-      "tool_count": 128
+      "description": "Full application-building toolbelt for Cursor, Claude Code, and Copilot: all Starter tools plus schema modeling, structured tables, memory, model routing, webhooks, scheduled triggers, feedback loops, tool federation, and Lean Six Sigma transformation.",
+      "tool_count": 156
     },
     {
       "id": "ops",
-      "name": "Operations & Governance (37 tools)",
+      "name": "Operations & Governance (39 tools)",
       "description": "Operational monitoring, SLA alerts, HITL approvals, Sentinel findings, guardrails, and audit/retention compliance.",
       "tool_count": 39
     },
     {
       "id": "full",
       "name": "Full Platform (all tools)",
-      "description": "Complete tool manifest across every namespace, including project lifecycle, AEC/BIM engineering, SOC, SuperGraph, quantum optimization, evolutionary search, Sentinel, and system administration.",
-      "tool_count": 194
+      "description": "Complete tool manifest across every namespace, including transformation, project lifecycle, AEC/BIM engineering, SOC, SuperGraph, quantum optimization, evolutionary search, Sentinel, and system administration.",
+      "tool_count": 222
     }
   ],
   "tools": [
     {
       "name": "rag.query",
       "namespace": "rag",
-      "description": "Flat Vector RAG \u2014 retrieves the most relevant graph nodes by pure vector similarity (HNSW + RRF fusion + keyword fallback), then calls the configured LLM to generate a grounded answer.  Fastest of the three RAG modes (p50 ~45 ms, MRR 0.64); best for single-hop factual questions.  Use rag.graph_query or rag.hybrid_query for multi-hop or relationship-heavy questions.",
+      "description": "Flat Vector RAG — retrieves the most relevant graph nodes by pure vector similarity (HNSW + RRF fusion + keyword fallback), then calls the configured LLM to generate a grounded answer.  Fastest of the three RAG modes (p50 ~45 ms, MRR 0.64); best for single-hop factual questions.  Use rag.graph_query or rag.hybrid_query for multi-hop or relationship-heavy questions.",
       "required_roles": [
         "admin",
         "contributor",
@@ -63,7 +63,7 @@
     {
       "name": "rag.graph_query",
       "namespace": "rag",
-      "description": "Graph-native RAG \u2014 seeds the search with vector-nearest nodes, then expands a multi-hop BFS subgraph and builds a relationship-rich context before LLM generation.  MRR 0.76, multi-hop accuracy 0.79.  ~4x slower than flat RAG (p50 ~180 ms).  Use rag.hybrid_query for best accuracy.",
+      "description": "Graph-native RAG — seeds the search with vector-nearest nodes, then expands a multi-hop BFS subgraph and builds a relationship-rich context before LLM generation.  MRR 0.76, multi-hop accuracy 0.79.  ~4x slower than flat RAG (p50 ~180 ms).  Use rag.hybrid_query for best accuracy.",
       "required_roles": [
         "admin",
         "contributor",
@@ -125,19 +125,19 @@
         "question"
       ],
       "optional_params": [
-        "label_filter",
         "max_hops",
-        "max_nodes",
-        "max_tokens",
         "seed_k",
-        "temperature",
-        "write_inferred"
+        "max_nodes",
+        "write_inferred",
+        "label_filter",
+        "max_tokens",
+        "temperature"
       ]
     },
     {
       "name": "rag.hybrid_query",
       "namespace": "rag",
-      "description": "Hybrid Graph-Vector RAG \u2014 fuses vector similarity AND graph structural signals at every stage: dual-seed fusion (Weighted RRF over vector rank + degree centrality), vector-guided BFS, and semantic path scoring.  Highest accuracy: MRR 0.85, multi-hop 0.91.  ~5x slower (p50 ~240 ms).  Recommended as the default RAG tool for agents that need high quality.",
+      "description": "Hybrid Graph-Vector RAG — fuses vector similarity AND graph structural signals at every stage: dual-seed fusion (Weighted RRF over vector rank + degree centrality), vector-guided BFS, and semantic path scoring.  Highest accuracy: MRR 0.85, multi-hop 0.91.  ~5x slower (p50 ~240 ms).  Recommended as the default RAG tool for agents that need high quality.",
       "required_roles": [
         "admin",
         "contributor",
@@ -216,7 +216,7 @@
           },
           "collection_profile": {
             "type": "string",
-            "description": "Name of a saved CollectionProfile (from rag.tune_collection save_as).  Fills in mode/fusion_alpha/max_hops/seed_k as defaults \u2014 explicit params always win."
+            "description": "Name of a saved CollectionProfile (from rag.tune_collection save_as).  Fills in mode/fusion_alpha/max_hops/seed_k as defaults — explicit params always win."
           }
         },
         "required": [
@@ -227,18 +227,18 @@
         "question"
       ],
       "optional_params": [
-        "collection_profile",
-        "fusion_alpha",
-        "label_filter",
-        "max_hops",
-        "max_nodes",
-        "max_tokens",
         "mode",
+        "fusion_alpha",
+        "max_hops",
         "seed_k",
-        "semantic_path_scoring",
-        "temperature",
+        "max_nodes",
+        "write_inferred",
         "vector_expansion",
-        "write_inferred"
+        "semantic_path_scoring",
+        "label_filter",
+        "max_tokens",
+        "temperature",
+        "collection_profile"
       ]
     },
     {
@@ -274,7 +274,7 @@
     {
       "name": "rag.tune_collection",
       "namespace": "rag",
-      "description": "Grid-search hybrid RAG retrieval parameters against a small eval set and return the best-performing configuration.  Runs profile_collection() to derive a topology-aware baseline, then evaluates combinations of fusion_alpha / expand_hops / seed_k using token-F1 between retrieved context and expected answers (retrieval-only mode \u2014 no LLM generation).  Returns best_params, best_score, baseline_score, improvement_pct, and full grid_results.  Requires an LLM provider configured (embedding step only).  Call after rag.profile_collection when you want autonomous param optimisation or when retrieval quality has degraded due to corpus drift.",
+      "description": "Grid-search hybrid RAG retrieval parameters against a small eval set and return the best-performing configuration.  Runs profile_collection() to derive a topology-aware baseline, then evaluates combinations of fusion_alpha / expand_hops / seed_k using token-F1 between retrieved context and expected answers (retrieval-only mode — no LLM generation).  Returns best_params, best_score, baseline_score, improvement_pct, and full grid_results.  Requires an LLM provider configured (embedding step only).  Call after rag.profile_collection when you want autonomous param optimisation or when retrieval quality has degraded due to corpus drift.",
       "required_roles": [
         "admin",
         "contributor",
@@ -303,7 +303,7 @@
                 "expected_answer"
               ]
             },
-            "description": "5\u201320 question/expected_answer pairs to evaluate retrieval quality.",
+            "description": "5–20 question/expected_answer pairs to evaluate retrieval quality.",
             "minItems": 1,
             "maxItems": 50
           },
@@ -321,7 +321,7 @@
           },
           "save_as": {
             "type": "string",
-            "description": "If provided, persist best_params as a named CollectionProfile after tuning.  Pass this name to rag.hybrid_query collection_profile to auto-apply the optimal params on every subsequent query \u2014 zero manual config required."
+            "description": "If provided, persist best_params as a named CollectionProfile after tuning.  Pass this name to rag.hybrid_query collection_profile to auto-apply the optimal params on every subsequent query — zero manual config required."
           }
         },
         "required": [
@@ -410,8 +410,8 @@
         "query_text"
       ],
       "optional_params": [
-        "k",
-        "label"
+        "label",
+        "k"
       ]
     },
     {
@@ -451,8 +451,8 @@
         "query_text"
       ],
       "optional_params": [
-        "k",
-        "label"
+        "label",
+        "k"
       ]
     },
     {
@@ -503,8 +503,8 @@
       ],
       "optional_params": [
         "depth",
-        "direction",
-        "edge_type"
+        "edge_type",
+        "direction"
       ]
     },
     {
@@ -558,17 +558,17 @@
         "node_id"
       ],
       "optional_params": [
+        "type",
         "label",
-        "labels",
         "node_type",
-        "properties",
-        "type"
+        "labels",
+        "properties"
       ]
     },
     {
       "name": "graph.add_edge",
       "namespace": "graph",
-      "description": "Create a directed edge (relationship) between two existing nodes.  This is the primary agentic handoff mechanism \u2014 agents write their output as edges (e.g. DERIVED_FROM, RISK_ASSESSMENT, EXTRACTED_FROM) so downstream agents can discover work by querying graph state rather than passing messages.  edge_id is auto-generated (UUID4) when omitted.  Requires editor role.",
+      "description": "Create a directed edge (relationship) between two existing nodes.  This is the primary agentic handoff mechanism — agents write their output as edges (e.g. DERIVED_FROM, RISK_ASSESSMENT, EXTRACTED_FROM) so downstream agents can discover work by querying graph state rather than passing messages.  edge_id is auto-generated (UUID4) when omitted.  Requires editor role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -613,9 +613,9 @@
         ]
       },
       "required_params": [
-        "edge_type",
         "source_id",
-        "target_id"
+        "target_id",
+        "edge_type"
       ],
       "optional_params": [
         "edge_id",
@@ -626,7 +626,7 @@
     {
       "name": "graph.update_node",
       "namespace": "graph",
-      "description": "Update properties or labels on an existing node.  Properties are merged with existing values (patch semantics \u2014 only the keys you supply are changed).  Labels replace the full label set when provided.  Use this to advance agent relay state, e.g. setting {\"status\": \"enriched\", \"handoff_to\": null} to hand off work to the next agent in a relay pipeline.  Requires editor role.",
+      "description": "Update properties or labels on an existing node.  Properties are merged with existing values (patch semantics — only the keys you supply are changed).  Labels replace the full label set when provided.  Use this to advance agent relay state, e.g. setting {\"status\": \"enriched\", \"handoff_to\": null} to hand off work to the next agent in a relay pipeline.  Requires editor role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -666,9 +666,9 @@
         "node_id"
       ],
       "optional_params": [
-        "if_version",
+        "properties",
         "labels",
-        "properties"
+        "if_version"
       ]
     },
     {
@@ -796,7 +796,7 @@
           },
           "dedupe_scope": {
             "type": "string",
-            "description": "AG-6 content-addressed idempotent ingest: the same content in this scope is extracted and indexed only once \u2014 repeats return duplicate_of_existing without re-running DocIntel."
+            "description": "AG-6 content-addressed idempotent ingest: the same content in this scope is extracted and indexed only once — repeats return duplicate_of_existing without re-running DocIntel."
           },
           "auto_commit": {
             "type": "boolean",
@@ -825,16 +825,16 @@
         ]
       },
       "required_params": [
-        "source_name",
-        "text"
+        "text",
+        "source_name"
       ],
       "optional_params": [
-        "auto_commit",
-        "dedupe_scope",
-        "file_ref",
-        "job_id",
         "profile_hint",
-        "wait_seconds"
+        "dedupe_scope",
+        "auto_commit",
+        "job_id",
+        "wait_seconds",
+        "file_ref"
       ]
     },
     {
@@ -948,7 +948,7 @@
             "type": "object"
           },
           "DocumentContextClaims": {
-            "description": "Content-derived 4D context-signal fields \u2014 the *claim* half of the barcode.\n\nThese are extracted from the document by Purple8-DocIntel and are, by nature,\n*claims* (the document asserting facts about itself), as opposed to the\nengine-stamped high-trust fields (``_ctx.ingested_at`` / ``_ctx.tenant`` /\n``_ctx.ingest_actor``) which the graph engine writes itself.\n\nEvery field is **optional** \u2014 the barcode degrades gracefully when a signal is\nabsent (missing \u2192 neutral at scoring time, never a penalty).  The ingest\nrouter translates these to reserved ``_ctx.*`` node properties and runs\n:func:`~purple8_graph.core.context_signal.validate_context_types` before\nwriting, so a malformed claim is rejected at the boundary rather than silently\ncorrupting the retrieval scorer downstream.  See ``purple8-company: ip/trade-secrets/context-signal-4d.md``.",
+            "description": "Content-derived 4D context-signal fields — the *claim* half of the barcode.\n\nThese are extracted from the document by Purple8-DocIntel and are, by nature,\n*claims* (the document asserting facts about itself), as opposed to the\nengine-stamped high-trust fields (``_ctx.ingested_at`` / ``_ctx.tenant`` /\n``_ctx.ingest_actor``) which the graph engine writes itself.\n\nEvery field is **optional** — the barcode degrades gracefully when a signal is\nabsent (missing → neutral at scoring time, never a penalty).  The ingest\nrouter translates these to reserved ``_ctx.*`` node properties and runs\n:func:`~purple8_graph.core.context_signal.validate_context_types` before\nwriting, so a malformed claim is rejected at the boundary rather than silently\ncorrupting the retrieval scorer downstream.  See ``purple8-company: ip/trade-secrets/context-signal-4d.md``.",
             "properties": {
               "content_time": {
                 "anyOf": [
@@ -1148,7 +1148,7 @@
             "type": "object"
           },
           "LinkRule": {
-            "description": "One declared Row \u2192 entity link (spec \u00a76).",
+            "description": "One declared Row → entity link (spec §6).",
             "properties": {
               "column": {
                 "maxLength": 256,
@@ -1401,7 +1401,7 @@
           },
           "build_similarity_edges": {
             "default": true,
-            "description": "Build SIMILAR_TO edges to cross-batch neighbours via vector search. On by default \u2014 turns every commit into a native hybrid ingest.",
+            "description": "Build SIMILAR_TO edges to cross-batch neighbours via vector search. On by default — turns every commit into a native hybrid ingest.",
             "title": "Build Similarity Edges",
             "type": "boolean"
           },
@@ -1431,7 +1431,7 @@
               }
             ],
             "default": null,
-            "description": "Content-hash / File node ID for a file-backed commit. When provided, the orchestrator creates File \u2192 HAS_CHUNK \u2192 Chunk edges.",
+            "description": "Content-hash / File node ID for a file-backed commit. When provided, the orchestrator creates File → HAS_CHUNK → Chunk edges.",
             "title": "File Id"
           },
           "raw_text": {
@@ -1472,31 +1472,31 @@
         "relationships"
       ],
       "optional_params": [
-        "build_similarity_edges",
-        "chunking_hint",
-        "context",
         "dedupe_scope",
         "dedupe_sha256",
-        "doc_type",
-        "file_bytes_b64",
-        "file_id",
-        "file_ref",
         "identity_policy",
-        "links",
+        "source_name",
+        "metadata",
+        "doc_type",
+        "chunking_hint",
+        "section_boundaries",
+        "suggested_embedding_model",
         "markdown",
         "markdown_sections",
-        "metadata",
-        "pages",
-        "raw_text",
-        "section_boundaries",
-        "session_id",
-        "similarity_k",
-        "similarity_threshold",
-        "source_name",
-        "suggested_embedding_model",
         "tables",
-        "update_entities",
-        "upsert"
+        "pages",
+        "links",
+        "file_ref",
+        "file_bytes_b64",
+        "context",
+        "session_id",
+        "build_similarity_edges",
+        "similarity_threshold",
+        "similarity_k",
+        "file_id",
+        "raw_text",
+        "upsert",
+        "update_entities"
       ]
     },
     {
@@ -1569,9 +1569,9 @@
         "url"
       ],
       "optional_params": [
-        "base_version",
+        "re_extract",
         "intent",
-        "re_extract"
+        "base_version"
       ]
     },
     {
@@ -1620,10 +1620,10 @@
         "file_id"
       ],
       "optional_params": [
-        "classification",
-        "description",
         "filename",
-        "tags"
+        "description",
+        "tags",
+        "classification"
       ]
     },
     {
@@ -1753,8 +1753,8 @@
         ]
       },
       "required_params": [
-        "rules",
-        "table_id"
+        "table_id",
+        "rules"
       ],
       "optional_params": [
         "replace"
@@ -1790,15 +1790,15 @@
         ]
       },
       "required_params": [
-        "columns",
-        "table_id"
+        "table_id",
+        "columns"
       ],
       "optional_params": []
     },
     {
       "name": "data.query_table_rows",
       "namespace": "data",
-      "description": "Filter one table's rows. 'where' maps a column to a value (equality) or to operators {$eq,$ne,$lt,$lte,$gt,$gte,$in,$nin,$exists}. Indexed typed columns compare as numbers / ISO dates / bools and operands are parsed like cells (\"\u00a31,200\", \"3 March 2025\"); other columns compare strings. Call data.index_table_columns first to range-filter a numeric or date column. Returns rows ordered by row_index, each with its cells.",
+      "description": "Filter one table's rows. 'where' maps a column to a value (equality) or to operators {$eq,$ne,$lt,$lte,$gt,$gte,$in,$nin,$exists}. Indexed typed columns compare as numbers / ISO dates / bools and operands are parsed like cells (\"£1,200\", \"3 March 2025\"); other columns compare strings. Call data.index_table_columns first to range-filter a numeric or date column. Returns rows ordered by row_index, each with its cells.",
       "required_roles": [
         "admin",
         "contributor",
@@ -1831,8 +1831,8 @@
         "table_id"
       ],
       "optional_params": [
-        "limit",
-        "where"
+        "where",
+        "limit"
       ]
     },
     {
@@ -1864,8 +1864,8 @@
         ]
       },
       "required_params": [
-        "entity_id",
-        "journey_type"
+        "journey_type",
+        "entity_id"
       ],
       "optional_params": []
     },
@@ -1912,7 +1912,7 @@
     {
       "name": "journey.status",
       "namespace": "journey",
-      "description": "Return the full state and audit trail for a journey instance \u2014 every stage transition, AI recommendation, and HITL decision.",
+      "description": "Return the full state and audit trail for a journey instance — every stage transition, AI recommendation, and HITL decision.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2125,12 +2125,12 @@
       },
       "required_params": [],
       "optional_params": [
-        "ai_enabled",
-        "description",
-        "journey_type",
         "operation",
-        "overwrite",
-        "stages"
+        "ai_enabled",
+        "journey_type",
+        "description",
+        "stages",
+        "overwrite"
       ]
     },
     {
@@ -2181,11 +2181,11 @@
       },
       "required_params": [],
       "optional_params": [
-        "entity_id",
         "journey_type",
+        "entity_id",
+        "status",
         "list_types",
-        "runtime_status",
-        "status"
+        "runtime_status"
       ]
     },
     {
@@ -2313,15 +2313,15 @@
       },
       "required_params": [],
       "optional_params": [
-        "event_id",
-        "expected_stage_entered_at",
-        "instance_id",
         "journey_type",
-        "limit",
-        "notes",
-        "offset",
         "operation",
-        "reason"
+        "instance_id",
+        "event_id",
+        "notes",
+        "reason",
+        "expected_stage_entered_at",
+        "limit",
+        "offset"
       ]
     },
     {
@@ -2363,8 +2363,8 @@
       },
       "required_params": [],
       "optional_params": [
-        "assigned_role",
         "instance_id",
+        "assigned_role",
         "status"
       ]
     },
@@ -2425,21 +2425,21 @@
         ]
       },
       "required_params": [
+        "task_id",
         "action",
-        "actor",
-        "task_id"
+        "actor"
       ],
       "optional_params": [
-        "advance_to_stage",
         "decision",
-        "new_assigned_role",
-        "notes"
+        "advance_to_stage",
+        "notes",
+        "new_assigned_role"
       ]
     },
     {
       "name": "journey.audit",
       "namespace": "journey",
-      "description": "Retrieve the immutable audit trail for a journey instance.  Returns every stage transition, HITL decision, SLA event, and AI-step note recorded against the instance, in chronological order.  The audit trail is append-only \u2014 nothing can be deleted or mutated.  Use this to review what happened, why an instance stalled, or what an AI agent decided at each step.  Requires viewer role.",
+      "description": "Retrieve the immutable audit trail for a journey instance.  Returns every stage transition, HITL decision, SLA event, and AI-step note recorded against the instance, in chronological order.  The audit trail is append-only — nothing can be deleted or mutated.  Use this to review what happened, why an instance stalled, or what an AI agent decided at each step.  Requires viewer role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2475,7 +2475,7 @@
     {
       "name": "data.ingest_file",
       "namespace": "data",
-      "description": "Send a document file (PDF, DOCX, PPTX, XLSX, HTML, IFC, CSV, \u2026) to Purple8 DocIntel for parsing, entity extraction, and graph ingestion.  The document is fetched by DocIntel from a public URL, not a local path. The complete extraction is committed only when finished successfully. auto_commit=false returns a review-only preview; pending jobs return job_id for resumption. URL extraction does not retain original bytes in Graph; supply file_ref or commit an original separately. Use this when the knowledge source is a document rather than raw text.  Requires editor role and DocIntel to be running. After an interrupted write, ask the user to confirm a retry; use data.commit with the retained reviewed payload instead of re-extracting.",
+      "description": "Send a document file (PDF, DOCX, PPTX, XLSX, HTML, IFC, CSV, …) to Purple8 DocIntel for parsing, entity extraction, and graph ingestion.  The document is fetched by DocIntel from a public URL, not a local path. The complete extraction is committed only when finished successfully. auto_commit=false returns a review-only preview; pending jobs return job_id for resumption. URL extraction does not retain original bytes in Graph; supply file_ref or commit an original separately. Use this when the knowledge source is a document rather than raw text.  Requires editor role and DocIntel to be running. After an interrupted write, ask the user to confirm a retry; use data.commit with the retained reviewed payload instead of re-extracting.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2508,7 +2508,7 @@
           },
           "dedupe_scope": {
             "type": "string",
-            "description": "AG-6 content-addressed idempotent ingest: the same content in this scope is extracted and indexed only once \u2014 repeats return duplicate_of_existing without re-running DocIntel."
+            "description": "AG-6 content-addressed idempotent ingest: the same content in this scope is extracted and indexed only once — repeats return duplicate_of_existing without re-running DocIntel."
           },
           "auto_commit": {
             "type": "boolean",
@@ -2537,22 +2537,22 @@
         ]
       },
       "required_params": [
-        "source_name",
-        "url"
+        "url",
+        "source_name"
       ],
       "optional_params": [
-        "auto_commit",
-        "dedupe_scope",
-        "file_ref",
-        "job_id",
         "profile_hint",
-        "wait_seconds"
+        "dedupe_scope",
+        "auto_commit",
+        "job_id",
+        "wait_seconds",
+        "file_ref"
       ]
     },
     {
       "name": "graph.poll_changes",
       "namespace": "graph",
-      "description": "Poll the CDC (Change Data Capture) event stream for recent graph mutations. Returns up to *limit* events that occurred after *since_sequence* (exclusive). Use this to detect new nodes, edges, or journey transitions without a persistent connection \u2014 ideal for agents that need to react to graph changes.  Store the highest *sequence* from the response and pass it as *since_sequence* on the next poll to advance the cursor.  Start with since_sequence=0 to read from the beginning.  Filter by event_type (node_added, edge_added, node_updated, edge_updated, node_deleted, edge_deleted) to reduce noise.",
+      "description": "Poll the CDC (Change Data Capture) event stream for recent graph mutations. Returns up to *limit* events that occurred after *since_sequence* (exclusive). Use this to detect new nodes, edges, or journey transitions without a persistent connection — ideal for agents that need to react to graph changes.  Store the highest *sequence* from the response and pass it as *since_sequence* on the next poll to advance the cursor.  Start with since_sequence=0 to read from the beginning.  Filter by event_type (node_added, edge_added, node_updated, edge_updated, node_deleted, edge_deleted) to reduce noise.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2583,15 +2583,15 @@
       },
       "required_params": [],
       "optional_params": [
-        "event_type",
+        "since_sequence",
         "limit",
-        "since_sequence"
+        "event_type"
       ]
     },
     {
       "name": "graph.wait_for_changes",
       "namespace": "graph",
-      "description": "Block until the next graph mutation after *since_sequence*, or until *timeout* seconds elapse \u2014 a push-latency alternative to graph.poll_changes.  Where poll_changes returns immediately (an instant snapshot), wait_for_changes holds the connection open and returns the moment a matching event occurs, so reacting agents see changes with near-zero latency and without burning CPU in a tight polling loop.  Ideal for multi-agent coordination: one agent writes to the graph, another is woken instantly to react.  Cursor semantics are identical to poll_changes \u2014 store the response *next_since_sequence* and pass it back on the next call.  The response includes a *waited* flag: false = events were already available (catch-up), true = the call blocked (and may return an empty list on timeout, which is normal \u2014 just call again to keep waiting).  Filter by event_type to be woken only by node_added, edge_added, node_updated, edge_updated, node_deleted, or edge_deleted.",
+      "description": "Block until the next graph mutation after *since_sequence*, or until *timeout* seconds elapse — a push-latency alternative to graph.poll_changes.  Where poll_changes returns immediately (an instant snapshot), wait_for_changes holds the connection open and returns the moment a matching event occurs, so reacting agents see changes with near-zero latency and without burning CPU in a tight polling loop.  Ideal for multi-agent coordination: one agent writes to the graph, another is woken instantly to react.  Cursor semantics are identical to poll_changes — store the response *next_since_sequence* and pass it back on the next call.  The response includes a *waited* flag: false = events were already available (catch-up), true = the call blocked (and may return an empty list on timeout, which is normal — just call again to keep waiting).  Filter by event_type to be woken only by node_added, edge_added, node_updated, edge_updated, node_deleted, or edge_deleted.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2610,7 +2610,7 @@
           },
           "timeout": {
             "type": "number",
-            "description": "Maximum seconds to block waiting for the first event (0\u201360).  0 = non-blocking catch-up only.  Default 25.",
+            "description": "Maximum seconds to block waiting for the first event (0–60).  0 = non-blocking catch-up only.  Default 25.",
             "default": 25
           },
           "limit": {
@@ -2627,16 +2627,16 @@
       },
       "required_params": [],
       "optional_params": [
-        "event_type",
-        "limit",
         "since_sequence",
-        "timeout"
+        "timeout",
+        "limit",
+        "event_type"
       ]
     },
     {
       "name": "graph.auto_config",
       "namespace": "graph",
-      "description": "Inspect the hardware-derived QCDR configuration recommendation for this Purple8 engine, and optionally simulate the impact of parameter overrides before committing.  Called with no arguments: returns the current proposal \u2014 hardware detected, quality tier chosen, QCDR assessment per dimension (Quality/Cost/Speed/Risk), and the five tuning levers available.  Called with one or more override parameters: runs what_if() and returns a structured diff showing exactly which QCDR dimensions improve, degrade, or stay unchanged \u2014 so you can tune with confidence before locking down.  All parameters are optional.  Example: {\"M\": 8} shows the QCDR impact of lowering graph connectivity.  Example: {\"alpha\": 0.9} shows the impact of using 90% of available RAM.",
+      "description": "Inspect the hardware-derived QCDR configuration recommendation for this Purple8 engine, and optionally simulate the impact of parameter overrides before committing.  Called with no arguments: returns the current proposal — hardware detected, quality tier chosen, QCDR assessment per dimension (Quality/Cost/Speed/Risk), and the five tuning levers available.  Called with one or more override parameters: runs what_if() and returns a structured diff showing exactly which QCDR dimensions improve, degrade, or stay unchanged — so you can tune with confidence before locking down.  All parameters are optional.  Example: {\"M\": 8} shows the QCDR impact of lowering graph connectivity.  Example: {\"alpha\": 0.9} shows the impact of using 90% of available RAM.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2650,13 +2650,13 @@
         "properties": {
           "M": {
             "type": "integer",
-            "description": "HNSW graph connectivity per node (4\u201332).  Higher = better recall, more RAM per segment.",
+            "description": "HNSW graph connectivity per node (4–32).  Higher = better recall, more RAM per segment.",
             "minimum": 4,
             "maximum": 32
           },
           "ef_construction": {
             "type": "integer",
-            "description": "ef during HNSW build (8\u20131024).  Higher = better recall, slower ingest.",
+            "description": "ef during HNSW build (8–1024).  Higher = better recall, slower ingest.",
             "minimum": 8,
             "maximum": 1024
           },
@@ -2677,7 +2677,7 @@
           },
           "alpha": {
             "type": "number",
-            "description": "Target RAM fraction (0.1\u20131.0).  Higher = more budget, higher peak RSS risk.",
+            "description": "Target RAM fraction (0.1–1.0).  Higher = more budget, higher peak RSS risk.",
             "minimum": 0.1,
             "maximum": 1.0
           }
@@ -2687,17 +2687,17 @@
       "required_params": [],
       "optional_params": [
         "M",
-        "alpha",
-        "batch_size",
         "ef_construction",
+        "segment_size",
+        "batch_size",
         "max_hot_segments",
-        "segment_size"
+        "alpha"
       ]
     },
     {
       "name": "graph.delete_node",
       "namespace": "graph",
-      "description": "Delete a node and all its incident edges from the graph.  Returns ``{\"deleted\": true}`` when the node existed and was removed, or ``{\"deleted\": false}`` when no node with that ID was found.  Requires editor role.  For source Files set file=true to use the lineage-safe file lifecycle. Set erase=true with a documented reason for explicit erasure (super_admin only); surviving derivatives are reported for review, not silently erased. \u26a0 human_only \u2014 agents are blocked; a human operator must perform this action directly.",
+      "description": "Delete a node and all its incident edges from the graph.  Returns ``{\"deleted\": true}`` when the node existed and was removed, or ``{\"deleted\": false}`` when no node with that ID was found.  Requires editor role.  For source Files set file=true to use the lineage-safe file lifecycle. Set erase=true with a documented reason for explicit erasure (super_admin only); surviving derivatives are reported for review, not silently erased. ⚠ human_only — agents are blocked; a human operator must perform this action directly.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2741,16 +2741,16 @@
         "node_id"
       ],
       "optional_params": [
-        "erase",
         "file",
-        "if_version",
-        "reason"
+        "erase",
+        "reason",
+        "if_version"
       ]
     },
     {
       "name": "graph.acquire_lease",
       "namespace": "graph",
-      "description": "Acquire an exclusive, TTL-bounded lease on an arbitrary key.  Use leases instead of claim nodes for single-flight work (e.g. 'only one agent processes document X').  Returns the lease with its secret token \u2014 keep it to renew or release.  The lease expires automatically after ttl_s seconds, so a crashed holder never blocks forever.  409 if another owner holds a live lease.",
+      "description": "Acquire an exclusive, TTL-bounded lease on an arbitrary key.  Use leases instead of claim nodes for single-flight work (e.g. 'only one agent processes document X').  Returns the lease with its secret token — keep it to renew or release.  The lease expires automatically after ttl_s seconds, so a crashed holder never blocks forever.  409 if another owner holds a live lease.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2869,7 +2869,7 @@
     {
       "name": "rag.rerank",
       "namespace": "rag",
-      "description": "Graph-signal reranking of vector / hybrid search candidates.  Takes a list of ``{node_id, score, ...}`` candidates (as returned by graph.vector_search or rag.hybrid_query), blends their base cosine score with a graph-neighbourhood density signal, and returns them sorted by the combined final score.  alpha=1.0 = pure base score (no-op rerank).  alpha=0.0 = pure graph signal.  Default alpha=0.7 \u2014 strongly favours base score while rewarding hubs.",
+      "description": "Graph-signal reranking of vector / hybrid search candidates.  Takes a list of ``{node_id, score, ...}`` candidates (as returned by graph.vector_search or rag.hybrid_query), blends their base cosine score with a graph-neighbourhood density signal, and returns them sorted by the combined final score.  alpha=1.0 = pure base score (no-op rerank).  alpha=0.0 = pure graph signal.  Default alpha=0.7 — strongly favours base score while rewarding hubs.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2909,14 +2909,14 @@
         "candidates"
       ],
       "optional_params": [
-        "alpha",
-        "top_k"
+        "top_k",
+        "alpha"
       ]
     },
     {
       "name": "quantum.anneal",
       "namespace": "quantum",
-      "description": "Run Simulated Annealing (optionally with greedy refinement) on a QUBO problem and return the best binary solution found.  Suitable for combinatorial optimisation problems including VRP, scheduling, and binary portfolio selection.  hybrid=true (default) runs a greedy descent pass after SA which typically reduces residual energy by 2\u201315 %.  Requires editor role.",
+      "description": "Run Simulated Annealing (optionally with greedy refinement) on a QUBO problem and return the best binary solution found.  Suitable for combinatorial optimisation problems including VRP, scheduling, and binary portfolio selection.  hybrid=true (default) runs a greedy descent pass after SA which typically reduces residual energy by 2–15 %.  Requires editor role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2940,7 +2940,7 @@
                 "type": "number"
               }
             },
-            "description": "n\u00d7n QUBO coupling matrix (row-major list of lists)."
+            "description": "n×n QUBO coupling matrix (row-major list of lists)."
           },
           "problem_id": {
             "type": "string",
@@ -2995,24 +2995,24 @@
         ]
       },
       "required_params": [
-        "Q",
-        "n"
+        "n",
+        "Q"
       ],
       "optional_params": [
-        "hybrid",
-        "n_steps",
         "problem_id",
+        "n_steps",
+        "t_start",
+        "t_end",
         "schedule",
         "seed",
-        "t_end",
-        "t_start",
+        "hybrid",
         "warm_start"
       ]
     },
     {
       "name": "quantum.optimize",
       "namespace": "quantum",
-      "description": "Topology-aware QUBO solver dispatch \u2014 automatically selects between greedy descent, simulated annealing, tabu search, and hybrid SA+greedy based on problem size and density.  Prefer this over quantum.anneal when you don't need explicit solver control.  Returns the solution, energy, and the solver profile that was used.  Requires editor role.",
+      "description": "Topology-aware QUBO solver dispatch — automatically selects between greedy descent, simulated annealing, tabu search, and hybrid SA+greedy based on problem size and density.  Prefer this over quantum.anneal when you don't need explicit solver control.  Returns the solution, energy, and the solver profile that was used.  Requires editor role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -3036,7 +3036,7 @@
                 "type": "number"
               }
             },
-            "description": "n\u00d7n QUBO coupling matrix."
+            "description": "n×n QUBO coupling matrix."
           },
           "problem_id": {
             "type": "string",
@@ -3069,19 +3069,19 @@
         ]
       },
       "required_params": [
-        "Q",
-        "n"
+        "n",
+        "Q"
       ],
       "optional_params": [
+        "problem_id",
         "domain",
-        "force_method",
-        "problem_id"
+        "force_method"
       ]
     },
     {
       "name": "quantum.simulate",
       "namespace": "quantum",
-      "description": "Construct a random Matrix Product State (MPS) tensor network and optionally compute the expectation value \u27e8\u03c8|O|\u03c8\u27e9 for a given MPO operator.  Useful for validating tensor network calculations without a quantum hardware backend.  operator='identity' verifies norm preservation; operator='transverse_ising' computes the Ising Hamiltonian expectation.  Requires editor role.",
+      "description": "Construct a random Matrix Product State (MPS) tensor network and optionally compute the expectation value ⟨ψ|O|ψ⟩ for a given MPO operator.  Useful for validating tensor network calculations without a quantum hardware backend.  operator='identity' verifies norm preservation; operator='transverse_ising' computes the Ising Hamiltonian expectation.  Requires editor role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -3135,10 +3135,10 @@
       ],
       "optional_params": [
         "bond_dim",
-        "ising_h",
-        "operator",
         "phys_dim",
-        "seed"
+        "seed",
+        "operator",
+        "ising_h"
       ]
     },
     {
@@ -3192,9 +3192,9 @@
       ],
       "optional_params": [
         "amplitudes_imag",
+        "state_id",
         "domain",
-        "metadata",
-        "state_id"
+        "metadata"
       ]
     },
     {
@@ -3321,7 +3321,7 @@
             "items": {
               "type": "number"
             },
-            "description": "Flattened (n_visible\u00d7n_hidden) weight matrix from prior step."
+            "description": "Flattened (n_visible×n_hidden) weight matrix from prior step."
           }
         },
         "required": [
@@ -3330,26 +3330,26 @@
         ]
       },
       "required_params": [
-        "n_hidden",
-        "n_visible"
+        "n_visible",
+        "n_hidden"
       ],
       "optional_params": [
+        "hamiltonian",
         "J",
         "h",
-        "hamiltonian",
-        "learning_rate",
         "n_samples",
-        "seed",
+        "learning_rate",
         "use_sr",
-        "weights_W_flat",
+        "seed",
         "weights_a",
-        "weights_b"
+        "weights_b",
+        "weights_W_flat"
       ]
     },
     {
       "name": "quantum.compare",
       "namespace": "quantum",
-      "description": "Compute the quantum fidelity F = |\u27e8\u03c8_A|\u03c8_B\u27e9|\u00b2 between two stored quantum states.  Both states must have been previously encoded via quantum.encode_state.  Returns fidelity in [0, 1]: 1.0 = identical states, 0.0 = orthogonal.  Useful for checking whether two optimisation solutions correspond to the same quantum state, or for nearest-state retrieval workflows.  Requires viewer role.",
+      "description": "Compute the quantum fidelity F = |⟨ψ_A|ψ_B⟩|² between two stored quantum states.  Both states must have been previously encoded via quantum.encode_state.  Returns fidelity in [0, 1]: 1.0 = identical states, 0.0 = orthogonal.  Useful for checking whether two optimisation solutions correspond to the same quantum state, or for nearest-state retrieval workflows.  Requires viewer role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -3384,7 +3384,7 @@
     {
       "name": "quantum.profile",
       "namespace": "quantum",
-      "description": "Recommend the optimal QUBO solver for a given problem size and density.  No computation is performed \u2014 this is a pure advisory call.  Returns the recommended solver method, an anneal config dict ready to pass to quantum.anneal, and a rationale.  Call this before quantum.optimize when you need explicit time/quality trade-off control.  Requires viewer role.",
+      "description": "Recommend the optimal QUBO solver for a given problem size and density.  No computation is performed — this is a pure advisory call.  Returns the recommended solver method, an anneal config dict ready to pass to quantum.anneal, and a rationale.  Call this before quantum.optimize when you need explicit time/quality trade-off control.  Requires viewer role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -3403,7 +3403,7 @@
           },
           "density": {
             "type": "number",
-            "description": "Fraction of non-zero off-diagonal entries (0.0\u20131.0).  Default 0.5.",
+            "description": "Fraction of non-zero off-diagonal entries (0.0–1.0).  Default 0.5.",
             "default": 0.5,
             "minimum": 0.0,
             "maximum": 1.0
@@ -3477,8 +3477,8 @@
         "type": "object"
       },
       "required_params": [
-        "blank_node_scope",
-        "nquads"
+        "nquads",
+        "blank_node_scope"
       ],
       "optional_params": [
         "max_input_bytes",
@@ -3618,7 +3618,7 @@
         "admin",
         "super_admin"
       ],
-      "human_only": false,
+      "human_only": true,
       "inputSchema": {
         "$defs": {
           "RDFStatement": {
@@ -4222,10 +4222,10 @@
       ],
       "optional_params": [
         "bindings",
+        "node_bindings",
         "limit",
         "limits",
         "max_output_bytes",
-        "node_bindings",
         "output_format"
       ]
     },
@@ -4261,14 +4261,14 @@
     {
       "name": "graph.delete_edge",
       "namespace": "graph",
-      "description": "Delete a single edge (relationship) by its edge_id.  The edge counterpart of graph.delete_node \u2014 completes graph CRUD so an agent can remove a relationship without deleting either endpoint.  \u26a0 human_only \u2014 agents are blocked; a human operator must perform this action directly.",
+      "description": "Delete a single edge (relationship) by its edge_id.  The edge counterpart of graph.delete_node — completes graph CRUD so an agent can remove a relationship without deleting either endpoint.  ⚠ human_only — agents are blocked; a human operator must perform this action directly.",
       "required_roles": [
         "admin",
         "contributor",
         "editor",
         "super_admin"
       ],
-      "human_only": false,
+      "human_only": true,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4289,7 +4289,7 @@
     {
       "name": "graph.edges_exist",
       "namespace": "graph",
-      "description": "Batch relationship-existence check (up to 500 pairs per call).  Given a list of directed pairs (each source_id + target_id, optional edge_type), returns which relationships already exist.  Use this before bulk edge creation to avoid duplicate relationships \u2014 the single most useful primitive for iterative graph building by an agent.",
+      "description": "Batch relationship-existence check (up to 500 pairs per call).  Given a list of directed pairs (each source_id + target_id, optional edge_type), returns which relationships already exist.  Use this before bulk edge creation to avoid duplicate relationships — the single most useful primitive for iterative graph building by an agent.",
       "required_roles": [
         "admin",
         "contributor",
@@ -4321,7 +4321,7 @@
     {
       "name": "graph.shortest_path",
       "namespace": "graph",
-      "description": "Find the shortest weighted path from one node to another (Dijkstra).  Returns the ordered node sequence and total cost, or a 404 if the target is unreachable.  A core reasoning primitive \u2014 'how is X connected to Y'.",
+      "description": "Find the shortest weighted path from one node to another (Dijkstra).  Returns the ordered node sequence and total cost, or a 404 if the target is unreachable.  A core reasoning primitive — 'how is X connected to Y'.",
       "required_roles": [
         "admin",
         "contributor",
@@ -4360,14 +4360,14 @@
         "target_id"
       ],
       "optional_params": [
-        "edge_type",
-        "weight_property"
+        "weight_property",
+        "edge_type"
       ]
     },
     {
       "name": "graph.morans_i",
       "namespace": "graph",
-      "description": "Compute Moran's I global spatial autocorrelation statistic over a set of nodes.  Measures whether nodes with similar *value_property* cluster together (I > 0), are dispersed (I < 0), or are randomly arranged (I \u2248 0) across the adjacency graph defined by *weight_edge_type* edges.  Returns I, z-score, analytical p-value, permutation p-value, and a human-readable interpretation string.  Ideal for detecting geographic or structural clustering in knowledge graphs before running LISA (graph.local_morans_i).",
+      "description": "Compute Moran's I global spatial autocorrelation statistic over a set of nodes.  Measures whether nodes with similar *value_property* cluster together (I > 0), are dispersed (I < 0), or are randomly arranged (I ≈ 0) across the adjacency graph defined by *weight_edge_type* edges.  Returns I, z-score, analytical p-value, permutation p-value, and a human-readable interpretation string.  Ideal for detecting geographic or structural clustering in knowledge graphs before running LISA (graph.local_morans_i).",
       "required_roles": [
         "admin",
         "contributor",
@@ -4418,15 +4418,15 @@
         "weight_edge_type"
       ],
       "optional_params": [
-        "permutations",
+        "weight_property",
         "row_standardise",
-        "weight_property"
+        "permutations"
       ]
     },
     {
       "name": "graph.local_morans_i",
       "namespace": "graph",
-      "description": "Compute LISA (Local Indicators of Spatial Association) for every node in the graph \u2014 the local version of Moran's I.  Classifies each node as HH (hot spot), LL (cold spot), HL or LH (spatial outlier), or NS (not significant).  Returns per-node LISA scores, cluster types, p-values, and a cluster_summary dict.  Use after graph.morans_i confirms global clustering \u2014 LISA pinpoints exactly which nodes drive the pattern.",
+      "description": "Compute LISA (Local Indicators of Spatial Association) for every node in the graph — the local version of Moran's I.  Classifies each node as HH (hot spot), LL (cold spot), HL or LH (spatial outlier), or NS (not significant).  Returns per-node LISA scores, cluster types, p-values, and a cluster_summary dict.  Use after graph.morans_i confirms global clustering — LISA pinpoints exactly which nodes drive the pattern.",
       "required_roles": [
         "admin",
         "contributor",
@@ -4483,16 +4483,16 @@
         "weight_edge_type"
       ],
       "optional_params": [
-        "permutations",
+        "weight_property",
         "row_standardise",
-        "significance_level",
-        "weight_property"
+        "permutations",
+        "significance_level"
       ]
     },
     {
       "name": "graph.centrality",
       "namespace": "graph",
-      "description": "Betweenness-centrality ranking (Brandes' algorithm, exact or approximate) \u2014 the nodes that lie on the most shortest paths, i.e. the graph's structural bottlenecks / brokers.  Pass sample_size > 0 and pivot_strategy ('random' or 'degree') for O(S\u00b7E) approximate betweenness on large graphs (Phase 7.4).  Scores are normalised 0\u20131 by default.",
+      "description": "Betweenness-centrality ranking (Brandes' algorithm, exact or approximate) — the nodes that lie on the most shortest paths, i.e. the graph's structural bottlenecks / brokers.  Pass sample_size > 0 and pivot_strategy ('random' or 'degree') for O(S·E) approximate betweenness on large graphs (Phase 7.4).  Scores are normalised 0–1 by default.",
       "required_roles": [
         "admin",
         "contributor",
@@ -4511,11 +4511,11 @@
           },
           "normalise": {
             "type": "boolean",
-            "description": "Normalise scores to 0\u20131.  Default true."
+            "description": "Normalise scores to 0–1.  Default true."
           },
           "sample_size": {
             "type": "integer",
-            "description": "Number of pivot nodes to sample for O(S\u00b7E) approximate betweenness (0 = exact Brandes).",
+            "description": "Number of pivot nodes to sample for O(S·E) approximate betweenness (0 = exact Brandes).",
             "minimum": 0
           },
           "pivot_strategy": {
@@ -4531,16 +4531,16 @@
       },
       "required_params": [],
       "optional_params": [
+        "top_k",
         "normalise",
-        "pivot_strategy",
         "sample_size",
-        "top_k"
+        "pivot_strategy"
       ]
     },
     {
       "name": "graph.link_prediction",
       "namespace": "graph",
-      "description": "Predict likely-but-missing edges for a node using a chosen similarity method: jaccard, adamic_adar, resource_allocation, preferential_attachment, common_neighbours, or personalised_pagerank.  Returns ranked candidate target nodes with scores \u2014 directly useful for recommendation, entity resolution, and knowledge-graph completion.",
+      "description": "Predict likely-but-missing edges for a node using a chosen similarity method: jaccard, adamic_adar, resource_allocation, preferential_attachment, common_neighbours, or personalised_pagerank.  Returns ranked candidate target nodes with scores — directly useful for recommendation, entity resolution, and knowledge-graph completion.",
       "required_roles": [
         "admin",
         "contributor",
@@ -4579,9 +4579,9 @@
         "node_id"
       ],
       "optional_params": [
-        "label",
         "method",
-        "top_k"
+        "top_k",
+        "label"
       ]
     },
     {
@@ -4605,7 +4605,7 @@
           },
           "alpha": {
             "type": "number",
-            "description": "Damping factor (0.0\u20131.0). Default 0.85.",
+            "description": "Damping factor (0.0–1.0). Default 0.85.",
             "default": 0.85
           },
           "max_iterations": {
@@ -4727,7 +4727,7 @@
     {
       "name": "graph.bipartite_matching",
       "namespace": "graph",
-      "description": "Compute maximum cardinality bipartite matching between two node label partitions via Hopcroft-Karp in O(E \u221aV) (Phase 7.11).",
+      "description": "Compute maximum cardinality bipartite matching between two node label partitions via Hopcroft-Karp in O(E √V) (Phase 7.11).",
       "required_roles": [
         "admin",
         "contributor",
@@ -4814,7 +4814,7 @@
           },
           "node_limit": {
             "type": "integer",
-            "description": "Max nodes to sample (10\u20135000). Default 500.",
+            "description": "Max nodes to sample (10–5000). Default 500.",
             "default": 500
           }
         },
@@ -4822,14 +4822,14 @@
       },
       "required_params": [],
       "optional_params": [
-        "node_limit",
-        "size"
+        "size",
+        "node_limit"
       ]
     },
     {
       "name": "graph.temporal_pagerank",
       "namespace": "graph",
-      "description": "Compute PageRank with exponential recency decay exp(-\u03bb \u00d7 age) on edge timestamps so recent relationships carry higher authority (Phase 7.3).",
+      "description": "Compute PageRank with exponential recency decay exp(-λ × age) on edge timestamps so recent relationships carry higher authority (Phase 7.3).",
       "required_roles": [
         "admin",
         "contributor",
@@ -4843,7 +4843,7 @@
         "properties": {
           "decay_lambda": {
             "type": "number",
-            "description": "Exponential decay rate \u03bb. Default 0.01.",
+            "description": "Exponential decay rate λ. Default 0.01.",
             "default": 0.01
           },
           "reference_time": {
@@ -4852,7 +4852,7 @@
           },
           "damping": {
             "type": "number",
-            "description": "Damping factor (0.0\u20131.0). Default 0.85.",
+            "description": "Damping factor (0.0–1.0). Default 0.85.",
             "default": 0.85
           },
           "max_iterations": {
@@ -4875,10 +4875,10 @@
       },
       "required_params": [],
       "optional_params": [
-        "damping",
         "decay_lambda",
-        "max_iterations",
         "reference_time",
+        "damping",
+        "max_iterations",
         "tolerance",
         "top_k"
       ]
@@ -4944,10 +4944,10 @@
       "required_params": [],
       "optional_params": [
         "added_edges",
+        "removed_edges",
+        "prev_scores",
         "damping",
         "max_iterations",
-        "prev_scores",
-        "removed_edges",
         "tolerance",
         "top_k"
       ]
@@ -5005,9 +5005,9 @@
       "required_params": [],
       "optional_params": [
         "added_edges",
-        "max_iterations",
-        "prev_communities",
         "removed_edges",
+        "prev_communities",
+        "max_iterations",
         "seed"
       ]
     },
@@ -5047,15 +5047,15 @@
       },
       "required_params": [],
       "optional_params": [
-        "clustering_bins",
         "degree_bins",
+        "clustering_bins",
         "persist"
       ]
     },
     {
       "name": "graph.rolesim",
       "namespace": "graph",
-      "description": "Find nodes with the highest structural role similarity to a query node (Phase 7.4 RoleSim) \u2014 identifies structurally equivalent brokers, hubs, or leaves even when they share no neighbours.",
+      "description": "Find nodes with the highest structural role similarity to a query node (Phase 7.4 RoleSim) — identifies structurally equivalent brokers, hubs, or leaves even when they share no neighbours.",
       "required_roles": [
         "admin",
         "contributor",
@@ -5092,14 +5092,14 @@
         "node_id"
       ],
       "optional_params": [
-        "clustering_bins",
-        "top_k"
+        "top_k",
+        "clustering_bins"
       ]
     },
     {
       "name": "graph.fraud_rings",
       "namespace": "graph",
-      "description": "Detect dense-subgraph communities likely to represent collusive fraud rings (Phase 7.5).  Runs label propagation and returns communities whose internal edge density \u2265 min_density.",
+      "description": "Detect dense-subgraph communities likely to represent collusive fraud rings (Phase 7.5).  Runs label propagation and returns communities whose internal edge density ≥ min_density.",
       "required_roles": [
         "admin",
         "contributor",
@@ -5116,7 +5116,7 @@
             "default": 0.5,
             "minimum": 0.0,
             "maximum": 1.0,
-            "description": "Minimum internal edge density (0.0\u20131.0). Default 0.5."
+            "description": "Minimum internal edge density (0.0–1.0). Default 0.5."
           },
           "min_ring_size": {
             "type": "integer",
@@ -5139,9 +5139,9 @@
       },
       "required_params": [],
       "optional_params": [
-        "max_iterations",
         "min_density",
         "min_ring_size",
+        "max_iterations",
         "seed"
       ]
     },
@@ -5191,9 +5191,9 @@
         "node_id"
       ],
       "optional_params": [
-        "decay",
+        "top_k",
         "iterations",
-        "top_k"
+        "decay"
       ]
     },
     {
@@ -5246,9 +5246,9 @@
         "target_id"
       ],
       "optional_params": [
-        "edge_type",
+        "max_paths",
         "max_depth",
-        "max_paths"
+        "edge_type"
       ]
     },
     {
@@ -5298,8 +5298,8 @@
       ],
       "optional_params": [
         "cost_property",
-        "edge_type",
-        "heuristic_property"
+        "heuristic_property",
+        "edge_type"
       ]
     },
     {
@@ -5352,14 +5352,14 @@
         ]
       },
       "required_params": [
-        "asset_node",
-        "entry_node"
+        "entry_node",
+        "asset_node"
       ],
       "optional_params": [
-        "edge_type",
         "max_depth",
         "max_paths",
-        "risk_property"
+        "risk_property",
+        "edge_type"
       ]
     },
     {
@@ -5445,6 +5445,54 @@
       "optional_params": [
         "k",
         "label"
+      ]
+    },
+    {
+      "name": "graph.embed_nodes",
+      "namespace": "graph",
+      "description": "Generate and index missing default embeddings for existing nodes, using the tenant's embedding provider. Does not change labels or properties or replace existing default vectors. Optionally restrict generation to selected text properties. Returns a status per node.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "node_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "minItems": 1,
+            "maxItems": 32,
+            "description": "Text property names to embed."
+          }
+        },
+        "required": [
+          "node_ids"
+        ]
+      },
+      "required_params": [
+        "node_ids"
+      ],
+      "optional_params": [
+        "fields"
       ]
     },
     {
@@ -5577,54 +5625,6 @@
       ]
     },
     {
-      "name": "graph.embed_nodes",
-      "namespace": "graph",
-      "description": "Generate and index missing default embeddings for existing nodes, using the tenant's embedding provider. Does not change labels or properties or replace existing default vectors. Optionally restrict generation to selected text properties. Returns a status per node.",
-      "required_roles": [
-        "admin",
-        "contributor",
-        "editor",
-        "super_admin"
-      ],
-      "human_only": false,
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "node_ids": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 512
-            },
-            "minItems": 1,
-            "maxItems": 100,
-            "uniqueItems": true
-          },
-          "fields": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 512
-            },
-            "minItems": 1,
-            "maxItems": 32,
-            "description": "Text property names to embed."
-          }
-        },
-        "required": [
-          "node_ids"
-        ]
-      },
-      "required_params": [
-        "node_ids"
-      ],
-      "optional_params": [
-        "fields"
-      ]
-    },
-    {
       "name": "graph.add_edges_bulk",
       "namespace": "graph",
       "description": "Batch-insert up to 1,000 directed edges in a single WAL + Rayon batch (23.5x faster than individual graph.add_edge calls).",
@@ -5712,7 +5712,7 @@
     {
       "name": "graph.labels",
       "namespace": "graph",
-      "description": "List every node type (label) in the graph with how many nodes carry it, largest first.  Cheap \u2014 O(types), not O(nodes).  Call this first to learn what the graph contains (e.g. Person, Account, Invoice) before querying or filtering by label.",
+      "description": "List every node type (label) in the graph with how many nodes carry it, largest first.  Cheap — O(types), not O(nodes).  Call this first to learn what the graph contains (e.g. Person, Account, Invoice) before querying or filtering by label.",
       "required_roles": [
         "admin",
         "contributor",
@@ -5732,7 +5732,7 @@
     {
       "name": "schema.get",
       "namespace": "schema",
-      "description": "Return the full graph schema snapshot for the current tenant \u2014 all node-type and edge-type definitions plus constraints and version.  Call this first to discover the data model before querying or ingesting.",
+      "description": "Return the full graph schema snapshot for the current tenant — all node-type and edge-type definitions plus constraints and version.  Call this first to discover the data model before querying or ingesting.",
       "required_roles": [
         "admin",
         "contributor",
@@ -5832,7 +5832,7 @@
         "properties": {
           "type_name": {
             "type": "string",
-            "description": "Canonical node label (1\u2013100 chars)."
+            "description": "Canonical node label (1–100 chars)."
           },
           "description": {
             "type": "string",
@@ -5840,7 +5840,7 @@
           },
           "app_id": {
             "type": "string",
-            "description": "Owning application ID \u2014 makes this type an app-level IAM boundary.  Omit for tenant-wide types."
+            "description": "Owning application ID — makes this type an app-level IAM boundary.  Omit for tenant-wide types."
           },
           "data_classification": {
             "type": "string",
@@ -5849,7 +5849,7 @@
           },
           "properties": {
             "type": "object",
-            "description": "Map of property name \u2192 definition.  Each definition may set: type (string|str|integer|int|float|number|boolean|bool|datetime|list|array|dict|object), required (bool), description, enum (list of allowed values), default, indexed (bool).",
+            "description": "Map of property name → definition.  Each definition may set: type (string|str|integer|int|float|number|boolean|bool|datetime|list|array|dict|object), required (bool), description, enum (list of allowed values), default, indexed (bool).",
             "additionalProperties": {
               "type": "object"
             }
@@ -5888,20 +5888,20 @@
         "type_name"
       ],
       "optional_params": [
-        "allowed_edge_types",
+        "description",
         "app_id",
         "data_classification",
-        "description",
-        "immutable_properties",
         "properties",
         "required_labels",
+        "immutable_properties",
+        "allowed_edge_types",
         "retention"
       ]
     },
     {
       "name": "schema.update_node_type",
       "namespace": "schema",
-      "description": "Update an existing node-type definition (full replace).  The type_name must match an existing type.  Does not migrate existing nodes \u2014 only the schema entry changes.  Fails 404 if the type is not defined.",
+      "description": "Update an existing node-type definition (full replace).  The type_name must match an existing type.  Does not migrate existing nodes — only the schema entry changes.  Fails 404 if the type is not defined.",
       "required_roles": [
         "admin",
         "super_admin"
@@ -5912,7 +5912,7 @@
         "properties": {
           "type_name": {
             "type": "string",
-            "description": "Canonical node label \u2014 must match an existing type."
+            "description": "Canonical node label — must match an existing type."
           },
           "description": {
             "type": "string"
@@ -5926,7 +5926,7 @@
           },
           "properties": {
             "type": "object",
-            "description": "Map of property name \u2192 definition.  Each definition may set: type (string|str|integer|int|float|number|boolean|bool|datetime|list|array|dict|object), required (bool), description, enum (list of allowed values), default, indexed (bool).",
+            "description": "Map of property name → definition.  Each definition may set: type (string|str|integer|int|float|number|boolean|bool|datetime|list|array|dict|object), required (bool), description, enum (list of allowed values), default, indexed (bool).",
             "additionalProperties": {
               "type": "object"
             }
@@ -5958,24 +5958,24 @@
         "type_name"
       ],
       "optional_params": [
-        "allowed_edge_types",
+        "description",
         "app_id",
         "data_classification",
-        "description",
-        "immutable_properties",
         "properties",
-        "required_labels"
+        "required_labels",
+        "immutable_properties",
+        "allowed_edge_types"
       ]
     },
     {
       "name": "schema.delete_node_type",
       "namespace": "schema",
-      "description": "Remove a node-type definition.  Does NOT delete existing nodes \u2014 it only removes the schema entry, so nodes of this type become orphan-labelled until redefined.  \u26a0 human_only \u2014 agents are blocked; a human operator must perform this action directly.",
+      "description": "Remove a node-type definition.  Does NOT delete existing nodes — it only removes the schema entry, so nodes of this type become orphan-labelled until redefined.  ⚠ human_only — agents are blocked; a human operator must perform this action directly.",
       "required_roles": [
         "admin",
         "super_admin"
       ],
-      "human_only": false,
+      "human_only": true,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6056,7 +6056,7 @@
         "properties": {
           "type_name": {
             "type": "string",
-            "description": "Canonical edge type name (1\u2013100 chars)."
+            "description": "Canonical edge type name (1–100 chars)."
           },
           "description": {
             "type": "string"
@@ -6080,7 +6080,7 @@
           },
           "properties": {
             "type": "object",
-            "description": "Map of property name \u2192 definition.  Each definition may set: type (string|str|integer|int|float|number|boolean|bool|datetime|list|array|dict|object), required (bool), description, enum (list of allowed values), default, indexed (bool).",
+            "description": "Map of property name → definition.  Each definition may set: type (string|str|integer|int|float|number|boolean|bool|datetime|list|array|dict|object), required (bool), description, enum (list of allowed values), default, indexed (bool).",
             "additionalProperties": {
               "type": "object"
             }
@@ -6104,13 +6104,13 @@
         "type_name"
       ],
       "optional_params": [
-        "app_id",
-        "cardinality",
-        "data_classification",
         "description",
-        "properties",
+        "app_id",
         "source_node_types",
-        "target_node_types"
+        "target_node_types",
+        "properties",
+        "cardinality",
+        "data_classification"
       ]
     },
     {
@@ -6127,7 +6127,7 @@
         "properties": {
           "type_name": {
             "type": "string",
-            "description": "Canonical edge type name \u2014 must match an existing type."
+            "description": "Canonical edge type name — must match an existing type."
           },
           "description": {
             "type": "string"
@@ -6149,7 +6149,7 @@
           },
           "properties": {
             "type": "object",
-            "description": "Map of property name \u2192 definition.  Each definition may set: type (string|str|integer|int|float|number|boolean|bool|datetime|list|array|dict|object), required (bool), description, enum (list of allowed values), default, indexed (bool).",
+            "description": "Map of property name → definition.  Each definition may set: type (string|str|integer|int|float|number|boolean|bool|datetime|list|array|dict|object), required (bool), description, enum (list of allowed values), default, indexed (bool).",
             "additionalProperties": {
               "type": "object"
             }
@@ -6171,24 +6171,24 @@
         "type_name"
       ],
       "optional_params": [
-        "app_id",
-        "cardinality",
-        "data_classification",
         "description",
-        "properties",
+        "app_id",
         "source_node_types",
-        "target_node_types"
+        "target_node_types",
+        "properties",
+        "cardinality",
+        "data_classification"
       ]
     },
     {
       "name": "schema.delete_edge_type",
       "namespace": "schema",
-      "description": "Remove an edge-type definition.  Does NOT delete existing edges \u2014 only the schema entry is removed.  \u26a0 human_only \u2014 agents are blocked; a human operator must perform this action directly.",
+      "description": "Remove an edge-type definition.  Does NOT delete existing edges — only the schema entry is removed.  ⚠ human_only — agents are blocked; a human operator must perform this action directly.",
       "required_roles": [
         "admin",
         "super_admin"
       ],
-      "human_only": false,
+      "human_only": true,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6280,7 +6280,7 @@
     {
       "name": "memory.search",
       "namespace": "memory",
-      "description": "Semantic search across closed session summaries using vector similarity.  Returns the k most relevant past sessions for a given query.  Optionally filter by entity_id to scope to one user or agent.  This is the long-term memory recall path \u2014 query embeddings are compared against ChatSessionSummary nodes only (one per closed session).  Requires viewer role.",
+      "description": "Semantic search across closed session summaries using vector similarity.  Returns the k most relevant past sessions for a given query.  Optionally filter by entity_id to scope to one user or agent.  This is the long-term memory recall path — query embeddings are compared against ChatSessionSummary nodes only (one per closed session).  Requires viewer role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -6407,22 +6407,22 @@
         ]
       },
       "required_params": [
-        "action_type",
         "trigger_id",
-        "trigger_type"
+        "trigger_type",
+        "action_type"
       ],
       "optional_params": [
-        "callback_name",
-        "condition",
-        "cron",
-        "emit_event_type",
-        "enabled",
-        "event_type",
         "interval_seconds",
-        "payload",
-        "signing_secret",
+        "cron",
+        "event_type",
+        "condition",
         "tenant_id",
-        "webhook_url"
+        "webhook_url",
+        "signing_secret",
+        "emit_event_type",
+        "callback_name",
+        "payload",
+        "enabled"
       ]
     },
     {
@@ -6533,10 +6533,10 @@
         "url"
       ],
       "optional_params": [
-        "event_types",
-        "headers",
         "signing_secret",
-        "tenant_id"
+        "event_types",
+        "tenant_id",
+        "headers"
       ]
     },
     {
@@ -6600,7 +6600,7 @@
     {
       "name": "feedback.record",
       "namespace": "feedback",
-      "description": "Record human or agent feedback about any graph entity \u2014 a RAG answer, a retrieved node, an inferred edge, or a journey.  Stored as an immutable graph record that flows through CDC (so egress sinks and scheduler drift-triggers can react) and feeds learning loops.  Give a rating, a label ('correct'/'incorrect'), a free-text comment, or a suggested correction.  Requires editor role.",
+      "description": "Record human or agent feedback about any graph entity — a RAG answer, a retrieved node, an inferred edge, or a journey.  Stored as an immutable graph record that flows through CDC (so egress sinks and scheduler drift-triggers can react) and feeds learning loops.  Give a rating, a label ('correct'/'incorrect'), a free-text comment, or a suggested correction.  Requires editor role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -6633,7 +6633,7 @@
           },
           "rating": {
             "type": "number",
-            "description": "Numeric score (e.g. 1\u20135 or 0/1 thumbs)."
+            "description": "Numeric score (e.g. 1–5 or 0/1 thumbs)."
           },
           "label": {
             "type": "string",
@@ -6675,15 +6675,15 @@
         "target_id"
       ],
       "optional_params": [
-        "comment",
-        "context",
-        "correction",
+        "target_kind",
         "kind",
-        "label",
-        "link_to_target",
         "rating",
+        "label",
+        "comment",
+        "correction",
         "source",
-        "target_kind"
+        "context",
+        "link_to_target"
       ]
     },
     {
@@ -6842,19 +6842,19 @@
         ]
       },
       "required_params": [
-        "base_url",
-        "name"
+        "name",
+        "base_url"
       ],
       "optional_params": [
-        "allow_insecure",
-        "credential",
+        "transport",
         "description",
-        "input_schema",
         "method",
-        "required_roles",
+        "credential",
+        "input_schema",
         "static_headers",
+        "required_roles",
         "timeout_s",
-        "transport"
+        "allow_insecure"
       ]
     },
     {
@@ -6909,15 +6909,15 @@
         ]
       },
       "required_params": [
-        "base_url",
-        "prefix"
+        "prefix",
+        "base_url"
       ],
       "optional_params": [
-        "allow_insecure",
         "credential",
-        "required_roles",
         "static_headers",
-        "timeout_s"
+        "required_roles",
+        "timeout_s",
+        "allow_insecure"
       ]
     },
     {
@@ -6972,21 +6972,21 @@
         ]
       },
       "required_params": [
-        "card_url",
-        "prefix"
+        "prefix",
+        "card_url"
       ],
       "optional_params": [
-        "allow_insecure",
         "credential",
-        "required_roles",
         "static_headers",
-        "timeout_s"
+        "required_roles",
+        "timeout_s",
+        "allow_insecure"
       ]
     },
     {
       "name": "sentinel.list_findings",
       "namespace": "sentinel",
-      "description": "List Sentinel findings \u2014 data drift, SOC threshold proposals, emerging threats \u2014 most severe first.  Each finding carries evidence, a DecisionGate trace and a proposed change awaiting HUMAN approval.  Agents cannot approve; surface open findings to the operator.",
+      "description": "List Sentinel findings — data drift, SOC threshold proposals, emerging threats — most severe first.  Each finding carries evidence, a DecisionGate trace and a proposed change awaiting HUMAN approval.  Agents cannot approve; surface open findings to the operator.",
       "required_roles": [
         "admin",
         "contributor",
@@ -7029,10 +7029,10 @@
       },
       "required_params": [],
       "optional_params": [
-        "limit",
-        "min_severity",
+        "status",
         "source",
-        "status"
+        "min_severity",
+        "limit"
       ]
     },
     {
@@ -7167,15 +7167,15 @@
         "name"
       ],
       "optional_params": [
-        "score",
         "values",
-        "vectors"
+        "vectors",
+        "score"
       ]
     },
     {
       "name": "evolution.routing_policy",
       "namespace": "evolution",
-      "description": "Internal intelligence: evolve the tenant's model-routing policy against observed outcomes ({profile: TaskProfile fields, tier: small|default|flagship, success: bool}, \u226510).  Optimises quality \u2212 cost_weight\u00d7cost.  Never applies: an improvement opens a Sentinel finding a human must approve.",
+      "description": "Internal intelligence: evolve the tenant's model-routing policy against observed outcomes ({profile: TaskProfile fields, tier: small|default|flagship, success: bool}, ≥10).  Optimises quality − cost_weight×cost.  Never applies: an improvement opens a Sentinel finding a human must approve.",
       "required_roles": [
         "admin",
         "super_admin"
@@ -7266,14 +7266,14 @@
         "profile_name"
       ],
       "optional_params": [
-        "generations",
-        "label_filter"
+        "label_filter",
+        "generations"
       ]
     },
     {
       "name": "evolution.create_experiment",
       "namespace": "evolution",
-      "description": "External intelligence: create an online experiment that evolves any parameters of your application from reported outcomes.  genes: list of {name, gene_type: float|int|bool, lo, hi, default} \u2014 defaults are today's production config.  Then loop evolution.suggest \u2192 use config \u2192 evolution.report.",
+      "description": "External intelligence: create an online experiment that evolves any parameters of your application from reported outcomes.  genes: list of {name, gene_type: float|int|bool, lo, hi, default} — defaults are today's production config.  Then loop evolution.suggest → use config → evolution.report.",
       "required_roles": [
         "admin",
         "contributor",
@@ -7315,14 +7315,14 @@
         ]
       },
       "required_params": [
-        "genes",
-        "name"
+        "name",
+        "genes"
       ],
       "optional_params": [
         "description",
         "maximize",
-        "min_trials",
-        "population_size"
+        "population_size",
+        "min_trials"
       ]
     },
     {
@@ -7403,8 +7403,8 @@
         ]
       },
       "required_params": [
-        "genome_id",
         "name",
+        "genome_id",
         "score"
       ],
       "optional_params": []
@@ -7412,7 +7412,7 @@
     {
       "name": "evolution.production",
       "namespace": "evolution",
-      "description": "The human-approved production config of an experiment \u2014 serve this outside the experiment.",
+      "description": "The human-approved production config of an experiment — serve this outside the experiment.",
       "required_roles": [
         "admin",
         "contributor",
@@ -7596,9 +7596,9 @@
       },
       "required_params": [],
       "optional_params": [
-        "limit",
+        "query",
         "provider",
-        "query"
+        "limit"
       ]
     },
     {
@@ -7665,16 +7665,16 @@
         "model"
       ],
       "optional_params": [
+        "provider",
+        "tier",
         "context_tokens",
+        "vision",
+        "local",
+        "strengths",
         "cost_in_per_mtok",
         "cost_out_per_mtok",
         "enabled",
-        "local",
-        "notes",
-        "provider",
-        "strengths",
-        "tier",
-        "vision"
+        "notes"
       ]
     },
     {
@@ -7743,8 +7743,8 @@
       },
       "required_params": [],
       "optional_params": [
-        "include_builtin",
-        "policy"
+        "policy",
+        "include_builtin"
       ]
     },
     {
@@ -7797,22 +7797,22 @@
       },
       "required_params": [],
       "optional_params": [
-        "contains_pii",
-        "high_stakes",
-        "input_tokens",
-        "needs_strict_json",
-        "needs_vision",
-        "prior_failure_rate",
-        "provider",
-        "require_local",
         "task_type",
-        "tool_count"
+        "input_tokens",
+        "needs_vision",
+        "needs_strict_json",
+        "tool_count",
+        "contains_pii",
+        "require_local",
+        "prior_failure_rate",
+        "high_stakes",
+        "provider"
       ]
     },
     {
       "name": "guardrails.evaluate",
       "namespace": "guardrails",
-      "description": "Run Purple8 AI guardrail checks on a text payload before writing it to the graph or passing it to an LLM.  Checks for prompt injection, scope escape, PII, token bombing, credential leaks (input); schema violations, credential leaks, and toxic content (output); and agent loop / cost runaway (structural).  Returns a GuardrailResult with passed, blocked, and a list of violations \u2014 each with guard name, severity (warn/flag/block), message, and evidence snippet.  REQUIRED: text (the payload to scan), check_type ('input'|'output'|'structural'). OPTIONAL: source_context (for hallucination probe), expected_schema (JSON Schema object for schema-violation check), call_stack (list of tool names for loop detection), total_tokens / retry_count / elapsed_s (for cost runaway). Agents SHOULD call this before data.ingest_text / data.ingest_file to catch prompt injection and credential leaks in user-supplied documents.",
+      "description": "Run Purple8 AI guardrail checks on a text payload before writing it to the graph or passing it to an LLM.  Checks for prompt injection, scope escape, PII, token bombing, credential leaks (input); schema violations, credential leaks, and toxic content (output); and agent loop / cost runaway (structural).  Returns a GuardrailResult with passed, blocked, and a list of violations — each with guard name, severity (warn/flag/block), message, and evidence snippet.  REQUIRED: text (the payload to scan), check_type ('input'|'output'|'structural'). OPTIONAL: source_context (for hallucination probe), expected_schema (JSON Schema object for schema-violation check), call_stack (list of tool names for loop detection), total_tokens / retry_count / elapsed_s (for cost runaway). Agents SHOULD call this before data.ingest_text / data.ingest_file to catch prompt injection and credential leaks in user-supplied documents.",
       "required_roles": [
         "admin",
         "contributor",
@@ -7871,16 +7871,16 @@
         ]
       },
       "required_params": [
-        "check_type",
-        "text"
+        "text",
+        "check_type"
       ],
       "optional_params": [
-        "call_stack",
-        "elapsed_s",
-        "expected_schema",
-        "retry_count",
         "source_context",
-        "total_tokens"
+        "expected_schema",
+        "call_stack",
+        "total_tokens",
+        "retry_count",
+        "elapsed_s"
       ]
     },
     {
@@ -7915,12 +7915,12 @@
           },
           "port": {
             "type": "integer",
-            "description": "SMTP port \u2014 587 for STARTTLS (default), 465 for SSL",
+            "description": "SMTP port — 587 for STARTTLS (default), 465 for SSL",
             "default": 587
           },
           "username": {
             "type": "string",
-            "description": "SMTP username \u2014 usually the full FROM email address"
+            "description": "SMTP username — usually the full FROM email address"
           },
           "password": {
             "type": "string",
@@ -7944,13 +7944,13 @@
       },
       "required_params": [
         "host",
-        "password",
-        "username"
+        "username",
+        "password"
       ],
       "optional_params": [
-        "from_address",
+        "port",
         "from_name",
-        "port"
+        "from_address"
       ]
     },
     {
@@ -8085,16 +8085,16 @@
         ]
       },
       "required_params": [
-        "action",
         "match",
-        "retain_days"
+        "retain_days",
+        "action"
       ],
       "optional_params": [
+        "policy_id",
+        "name",
         "age_field",
         "anonymise_fields",
-        "enabled",
-        "name",
-        "policy_id"
+        "enabled"
       ]
     },
     {
@@ -8154,7 +8154,7 @@
     {
       "name": "admin.agent_health",
       "namespace": "admin",
-      "description": "AG-11 agent waste and health summary.  Per agent: live budget-window writes and violations, eliminated no-op writes, dedupe-rejected duplicates, budget throttles, and quarantine state \u2014 plus a waste-ranked top list so the most wasteful agents are identifiable in one call, without ad hoc queries.",
+      "description": "AG-11 agent waste and health summary.  Per agent: live budget-window writes and violations, eliminated no-op writes, dedupe-rejected duplicates, budget throttles, and quarantine state — plus a waste-ranked top list so the most wasteful agents are identifiable in one call, without ad hoc queries.",
       "required_roles": [
         "admin",
         "super_admin"
@@ -8180,12 +8180,12 @@
     {
       "name": "admin.bulk_delete",
       "namespace": "admin",
-      "description": "Safe bulk deletion (AG-8).  Select nodes by label (plus optional property equality filter) or explicit node_ids.  dry_run=true (default) returns the count and a sample of IDs without deleting.  A real run first writes a SHA-256 metadata manifest under the engine's archives/ directory, then deletes in bounded batches with verification after each batch.  Legal holds and system/governance records are never deleted \u2014 they are skipped and reported.  \u26a0 human_only \u2014 a human operator must perform real deletions.",
+      "description": "Safe bulk deletion (AG-8).  Select nodes by label (plus optional property equality filter) or explicit node_ids.  dry_run=true (default) returns the count and a sample of IDs without deleting.  A real run first writes a SHA-256 metadata manifest under the engine's archives/ directory, then deletes in bounded batches with verification after each batch.  Legal holds and system/governance records are never deleted — they are skipped and reported.  ⚠ human_only — a human operator must perform real deletions.",
       "required_roles": [
         "admin",
         "super_admin"
       ],
-      "human_only": false,
+      "human_only": true,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8226,12 +8226,12 @@
       },
       "required_params": [],
       "optional_params": [
-        "archive",
-        "batch_size",
-        "dry_run",
         "labels",
+        "property_filter",
         "node_ids",
-        "property_filter"
+        "dry_run",
+        "archive",
+        "batch_size"
       ]
     },
     {
@@ -8291,8 +8291,8 @@
         "reason"
       ],
       "optional_params": [
-        "match",
-        "node_ids"
+        "node_ids",
+        "match"
       ]
     },
     {
@@ -8491,12 +8491,12 @@
     {
       "name": "aec.buildings_delete",
       "namespace": "aec",
-      "description": "Delete a stored BIM building and all its constituent elements.  \u26a0 human_only \u2014 agents are blocked; a human operator must perform this action directly.",
+      "description": "Delete a stored BIM building and all its constituent elements.  ⚠ human_only — agents are blocked; a human operator must perform this action directly.",
       "required_roles": [
         "admin",
         "super_admin"
       ],
-      "human_only": false,
+      "human_only": true,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8559,8 +8559,8 @@
         ]
       },
       "required_params": [
-        "analysis",
-        "building_id"
+        "building_id",
+        "analysis"
       ],
       "optional_params": [
         "params"
@@ -8750,8 +8750,8 @@
         ]
       },
       "required_params": [
-        "edges",
-        "nodes"
+        "nodes",
+        "edges"
       ],
       "optional_params": [
         "dimension"
@@ -8855,8 +8855,8 @@
         ]
       },
       "required_params": [
-        "edges",
-        "nodes"
+        "nodes",
+        "edges"
       ],
       "optional_params": [
         "dimension"
@@ -8964,8 +8964,8 @@
         ]
       },
       "required_params": [
-        "edges",
-        "nodes"
+        "nodes",
+        "edges"
       ],
       "optional_params": [
         "type_a",
@@ -9073,9 +9073,9 @@
         ]
       },
       "required_params": [
+        "nodes",
         "edges",
-        "exit_node_ids",
-        "nodes"
+        "exit_node_ids"
       ],
       "optional_params": []
     },
@@ -9185,10 +9185,10 @@
         ]
       },
       "required_params": [
-        "edges",
         "nodes",
-        "sink_id",
-        "source_id"
+        "edges",
+        "source_id",
+        "sink_id"
       ],
       "optional_params": [
         "system_type"
@@ -9197,7 +9197,7 @@
     {
       "name": "aec.spectral_fiedler",
       "namespace": "aec",
-      "description": "Compute the Graph Laplacian algebraic connectivity (\u03bb\u2082 Fiedler value and Fiedler vector) for structural robustness (Phase 8.7).",
+      "description": "Compute the Graph Laplacian algebraic connectivity (λ₂ Fiedler value and Fiedler vector) for structural robustness (Phase 8.7).",
       "required_roles": [
         "admin",
         "contributor",
@@ -9300,13 +9300,13 @@
         ]
       },
       "required_params": [
-        "edges",
-        "nodes"
+        "nodes",
+        "edges"
       ],
       "optional_params": [
-        "graph_id",
         "normalised",
-        "safety_threshold"
+        "safety_threshold",
+        "graph_id"
       ]
     },
     {
@@ -9364,11 +9364,11 @@
         "bounding_box"
       ],
       "optional_params": [
-        "load_node_ids",
-        "max_iter",
         "resolution",
+        "load_node_ids",
         "support_node_ids",
-        "volume_fraction"
+        "volume_fraction",
+        "max_iter"
       ]
     },
     {
@@ -9481,14 +9481,14 @@
         ]
       },
       "required_params": [
-        "edges",
-        "nodes"
+        "nodes",
+        "edges"
       ],
       "optional_params": [
-        "episodes",
+        "zone_labels",
         "reward_weights",
-        "seed",
-        "zone_labels"
+        "episodes",
+        "seed"
       ]
     },
     {
@@ -9600,14 +9600,14 @@
         ]
       },
       "required_params": [
-        "edges",
-        "nodes"
+        "nodes",
+        "edges"
       ],
       "optional_params": [
-        "graph_id",
-        "hidden_dim",
         "load_vector",
-        "message_steps"
+        "hidden_dim",
+        "message_steps",
+        "graph_id"
       ]
     },
     {
@@ -9703,8 +9703,8 @@
         ]
       },
       "required_params": [
-        "hyperedges",
-        "nodes"
+        "nodes",
+        "hyperedges"
       ],
       "optional_params": [
         "method"
@@ -9813,8 +9813,8 @@
         ]
       },
       "required_params": [
-        "edges",
-        "nodes"
+        "nodes",
+        "edges"
       ],
       "optional_params": [
         "target"
@@ -9955,10 +9955,10 @@
         "query"
       ],
       "optional_params": [
-        "deduplicate",
+        "params",
         "domains",
         "journey_id",
-        "params"
+        "deduplicate"
       ]
     },
     {
@@ -9994,8 +9994,8 @@
       },
       "required_params": [],
       "optional_params": [
-        "include_schemas",
-        "task"
+        "task",
+        "include_schemas"
       ]
     },
     {
@@ -10084,14 +10084,14 @@
         ]
       },
       "required_params": [
-        "idempotency_key",
         "manifest",
-        "plan_hash"
+        "plan_hash",
+        "idempotency_key"
       ],
       "optional_params": [
-        "approval_reference",
         "environment",
-        "expected_base_revision"
+        "expected_base_revision",
+        "approval_reference"
       ]
     },
     {
@@ -10128,8 +10128,8 @@
         ]
       },
       "required_params": [
-        "operation_id",
-        "project_id"
+        "project_id",
+        "operation_id"
       ],
       "optional_params": [
         "wait_seconds"
@@ -10235,6 +10235,94 @@
       ]
     },
     {
+      "name": "sandbox.quickstart",
+      "namespace": "sandbox",
+      "description": "Start the guided five-minute Purple8 experience: live sandbox state, four realistic sample graphs, and the exact next tools to call.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin",
+        "viewer"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "required_params": [],
+      "optional_params": []
+    },
+    {
+      "name": "sandbox.demo",
+      "namespace": "sandbox",
+      "description": "Load a realistic sample graph and run PageRank in one call. Returns the top nodes, an interpretation, and prompts for the next question.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "finance",
+              "legal",
+              "aec",
+              "support"
+            ],
+            "default": "finance"
+          }
+        }
+      },
+      "required_params": [],
+      "optional_params": [
+        "domain"
+      ]
+    },
+    {
+      "name": "sandbox.app",
+      "namespace": "sandbox",
+      "description": "Open the working Purple8 application for this sandbox in a browser. Returns a single-use, five-minute launch link.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin",
+        "viewer"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "required_params": [],
+      "optional_params": []
+    },
+    {
+      "name": "sandbox.save",
+      "namespace": "sandbox",
+      "description": "Save this exact sandbox and its data. Returns a secure claim link where the human verifies their email and receives a developer API key.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin",
+        "viewer"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "required_params": [],
+      "optional_params": []
+    },
+    {
       "name": "release.export",
       "namespace": "release",
       "description": "Export this tenant's portable application blueprint (schema types, workflow definitions, optional seed records) with a deterministic content fingerprint, ready to promote into a paid target.",
@@ -10303,14 +10391,14 @@
       },
       "required_params": [],
       "optional_params": [
-        "edge_types",
-        "fingerprint",
-        "journeys",
-        "node_types",
         "schema_version",
-        "seed_edges",
+        "fingerprint",
+        "source_tenant_id",
+        "node_types",
+        "edge_types",
+        "journeys",
         "seed_nodes",
-        "source_tenant_id"
+        "seed_edges"
       ]
     },
     {
@@ -10353,14 +10441,14 @@
       },
       "required_params": [],
       "optional_params": [
-        "edge_types",
-        "fingerprint",
-        "journeys",
-        "node_types",
         "schema_version",
-        "seed_edges",
+        "fingerprint",
+        "source_tenant_id",
+        "node_types",
+        "edge_types",
+        "journeys",
         "seed_nodes",
-        "source_tenant_id"
+        "seed_edges"
       ]
     },
     {
@@ -10391,8 +10479,8 @@
         ]
       },
       "required_params": [
-        "confirmation",
-        "operation_id"
+        "operation_id",
+        "confirmation"
       ],
       "optional_params": []
     },
@@ -10422,6 +10510,1231 @@
       "required_params": [],
       "optional_params": [
         "limit"
+      ]
+    },
+    {
+      "name": "transform.start",
+      "namespace": "transform",
+      "description": "Create a transformation project and charter from a plain-language business outcome. Use this first when a user wants to improve quality, cost, delivery, or flow. Returns project_id, charter, and the next phase tool.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "intent": {
+            "type": "string",
+            "description": "Business problem and desired outcome."
+          },
+          "methodology": {
+            "type": "string",
+            "description": "pdca, dmaic, dfss, idov, or kaizen.",
+            "enum": [
+              "pdca",
+              "dmaic",
+              "dfss",
+              "idov",
+              "kaizen"
+            ],
+            "default": "dmaic"
+          },
+          "project_name": {
+            "type": "string",
+            "description": "Optional short project name."
+          },
+          "ctqs": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Critical-to-quality measures with targets."
+          }
+        },
+        "required": [
+          "intent"
+        ]
+      },
+      "required_params": [
+        "intent"
+      ],
+      "optional_params": [
+        "methodology",
+        "project_name",
+        "ctqs"
+      ]
+    },
+    {
+      "name": "transform.guide",
+      "namespace": "transform",
+      "description": "Choose the right transformation tools from a plain-language intent. Use when the user does not know whether to start with Kano, DMAIC, MSA, VSM, portfolio selection, or change readiness. Returns a recommended tool sequence and three discovery questions.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "intent": {
+            "type": "string",
+            "description": "Problem, desired outcome, or user question."
+          },
+          "problem_type": {
+            "type": "string",
+            "description": "Optional hint such as quality, delivery, cost, growth, change, or portfolio."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": [
+          "intent"
+        ]
+      },
+      "required_params": [
+        "intent"
+      ],
+      "optional_params": [
+        "problem_type",
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.copq",
+      "namespace": "transform",
+      "description": "Model Cost of Poor Quality from prevention, appraisal, internal-failure, and external-failure costs. Use before prioritising an improvement portfolio. Returns COPQ, total quality cost, shares, and optional revenue/unit ratios.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "costs": {
+            "type": "object",
+            "description": "prevention, appraisal, internal_failure, and external_failure amounts."
+          },
+          "annual_revenue": {
+            "type": "number",
+            "description": "Optional annual revenue for COPQ percentage."
+          },
+          "annual_units": {
+            "type": "number",
+            "description": "Optional annual volume for COPQ per unit."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": [
+          "costs"
+        ]
+      },
+      "required_params": [
+        "costs"
+      ],
+      "optional_params": [
+        "annual_revenue",
+        "annual_units",
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.portfolio_select",
+      "namespace": "transform",
+      "description": "Rank improvement initiatives with a COPQ + strategic-impact + effort selection matrix. Use to decide which projects to fund first. Returns weighted scores, priority tiers, portfolio quadrants, and recommended do-now items.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "initiatives": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Objects with name, copq_annual, strategic_impact (1-5), and effort (1-5)."
+          },
+          "weights": {
+            "type": "object",
+            "description": "Optional copq, strategic, and effort weights."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": [
+          "initiatives"
+        ]
+      },
+      "required_params": [
+        "initiatives"
+      ],
+      "optional_params": [
+        "weights",
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.kano",
+      "namespace": "transform",
+      "description": "Classify customer requirements using the Kano model. Use when defining or prioritising features from functional/dysfunctional 1-5 answers. Returns categories, response distributions, Better/Worse coefficients, and guidance.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Feature name plus functional/dysfunctional answers, or a responses array for multiple respondents."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": [
+          "features"
+        ]
+      },
+      "required_params": [
+        "features"
+      ],
+      "optional_params": [
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.pdca",
+      "namespace": "transform",
+      "description": "Build or advance a PDCA cycle with explicit gate evidence. Use for incremental improvements. Returns Plan/Do/Check/Act exit criteria and the next gate; it never marks evidence complete automatically.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "objective": {
+            "type": "string",
+            "description": "Improvement objective."
+          },
+          "current_phase": {
+            "type": "string",
+            "description": "plan, do, check, or act."
+          },
+          "completed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Exit-criterion keys already satisfied."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": []
+      },
+      "required_params": [],
+      "optional_params": [
+        "objective",
+        "current_phase",
+        "completed",
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.dmaic",
+      "namespace": "transform",
+      "description": "Build or advance a DMAIC project with phase exit criteria. Use for structured defect or variation reduction. Returns define/measure/analyze/improve/control status and the next tool hint.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "objective": {
+            "type": "string",
+            "description": "Improvement objective."
+          },
+          "current_phase": {
+            "type": "string",
+            "description": "define, measure, analyze, improve, or control."
+          },
+          "completed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Exit-criterion keys already satisfied."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": []
+      },
+      "required_params": [],
+      "optional_params": [
+        "objective",
+        "current_phase",
+        "completed",
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.dfss",
+      "namespace": "transform",
+      "description": "Build a Design for Six Sigma plan using IDOV-style phases. Use when designing a new process or service rather than fixing an existing one. Returns phase gates and design-readiness checks.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "objective": {
+            "type": "string",
+            "description": "Design objective."
+          },
+          "current_phase": {
+            "type": "string",
+            "description": "identify, design, optimize, or validate."
+          },
+          "completed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": []
+      },
+      "required_params": [],
+      "optional_params": [
+        "objective",
+        "current_phase",
+        "completed",
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.idov",
+      "namespace": "transform",
+      "description": "Build an Identify-Design-Optimize-Validate plan. Use for new designs requiring VOC-to-CTQ flowdown, robust design, and validation. Returns phase gates and next actions.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "objective": {
+            "type": "string",
+            "description": "Design objective."
+          },
+          "current_phase": {
+            "type": "string",
+            "description": "identify, design, optimize, or validate."
+          },
+          "completed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": []
+      },
+      "required_params": [],
+      "optional_params": [
+        "objective",
+        "current_phase",
+        "completed",
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.kaizen",
+      "namespace": "transform",
+      "description": "Create a rapid Kaizen event plan. Use for focused waste reduction over a short event. Returns preparation, current-state, root-cause, future-state, implementation, and reporting gates.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "objective": {
+            "type": "string",
+            "description": "Kaizen event objective."
+          },
+          "current_phase": {
+            "type": "string",
+            "description": "prepare, current_state, root_cause, future_state, implement, or report."
+          },
+          "completed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": []
+      },
+      "required_params": [],
+      "optional_params": [
+        "objective",
+        "current_phase",
+        "completed",
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.muda",
+      "namespace": "transform",
+      "description": "Quantify DOWNTIME waste observations and rank improvement opportunities. Use when flow problems are suspected but waste has not been measured. Returns time and cost totals by waste category plus recommended actions.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Waste observations with waste_type, time_loss_minutes, frequency_per_period, and cost_per_period."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": [
+          "observations"
+        ]
+      },
+      "required_params": [
+        "observations"
+      ],
+      "optional_params": [
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.hoshin_xmatrix",
+      "namespace": "transform",
+      "description": "Build a Hoshin Kanri X-Matrix from breakthrough objectives, annual objectives, improvement priorities, metrics, and optional links. Use for strategy deployment. Returns alignment gaps and score.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "breakthrough_objectives": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "annual_objectives": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "improvement_priorities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Objects with from, to, and strength=strong|medium|weak."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": [
+          "breakthrough_objectives",
+          "annual_objectives",
+          "improvement_priorities"
+        ]
+      },
+      "required_params": [
+        "breakthrough_objectives",
+        "annual_objectives",
+        "improvement_priorities"
+      ],
+      "optional_params": [
+        "metrics",
+        "links",
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.doe",
+      "namespace": "transform",
+      "description": "Generate and optionally analyse a 2-level full-factorial design. Use to find significant factors and interactions with 2-7 factors. Returns run matrix, effects, coefficients, R², and centre points.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "factors": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Two to seven factors, each with name, low, and high."
+          },
+          "responses": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "One response per design run, in standard order."
+          },
+          "center_points": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10,
+            "default": 0
+          },
+          "randomize": {
+            "type": "boolean",
+            "default": false
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": [
+          "factors"
+        ]
+      },
+      "required_params": [
+        "factors"
+      ],
+      "optional_params": [
+        "responses",
+        "center_points",
+        "randomize",
+        "seed",
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.multivariate",
+      "namespace": "transform",
+      "description": "Analyse multivariate relationships with correlations, covariance, PCA, Mahalanobis outliers, and optional OLS regression. Use to find drivers in a numeric dataset. Returns component loadings and outlier rows.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "target": {
+            "type": "string",
+            "description": "Optional response variable for OLS regression."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": []
+      },
+      "required_params": [],
+      "optional_params": [
+        "data",
+        "records",
+        "variables",
+        "target",
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.hypothesis_test",
+      "namespace": "transform",
+      "description": "Run one-sample/two-sample/paired t tests, proportion z tests, chi-square independence, or one-way ANOVA. Use to test an effect with an explicit alpha. Returns statistic, p-value, effect size, and confidence interval where applicable.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "test": {
+            "type": "string",
+            "description": "one_sample_t, two_sample_t, paired_t, proportion_z, chi_square_independence, or one_way_anova."
+          },
+          "sample_a": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "sample_b": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "mu": {
+            "type": "number",
+            "description": "Hypothesised mean for one_sample_t."
+          },
+          "successes_a": {
+            "type": "integer"
+          },
+          "n_a": {
+            "type": "integer"
+          },
+          "successes_b": {
+            "type": "integer"
+          },
+          "n_b": {
+            "type": "integer"
+          },
+          "p0": {
+            "type": "number",
+            "description": "Hypothesised proportion for one-proportion z test."
+          },
+          "contingency": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "alpha": {
+            "type": "number",
+            "description": "Significance level.",
+            "default": 0.05
+          },
+          "alternative": {
+            "type": "string",
+            "description": "two-sided, less, or greater.",
+            "enum": [
+              "two-sided",
+              "less",
+              "greater"
+            ]
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": [
+          "test"
+        ]
+      },
+      "required_params": [
+        "test"
+      ],
+      "optional_params": [
+        "sample_a",
+        "sample_b",
+        "groups",
+        "mu",
+        "successes_a",
+        "n_a",
+        "successes_b",
+        "n_b",
+        "p0",
+        "contingency",
+        "alpha",
+        "alternative",
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.msa",
+      "namespace": "transform",
+      "description": "Run crossed average-and-range Gage R&R. Use before trusting capability or control-chart data. Input is parts × operators × replicates (2-10 each). Returns variance components, % study variation, % tolerance, ndc, and acceptability.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "measurements": {
+            "type": "array",
+            "items": {
+              "type": "array"
+            },
+            "description": "3-D array [part][operator][replicate]."
+          },
+          "tolerance": {
+            "type": "number",
+            "description": "Optional USL-LSL tolerance width."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": [
+          "measurements"
+        ]
+      },
+      "required_params": [
+        "measurements"
+      ],
+      "optional_params": [
+        "tolerance",
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.vsm",
+      "namespace": "transform",
+      "description": "Build a value-stream analysis from process steps. Use to find lead time, value-added ratio, rolled yield, takt gaps, and the bottleneck. Returns per-step metrics and improvement recommendations.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Steps with name, cycle_time, wait_time, value_added_time, uptime, defect_rate, changeover_time."
+          },
+          "customer_demand": {
+            "type": "number",
+            "description": "Demand per period for takt calculation."
+          },
+          "available_time": {
+            "type": "number",
+            "description": "Available production time per period for takt calculation."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": [
+          "steps"
+        ]
+      },
+      "required_params": [
+        "steps"
+      ],
+      "optional_params": [
+        "customer_demand",
+        "available_time",
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.toc",
+      "namespace": "transform",
+      "description": "Identify the system constraint using Theory of Constraints. Use when throughput is limited by one resource. Returns ranked utilisation, unmet demand, throughput value, and the five focusing steps.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Resources with name, capacity, and demand."
+          },
+          "operating_expense": {
+            "type": "number",
+            "description": "Optional period operating expense."
+          },
+          "throughput_value_per_unit": {
+            "type": "number",
+            "description": "Optional value per throughput unit."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": [
+          "resources"
+        ]
+      },
+      "required_params": [
+        "resources"
+      ],
+      "optional_params": [
+        "operating_expense",
+        "throughput_value_per_unit",
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.spc",
+      "namespace": "transform",
+      "description": "Create an I-MR or Xbar-R chart with control limits, Western Electric rule violations, and optional Cp/Cpk/Pp/Ppk. Use after MSA to monitor a process. Returns chart points, violations, and capability.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "description": "Flat observations for I-MR or equal-sized subgroup arrays for Xbar-R."
+          },
+          "chart_type": {
+            "type": "string",
+            "description": "auto, i_mr, or xbar_r.",
+            "enum": [
+              "auto",
+              "i_mr",
+              "xbar_r"
+            ]
+          },
+          "usl": {
+            "type": "number",
+            "description": "Optional upper specification limit."
+          },
+          "lsl": {
+            "type": "number",
+            "description": "Optional lower specification limit."
+          },
+          "sigma_multiplier": {
+            "type": "number",
+            "description": "Control-limit sigma multiplier.",
+            "default": 3.0
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "required_params": [
+        "data"
+      ],
+      "optional_params": [
+        "chart_type",
+        "usl",
+        "lsl",
+        "sigma_multiplier",
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.multivariate_control",
+      "namespace": "transform",
+      "description": "Run a Hotelling T² Phase II multivariate control chart. Use when several correlated variables must be monitored together. Returns the F-based UCL, per-observation T² values, signals, and top variable contributions.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "baseline": {
+            "type": "array",
+            "items": {
+              "type": "array"
+            },
+            "description": "Stable baseline rows used to estimate mean and covariance."
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "array"
+            },
+            "description": "New rows to test."
+          },
+          "alpha": {
+            "type": "number",
+            "description": "False-alarm probability.",
+            "default": 0.001
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": [
+          "baseline",
+          "observations"
+        ]
+      },
+      "required_params": [
+        "baseline",
+        "observations"
+      ],
+      "optional_params": [
+        "alpha",
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.adkar",
+      "namespace": "transform",
+      "description": "Assess change readiness using ADKAR scores. Use when adoption or resistance may block a transformation. Returns stage averages, weakest stage, readiness score, risk, and actions per stakeholder group.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "change": {
+            "type": "string",
+            "description": "Change being introduced."
+          },
+          "stakeholders": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Groups with group name and 1-5 awareness/desire/knowledge/ability/reinforcement."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": [
+          "change",
+          "stakeholders"
+        ]
+      },
+      "required_params": [
+        "change",
+        "stakeholders"
+      ],
+      "optional_params": [
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.kotter",
+      "namespace": "transform",
+      "description": "Create a Kotter 8-step change plan from the current step. Use to sequence urgency, coalition, vision, wins, and institutionalisation. Returns done/current/pending steps and next actions.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "change": {
+            "type": "string",
+            "description": "Change being introduced."
+          },
+          "current_step": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": [
+          "change",
+          "current_step"
+        ]
+      },
+      "required_params": [
+        "change",
+        "current_step"
+      ],
+      "optional_params": [
+        "evidence",
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.force_field",
+      "namespace": "transform",
+      "description": "Analyse driving and restraining forces for a change. Use when support and resistance must be compared. Returns totals, net force, readiness score, strongest restraints, and actions.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "change": {
+            "type": "string",
+            "description": "Proposed change."
+          },
+          "driving_forces": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Objects with description and strength 1-5."
+          },
+          "restraining_forces": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Objects with description and strength 1-5."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": [
+          "change",
+          "driving_forces",
+          "restraining_forces"
+        ]
+      },
+      "required_params": [
+        "change",
+        "driving_forces",
+        "restraining_forces"
+      ],
+      "optional_params": [
+        "project_id"
+      ]
+    },
+    {
+      "name": "transform.lean_maturity",
+      "namespace": "transform",
+      "description": "Assess Shingo/Lean maturity from 1-5 dimension scores. Use to identify cultural and operational gaps. Returns overall level, dimension scores, priority gaps, and 30-day recommendations.",
+      "required_roles": [
+        "admin",
+        "contributor",
+        "editor",
+        "super_admin"
+      ],
+      "human_only": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scores": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "dimension": {
+                      "type": "string"
+                    },
+                    "score": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 5
+                    }
+                  },
+                  "required": [
+                    "dimension",
+                    "score"
+                  ]
+                }
+              }
+            ],
+            "description": "Dimension name to 1-5 score mapping, or an array of {dimension, score}."
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Optional transform project ID returned by transform.start; links this artifact to the project."
+          }
+        },
+        "required": [
+          "scores"
+        ]
+      },
+      "required_params": [
+        "scores"
+      ],
+      "optional_params": [
+        "evidence",
+        "project_id"
       ]
     }
   ]

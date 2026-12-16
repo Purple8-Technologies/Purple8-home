@@ -18,7 +18,7 @@ startCommand:
       profile:
         type: string
         title: MCP Tool Profile
-        description: Focused tool profile (starter=35 tools, builder=128 tools, ops=39 tools, full=194 tools).
+        description: Focused tool profile (starter=39 tools, builder=156 tools, ops=39 tools, full=222 tools).
         enum:
           - starter
           - builder

@@ -4,6 +4,15 @@ description: "What's new in Purple8 Hyper Graph and Purple8 DocIntel: bug fixes,
 date: "2026-12-15"
 ---
 
+## Hyper Graph v1.0.6 — 2026-12-16
+
+- **Transformation MCP namespace (`transform.*`)**: Added 24 Lean Six Sigma and
+  change-readiness tools, including DMAIC, PDCA, DFSS, IDOV, Kaizen, Kano,
+  COPQ, Hoshin X-Matrix, DOE, MSA, VSM, SPC, ADKAR, Kotter, and Lean maturity.
+- Hyper Graph now exposes **222 MCP tools across 24 namespaces** on
+  `https://core.purple8.ai/mcp`, including the four `sandbox.*` onboarding tools.
+- Purple8 DocIntel remains at v0.12.7 with 13 MCP tools.
+
 Every release shipped to the free developer tier is listed here. We follow [Semantic Versioning](https://semver.org/) and [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
@@ -11,7 +20,7 @@ Every release shipped to the free developer tier is listed here. We follow [Sema
 ## MCP documentation refresh - 15 December 2026
 
 - **Current GitHub `main` MCP inventory**: Purple8 Hyper Graph / AI Engine is
-  `v1.0.5` with **194 MCP tools across 22 namespaces**. Purple8 DocIntel is
+  `v1.0.6` with **222 MCP tools across 24 namespaces**. Purple8 DocIntel is
   `v0.12.7` with **13 MCP tools**. The hosted server table, registry manifest,
   discovery manifest, agent card, and generated tool manifest now use these
   versions and counts.

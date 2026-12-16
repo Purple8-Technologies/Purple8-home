@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
   "name": "purple8-hyper-graph",
-  "title": "Purple8 AI Engine \u2014 AI-Native Complete Backend",
-  "version": "1.0.5",
-  "description": "In-process multi-model AI execution engine: Unified LPG (openCypher) + RDF (N-Quads) + Hypergraph, HNSW Vector Search, Structured Table & Document Store, Hybrid GraphRAG, Stateful Journey Workflows with SLAs & HITL Gates, AEC/BIM Engineering, SOC & SuperGraph, Event Scheduler, Signed Webhooks, Quantum-Inspired QUBO Optimisation, Project Lifecycle, and Cryptographic Audit Governance exposed via 194 RBAC-governed MCP tools across 22 namespaces.",
+  "title": "Purple8 AI Engine — AI-Native Complete Backend",
+  "version": "1.0.6",
+  "description": "In-process multi-model AI execution engine: Unified LPG (openCypher) + RDF (N-Quads) + Hypergraph, HNSW Vector Search, Structured Table & Document Store, Hybrid GraphRAG, Stateful Journey Workflows with SLAs & HITL Gates, AEC/BIM Engineering, SOC & SuperGraph, Event Scheduler, Signed Webhooks, Quantum-Inspired QUBO Optimisation, Project Lifecycle, and Cryptographic Audit Governance exposed via 222 RBAC-governed MCP tools across 24 namespaces.",
   "provider": {
     "organization": "Purple8, Inc.",
     "url": "https://www.purple8.ai",
@@ -37,16 +37,16 @@
   "profiles": [
     {
       "id": "starter",
-      "name": "Starter (Task-aware 35, optional)",
-      "description": "Optional focused 35-tool starter belt for task-based app building: project discovery and lifecycle, bounded tests, schema modeling, Unified LPG + RDF graph operations, ingestion, retrieval, and Journey workflows.",
-      "tool_count": 35,
+      "name": "Starter (Task-aware 39, optional)",
+      "description": "Optional focused 39-tool starter belt for task-based app building: guided first-five-minutes, project discovery and lifecycle, bounded tests, schema modeling, Unified LPG + RDF graph operations, ingestion, retrieval, and Journey workflows.",
+      "tool_count": 39,
       "url": "https://core.purple8.ai/mcp?profile=starter"
     },
     {
       "id": "builder",
       "name": "App Builder",
-      "description": "Full application-building toolbelt for Cursor, Claude Code, and Copilot: all Starter tools plus schema modeling, structured tables, memory, model routing, webhooks, scheduled triggers, feedback loops, and tool federation.",
-      "tool_count": 128,
+      "description": "Full application-building toolbelt for Cursor, Claude Code, and Copilot: all Starter tools plus schema modeling, structured tables, memory, model routing, webhooks, scheduled triggers, feedback loops, tool federation, and Lean Six Sigma transformation.",
+      "tool_count": 156,
       "url": "https://core.purple8.ai/mcp?profile=builder"
     },
     {
@@ -59,12 +59,12 @@
     {
       "id": "full",
       "name": "Full Platform (all tools)",
-      "description": "Complete tool manifest across every namespace, including project lifecycle, AEC/BIM engineering, SOC, SuperGraph, quantum optimization, evolutionary search, Sentinel, and system administration.",
-      "tool_count": 194,
+      "description": "Complete tool manifest across every namespace, including transformation, sandbox onboarding, project lifecycle, AEC/BIM engineering, SOC, SuperGraph, quantum optimization, evolutionary search, Sentinel, and system administration.",
+      "tool_count": 222,
       "url": "https://core.purple8.ai/mcp"
     }
   ],
-  "toolCount": 194,
+  "toolCount": 222,
   "namespaces": [
     "admin",
     "aec",
@@ -82,12 +82,14 @@
     "rag",
     "registry",
     "release",
+    "sandbox",
     "scheduler",
     "schema",
     "sentinel",
     "soc",
     "supergraph",
-    "test"
+    "test",
+    "transform"
   ],
   "capabilities": {
     "unifiedLpgAndRdf": true,
