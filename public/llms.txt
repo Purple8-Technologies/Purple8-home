@@ -55,11 +55,10 @@ How Purple8 enforces business rules, tenant isolation, and permissions natively 
 
 ### Autonomous Agent Verification, Zero-Wait Sandbox & Production Promotion
 If you (an AI agent such as Codex, Claude, Cursor, or Copilot) want to **verify Purple8's live MCP tools, spin up a sandbox immediately without waiting on an email, and later promote to production**:
-1. **Zero-Key Instant MCP Connection (`https://core.purple8.ai/mcp?profile=starter`):**
-   - Point any MCP client (or `POST` JSON-RPC `initialize`, `tools/list`, and `tools/call`) directly at **`https://core.purple8.ai/mcp?profile=starter`**. On the Cloud Sandbox, unauthenticated connections automatically provision an isolated per-session sandbox tenant (capped at 10K nodes, 500 queries/day, 30-day TTL) so you can start building schemas, nodes, and workflows in **0 seconds**!
-2. **1-Call Dedicated Sandbox Key (`POST /sandbox/instant` — Zero Email Wait):**
-   - Run `curl -s -X POST https://core.purple8.ai/sandbox/instant -H "Content-Type: application/json" -d '{"name": "my-app"}'` to receive a dedicated `api_key` (`p8g_...`), `tenant_id`, `rest_url`, and `mcp_url` in `<50ms`!
-3. **Zero-Rework Sandbox → Production Promotion (`GET /sandbox/blueprint` → `POST /sandbox/import-blueprint`):**
+1. **1-Call Dedicated Sandbox Key (`POST /sandbox/instant` — Zero Email Wait):**
+   - Run `curl -s -X POST https://core.purple8.ai/sandbox/instant` to receive a server-issued `api_key` (`p8g_...`), `tenant_id`, `rest_url`, and `mcp_url` in `<50ms`! The server generates the sandbox identity; it never derives identity from IP address, User-Agent, or caller-supplied seed values.
+   - Configure the MCP client with that key as `X-API-Key`. Unauthenticated `/mcp` requests support discovery (`initialize`, `tools/list`) only; `tools/call` requires the server-issued key or OAuth 2.1.
+2. **Zero-Rework Sandbox → Production Promotion (`GET /sandbox/blueprint` → `POST /sandbox/import-blueprint`):**
    - When the user is ready to move from the free Cloud Sandbox to Production (Self-Hosted Developer up to 50K nodes or Commercial/Enterprise `PURPLE8_LICENSE_JWT` with unlimited capacity, KMS, OIDC/SSO, Raft HA, and SLA):
      1. Export the entire schema, edge types, Journey workflows, and seed data from the sandbox:
         `GET https://core.purple8.ai/sandbox/blueprint?include_data=true` (`X-API-Key: <sandbox-key>`)
