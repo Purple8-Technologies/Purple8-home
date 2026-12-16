@@ -150,18 +150,19 @@ export default function QuickstartPage() {
           </div>
           <p className="mt-3 text-sm text-gray-300">
             Point Claude Code, Cursor, VS Code Copilot, or OpenAI Codex directly at the hosted Cloud Sandbox MCP endpoint.
-            On first connection, it automatically provisions an isolated sandbox tenant (or mint a dedicated 30-day API key in one command):
+            Mint a server-issued sandbox key, then configure your MCP client with it. Discovery methods are public; tool calls require OAuth 2.1 or the dedicated key:
           </p>
           <div className="mt-4">
             <p className="text-xs font-medium uppercase tracking-wider text-gray-400">
-              1. Instant Zero-Key Cloud MCP Endpoint (or 1-Call Key Provisioning)
+              1. Dedicated Sandbox Key + Authenticated MCP Endpoint
             </p>
             <CommandBlock
-              code={`# Connect Claude Code directly to the hosted Cloud Sandbox (auto-isolated tenant):
-claude mcp add purple8 --transport http "https://core.purple8.ai/mcp?profile=starter"
+              code={`# Mint a dedicated 30-day sandbox API key (p8g_...) in <50ms with zero email wait:
+curl -s -X POST https://core.purple8.ai/sandbox/instant
 
-# Or mint a dedicated 30-day sandbox API key (p8g_...) in <50ms with zero email wait:
-curl -s -X POST https://core.purple8.ai/sandbox/instant`}
+# Connect Claude Code with the returned server-issued key:
+claude mcp add purple8 --transport http "https://core.purple8.ai/mcp?profile=starter" \
+  --header "X-API-Key: <api_key>"`}
             />
           </div>
           <div className="mt-5 flex flex-wrap gap-3">
@@ -657,9 +658,10 @@ curl -s -X POST https://core.purple8.ai/sandbox/instant`}
             </a>
             , or query the live Cloud Sandbox immediately at{" "}
             <code className="text-purple-200">https://core.purple8.ai/mcp?profile=starter</code>{" "}
-            (zero API key required for <code className="text-purple-200">initialize</code>,{" "}
-            <code className="text-purple-200">tools/list</code>, and auto-isolated sandbox{" "}
-            <code className="text-purple-200">tools/call</code>).
+            (no key required for <code className="text-purple-200">initialize</code> and{" "}
+            <code className="text-purple-200">tools/list</code>; <code className="text-purple-200">tools/call</code>{" "}
+            requires OAuth 2.1 or a server-issued key from{" "}
+            <code className="text-purple-200">POST /sandbox/instant</code>).
           </p>
 
           <div className="mt-6 overflow-x-auto">

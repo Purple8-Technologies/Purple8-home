@@ -102,14 +102,15 @@ export default function TryHyperGraphPage() {
             For AI Agents (Claude · Cursor · Codex · Copilot) — Instant Zero-Wait Connect
           </p>
           <p className="mt-2 text-sm text-gray-300">
-            Point your AI agent directly at the Cloud Sandbox MCP endpoint. On first connection, it automatically provisions an isolated sandbox tenant - or mint a dedicated <code className="text-purple-300">p8g_...</code> key in one HTTP call with zero email wait:
+            Mint a dedicated <code className="text-purple-300">p8g_...</code> key in one HTTP call, then configure your AI agent with that server-issued credential. Tool calls require OAuth 2.1 or this key:
           </p>
           <pre className="mt-3 overflow-x-auto rounded-lg border border-gray-800 bg-black px-4 py-3 text-xs text-purple-200">
-            <code>{`# 1. Connect any MCP client immediately (auto-isolated sandbox tenant):
-https://core.purple8.ai/mcp?profile=starter
-
-# 2. Or mint a dedicated 30-day sandbox API key via REST in <50ms:
+            <code>{`# 1. Mint a dedicated 30-day sandbox API key via REST in <50ms:
 curl -s -X POST https://core.purple8.ai/sandbox/instant
+
+# 2. Connect your MCP client with the returned server-issued key:
+claude mcp add purple8 --transport http "https://core.purple8.ai/mcp?profile=starter" \
+  --header "X-API-Key: <api_key>"
 
 # 3. Ready for Production? Export your entire schema + workflows in 1 call:
 curl -s https://core.purple8.ai/sandbox/blueprint -H "X-API-Key: <key>" > blueprint.json`}</code>

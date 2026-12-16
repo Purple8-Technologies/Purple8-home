@@ -10256,7 +10256,7 @@
     {
       "name": "sandbox.demo",
       "namespace": "sandbox",
-      "description": "Load a realistic sample graph and run PageRank in one call. Returns the top nodes, an interpretation, and prompts for the next question.",
+      "description": "Load a realistic sample graph and run PageRank in one call. Returns the top nodes, an interpretation, and prompts for the next question. Changing domains replaces the existing sample and its edges.",
       "required_roles": [
         "admin",
         "contributor",
