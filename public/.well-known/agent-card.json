@@ -65,7 +65,6 @@
       "tags": [
         "admin.agent_health",
         "admin.audit_verify",
-        "admin.bulk_delete",
         "admin.hold_list",
         "admin.hold_place",
         "admin.hold_release",
@@ -76,7 +75,6 @@
         "admin.retention_list",
         "admin.retention_set",
         "admin.retention_sweep",
-        "admin.smtp_configure",
         "admin.smtp_status",
         "admin.storage_scrub"
       ]
@@ -88,7 +86,6 @@
       "tags": [
         "aec.bim_clashes",
         "aec.buildings_analyses",
-        "aec.buildings_delete",
         "aec.buildings_demo",
         "aec.buildings_get",
         "aec.buildings_list",
@@ -181,8 +178,6 @@
         "graph.centrality",
         "graph.communities",
         "graph.counts",
-        "graph.delete_edge",
-        "graph.delete_node",
         "graph.dynamic_communities",
         "graph.dynamic_pagerank",
         "graph.edges_count",
@@ -208,7 +203,6 @@
         "graph.recommend",
         "graph.release_lease",
         "graph.renew_lease",
-        "graph.retract_statement",
         "graph.rolesim",
         "graph.semantic_query",
         "graph.shortest_path",
@@ -369,8 +363,6 @@
       "tags": [
         "schema.define_edge_type",
         "schema.define_node_type",
-        "schema.delete_edge_type",
-        "schema.delete_node_type",
         "schema.get",
         "schema.get_edge_type",
         "schema.get_node_type",
