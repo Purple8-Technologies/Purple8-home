@@ -1,6 +1,6 @@
 {
   "name": "purple8-hyper-graph",
-  "version": "1.0.6",
+  "version": "1.0.10",
   "tool_count": 222,
   "namespace_count": 24,
   "default_profile": "full",
@@ -19,7 +19,7 @@
     },
     {
       "id": "ops",
-      "name": "Operations & Governance (39 tools)",
+      "name": "Operations & Governance (37 tools)",
       "description": "Operational monitoring, SLA alerts, HITL approvals, Sentinel findings, guardrails, and audit/retention compliance.",
       "tool_count": 39
     },
@@ -34,7 +34,7 @@
     {
       "name": "rag.query",
       "namespace": "rag",
-      "description": "Flat Vector RAG — retrieves the most relevant graph nodes by pure vector similarity (HNSW + RRF fusion + keyword fallback), then calls the configured LLM to generate a grounded answer.  Fastest of the three RAG modes (p50 ~45 ms, MRR 0.64); best for single-hop factual questions.  Use rag.graph_query or rag.hybrid_query for multi-hop or relationship-heavy questions.",
+      "description": "Flat Vector RAG \u2014 retrieves the most relevant graph nodes by pure vector similarity (HNSW + RRF fusion + keyword fallback), then calls the configured LLM to generate a grounded answer.  Fastest of the three RAG modes (p50 ~45 ms, MRR 0.64); best for single-hop factual questions.  Use rag.graph_query or rag.hybrid_query for multi-hop or relationship-heavy questions.",
       "required_roles": [
         "admin",
         "contributor",
@@ -63,7 +63,7 @@
     {
       "name": "rag.graph_query",
       "namespace": "rag",
-      "description": "Graph-native RAG — seeds the search with vector-nearest nodes, then expands a multi-hop BFS subgraph and builds a relationship-rich context before LLM generation.  MRR 0.76, multi-hop accuracy 0.79.  ~4x slower than flat RAG (p50 ~180 ms).  Use rag.hybrid_query for best accuracy.",
+      "description": "Graph-native RAG \u2014 seeds the search with vector-nearest nodes, then expands a multi-hop BFS subgraph and builds a relationship-rich context before LLM generation.  MRR 0.76, multi-hop accuracy 0.79.  ~4x slower than flat RAG (p50 ~180 ms).  Use rag.hybrid_query for best accuracy.",
       "required_roles": [
         "admin",
         "contributor",
@@ -137,7 +137,7 @@
     {
       "name": "rag.hybrid_query",
       "namespace": "rag",
-      "description": "Hybrid Graph-Vector RAG — fuses vector similarity AND graph structural signals at every stage: dual-seed fusion (Weighted RRF over vector rank + degree centrality), vector-guided BFS, and semantic path scoring.  Highest accuracy: MRR 0.85, multi-hop 0.91.  ~5x slower (p50 ~240 ms).  Recommended as the default RAG tool for agents that need high quality.",
+      "description": "Hybrid Graph-Vector RAG \u2014 fuses vector similarity AND graph structural signals at every stage: dual-seed fusion (Weighted RRF over vector rank + degree centrality), vector-guided BFS, and semantic path scoring.  Highest accuracy: MRR 0.85, multi-hop 0.91.  ~5x slower (p50 ~240 ms).  Recommended as the default RAG tool for agents that need high quality.",
       "required_roles": [
         "admin",
         "contributor",
@@ -216,7 +216,7 @@
           },
           "collection_profile": {
             "type": "string",
-            "description": "Name of a saved CollectionProfile (from rag.tune_collection save_as).  Fills in mode/fusion_alpha/max_hops/seed_k as defaults — explicit params always win."
+            "description": "Name of a saved CollectionProfile (from rag.tune_collection save_as).  Fills in mode/fusion_alpha/max_hops/seed_k as defaults \u2014 explicit params always win."
           }
         },
         "required": [
@@ -274,7 +274,7 @@
     {
       "name": "rag.tune_collection",
       "namespace": "rag",
-      "description": "Grid-search hybrid RAG retrieval parameters against a small eval set and return the best-performing configuration.  Runs profile_collection() to derive a topology-aware baseline, then evaluates combinations of fusion_alpha / expand_hops / seed_k using token-F1 between retrieved context and expected answers (retrieval-only mode — no LLM generation).  Returns best_params, best_score, baseline_score, improvement_pct, and full grid_results.  Requires an LLM provider configured (embedding step only).  Call after rag.profile_collection when you want autonomous param optimisation or when retrieval quality has degraded due to corpus drift.",
+      "description": "Grid-search hybrid RAG retrieval parameters against a small eval set and return the best-performing configuration.  Runs profile_collection() to derive a topology-aware baseline, then evaluates combinations of fusion_alpha / expand_hops / seed_k using token-F1 between retrieved context and expected answers (retrieval-only mode \u2014 no LLM generation).  Returns best_params, best_score, baseline_score, improvement_pct, and full grid_results.  Requires an LLM provider configured (embedding step only).  Call after rag.profile_collection when you want autonomous param optimisation or when retrieval quality has degraded due to corpus drift.",
       "required_roles": [
         "admin",
         "contributor",
@@ -303,7 +303,7 @@
                 "expected_answer"
               ]
             },
-            "description": "5–20 question/expected_answer pairs to evaluate retrieval quality.",
+            "description": "5\u201320 question/expected_answer pairs to evaluate retrieval quality.",
             "minItems": 1,
             "maxItems": 50
           },
@@ -321,7 +321,7 @@
           },
           "save_as": {
             "type": "string",
-            "description": "If provided, persist best_params as a named CollectionProfile after tuning.  Pass this name to rag.hybrid_query collection_profile to auto-apply the optimal params on every subsequent query — zero manual config required."
+            "description": "If provided, persist best_params as a named CollectionProfile after tuning.  Pass this name to rag.hybrid_query collection_profile to auto-apply the optimal params on every subsequent query \u2014 zero manual config required."
           }
         },
         "required": [
@@ -568,7 +568,7 @@
     {
       "name": "graph.add_edge",
       "namespace": "graph",
-      "description": "Create a directed edge (relationship) between two existing nodes.  This is the primary agentic handoff mechanism — agents write their output as edges (e.g. DERIVED_FROM, RISK_ASSESSMENT, EXTRACTED_FROM) so downstream agents can discover work by querying graph state rather than passing messages.  edge_id is auto-generated (UUID4) when omitted.  Requires editor role.",
+      "description": "Create a directed edge (relationship) between two existing nodes.  This is the primary agentic handoff mechanism \u2014 agents write their output as edges (e.g. DERIVED_FROM, RISK_ASSESSMENT, EXTRACTED_FROM) so downstream agents can discover work by querying graph state rather than passing messages.  edge_id is auto-generated (UUID4) when omitted.  Requires editor role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -626,7 +626,7 @@
     {
       "name": "graph.update_node",
       "namespace": "graph",
-      "description": "Update properties or labels on an existing node.  Properties are merged with existing values (patch semantics — only the keys you supply are changed).  Labels replace the full label set when provided.  Use this to advance agent relay state, e.g. setting {\"status\": \"enriched\", \"handoff_to\": null} to hand off work to the next agent in a relay pipeline.  Requires editor role.",
+      "description": "Update properties or labels on an existing node.  Properties are merged with existing values (patch semantics \u2014 only the keys you supply are changed).  Labels replace the full label set when provided.  Use this to advance agent relay state, e.g. setting {\"status\": \"enriched\", \"handoff_to\": null} to hand off work to the next agent in a relay pipeline.  Requires editor role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -796,7 +796,7 @@
           },
           "dedupe_scope": {
             "type": "string",
-            "description": "AG-6 content-addressed idempotent ingest: the same content in this scope is extracted and indexed only once — repeats return duplicate_of_existing without re-running DocIntel."
+            "description": "AG-6 content-addressed idempotent ingest: the same content in this scope is extracted and indexed only once \u2014 repeats return duplicate_of_existing without re-running DocIntel."
           },
           "auto_commit": {
             "type": "boolean",
@@ -948,7 +948,7 @@
             "type": "object"
           },
           "DocumentContextClaims": {
-            "description": "Content-derived 4D context-signal fields — the *claim* half of the barcode.\n\nThese are extracted from the document by Purple8-DocIntel and are, by nature,\n*claims* (the document asserting facts about itself), as opposed to the\nengine-stamped high-trust fields (``_ctx.ingested_at`` / ``_ctx.tenant`` /\n``_ctx.ingest_actor``) which the graph engine writes itself.\n\nEvery field is **optional** — the barcode degrades gracefully when a signal is\nabsent (missing → neutral at scoring time, never a penalty).  The ingest\nrouter translates these to reserved ``_ctx.*`` node properties and runs\n:func:`~purple8_graph.core.context_signal.validate_context_types` before\nwriting, so a malformed claim is rejected at the boundary rather than silently\ncorrupting the retrieval scorer downstream.  See ``purple8-company: ip/trade-secrets/context-signal-4d.md``.",
+            "description": "Content-derived 4D context-signal fields \u2014 the *claim* half of the barcode.\n\nThese are extracted from the document by Purple8-DocIntel and are, by nature,\n*claims* (the document asserting facts about itself), as opposed to the\nengine-stamped high-trust fields (``_ctx.ingested_at`` / ``_ctx.tenant`` /\n``_ctx.ingest_actor``) which the graph engine writes itself.\n\nEvery field is **optional** \u2014 the barcode degrades gracefully when a signal is\nabsent (missing \u2192 neutral at scoring time, never a penalty).  The ingest\nrouter translates these to reserved ``_ctx.*`` node properties and runs\n:func:`~purple8_graph.core.context_signal.validate_context_types` before\nwriting, so a malformed claim is rejected at the boundary rather than silently\ncorrupting the retrieval scorer downstream.  See ``purple8-company: ip/trade-secrets/context-signal-4d.md``.",
             "properties": {
               "content_time": {
                 "anyOf": [
@@ -1148,7 +1148,7 @@
             "type": "object"
           },
           "LinkRule": {
-            "description": "One declared Row → entity link (spec §6).",
+            "description": "One declared Row \u2192 entity link (spec \u00a76).",
             "properties": {
               "column": {
                 "maxLength": 256,
@@ -1401,7 +1401,7 @@
           },
           "build_similarity_edges": {
             "default": true,
-            "description": "Build SIMILAR_TO edges to cross-batch neighbours via vector search. On by default — turns every commit into a native hybrid ingest.",
+            "description": "Build SIMILAR_TO edges to cross-batch neighbours via vector search. On by default \u2014 turns every commit into a native hybrid ingest.",
             "title": "Build Similarity Edges",
             "type": "boolean"
           },
@@ -1431,7 +1431,7 @@
               }
             ],
             "default": null,
-            "description": "Content-hash / File node ID for a file-backed commit. When provided, the orchestrator creates File → HAS_CHUNK → Chunk edges.",
+            "description": "Content-hash / File node ID for a file-backed commit. When provided, the orchestrator creates File \u2192 HAS_CHUNK \u2192 Chunk edges.",
             "title": "File Id"
           },
           "raw_text": {
@@ -1798,7 +1798,7 @@
     {
       "name": "data.query_table_rows",
       "namespace": "data",
-      "description": "Filter one table's rows. 'where' maps a column to a value (equality) or to operators {$eq,$ne,$lt,$lte,$gt,$gte,$in,$nin,$exists}. Indexed typed columns compare as numbers / ISO dates / bools and operands are parsed like cells (\"£1,200\", \"3 March 2025\"); other columns compare strings. Call data.index_table_columns first to range-filter a numeric or date column. Returns rows ordered by row_index, each with its cells.",
+      "description": "Filter one table's rows. 'where' maps a column to a value (equality) or to operators {$eq,$ne,$lt,$lte,$gt,$gte,$in,$nin,$exists}. Indexed typed columns compare as numbers / ISO dates / bools and operands are parsed like cells (\"\u00a31,200\", \"3 March 2025\"); other columns compare strings. Call data.index_table_columns first to range-filter a numeric or date column. Returns rows ordered by row_index, each with its cells.",
       "required_roles": [
         "admin",
         "contributor",
@@ -1912,7 +1912,7 @@
     {
       "name": "journey.status",
       "namespace": "journey",
-      "description": "Return the full state and audit trail for a journey instance — every stage transition, AI recommendation, and HITL decision.",
+      "description": "Return the full state and audit trail for a journey instance \u2014 every stage transition, AI recommendation, and HITL decision.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2371,14 +2371,14 @@
     {
       "name": "journey.resolve_hitl",
       "namespace": "journey",
-      "description": "Record an authorized operator's decision to complete, reject, or escalate a Human-In-The-Loop (HITL) task. Completion can advance the journey to advance_to_stage when supplied. Requires the caller's Journey write permission and the editor role.",
+      "description": "Record an authorized human operator's decision to complete, reject, or escalate a Human-In-The-Loop (HITL) task. Completion can advance the journey to advance_to_stage when supplied. Requires an interactive human session (API-key agents are blocked) with Journey write permission and the editor role.",
       "required_roles": [
         "admin",
         "contributor",
         "editor",
         "super_admin"
       ],
-      "human_only": false,
+      "human_only": true,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2439,7 +2439,7 @@
     {
       "name": "journey.audit",
       "namespace": "journey",
-      "description": "Retrieve the immutable audit trail for a journey instance.  Returns every stage transition, HITL decision, SLA event, and AI-step note recorded against the instance, in chronological order.  The audit trail is append-only — nothing can be deleted or mutated.  Use this to review what happened, why an instance stalled, or what an AI agent decided at each step.  Requires viewer role.",
+      "description": "Retrieve the immutable audit trail for a journey instance.  Returns every stage transition, HITL decision, SLA event, and AI-step note recorded against the instance, in chronological order.  The audit trail is append-only \u2014 nothing can be deleted or mutated.  Use this to review what happened, why an instance stalled, or what an AI agent decided at each step.  Requires viewer role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2475,7 +2475,7 @@
     {
       "name": "data.ingest_file",
       "namespace": "data",
-      "description": "Send a document file (PDF, DOCX, PPTX, XLSX, HTML, IFC, CSV, …) to Purple8 DocIntel for parsing, entity extraction, and graph ingestion.  The document is fetched by DocIntel from a public URL, not a local path. The complete extraction is committed only when finished successfully. auto_commit=false returns a review-only preview; pending jobs return job_id for resumption. URL extraction does not retain original bytes in Graph; supply file_ref or commit an original separately. Use this when the knowledge source is a document rather than raw text.  Requires editor role and DocIntel to be running. After an interrupted write, ask the user to confirm a retry; use data.commit with the retained reviewed payload instead of re-extracting.",
+      "description": "Send a document file (PDF, DOCX, PPTX, XLSX, HTML, IFC, CSV, \u2026) to Purple8 DocIntel for parsing, entity extraction, and graph ingestion.  The document is fetched by DocIntel from a public URL, not a local path. The complete extraction is committed only when finished successfully. auto_commit=false returns a review-only preview; pending jobs return job_id for resumption. URL extraction does not retain original bytes in Graph; supply file_ref or commit an original separately. Use this when the knowledge source is a document rather than raw text.  Requires editor role and DocIntel to be running. After an interrupted write, ask the user to confirm a retry; use data.commit with the retained reviewed payload instead of re-extracting.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2508,7 +2508,7 @@
           },
           "dedupe_scope": {
             "type": "string",
-            "description": "AG-6 content-addressed idempotent ingest: the same content in this scope is extracted and indexed only once — repeats return duplicate_of_existing without re-running DocIntel."
+            "description": "AG-6 content-addressed idempotent ingest: the same content in this scope is extracted and indexed only once \u2014 repeats return duplicate_of_existing without re-running DocIntel."
           },
           "auto_commit": {
             "type": "boolean",
@@ -2552,7 +2552,7 @@
     {
       "name": "graph.poll_changes",
       "namespace": "graph",
-      "description": "Poll the CDC (Change Data Capture) event stream for recent graph mutations. Returns up to *limit* events that occurred after *since_sequence* (exclusive). Use this to detect new nodes, edges, or journey transitions without a persistent connection — ideal for agents that need to react to graph changes.  Store the highest *sequence* from the response and pass it as *since_sequence* on the next poll to advance the cursor.  Start with since_sequence=0 to read from the beginning.  Filter by event_type (node_added, edge_added, node_updated, edge_updated, node_deleted, edge_deleted) to reduce noise.",
+      "description": "Poll the CDC (Change Data Capture) event stream for recent graph mutations. Returns up to *limit* events that occurred after *since_sequence* (exclusive). Use this to detect new nodes, edges, or journey transitions without a persistent connection \u2014 ideal for agents that need to react to graph changes.  Store the highest *sequence* from the response and pass it as *since_sequence* on the next poll to advance the cursor.  Start with since_sequence=0 to read from the beginning.  Filter by event_type (node_added, edge_added, node_updated, edge_updated, node_deleted, edge_deleted) to reduce noise.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2591,7 +2591,7 @@
     {
       "name": "graph.wait_for_changes",
       "namespace": "graph",
-      "description": "Block until the next graph mutation after *since_sequence*, or until *timeout* seconds elapse — a push-latency alternative to graph.poll_changes.  Where poll_changes returns immediately (an instant snapshot), wait_for_changes holds the connection open and returns the moment a matching event occurs, so reacting agents see changes with near-zero latency and without burning CPU in a tight polling loop.  Ideal for multi-agent coordination: one agent writes to the graph, another is woken instantly to react.  Cursor semantics are identical to poll_changes — store the response *next_since_sequence* and pass it back on the next call.  The response includes a *waited* flag: false = events were already available (catch-up), true = the call blocked (and may return an empty list on timeout, which is normal — just call again to keep waiting).  Filter by event_type to be woken only by node_added, edge_added, node_updated, edge_updated, node_deleted, or edge_deleted.",
+      "description": "Block until the next graph mutation after *since_sequence*, or until *timeout* seconds elapse \u2014 a push-latency alternative to graph.poll_changes.  Where poll_changes returns immediately (an instant snapshot), wait_for_changes holds the connection open and returns the moment a matching event occurs, so reacting agents see changes with near-zero latency and without burning CPU in a tight polling loop.  Ideal for multi-agent coordination: one agent writes to the graph, another is woken instantly to react.  Cursor semantics are identical to poll_changes \u2014 store the response *next_since_sequence* and pass it back on the next call.  The response includes a *waited* flag: false = events were already available (catch-up), true = the call blocked (and may return an empty list on timeout, which is normal \u2014 just call again to keep waiting).  Filter by event_type to be woken only by node_added, edge_added, node_updated, edge_updated, node_deleted, or edge_deleted.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2610,7 +2610,7 @@
           },
           "timeout": {
             "type": "number",
-            "description": "Maximum seconds to block waiting for the first event (0–60).  0 = non-blocking catch-up only.  Default 25.",
+            "description": "Maximum seconds to block waiting for the first event (0\u201360).  0 = non-blocking catch-up only.  Default 25.",
             "default": 25
           },
           "limit": {
@@ -2636,7 +2636,7 @@
     {
       "name": "graph.auto_config",
       "namespace": "graph",
-      "description": "Inspect the hardware-derived QCDR configuration recommendation for this Purple8 engine, and optionally simulate the impact of parameter overrides before committing.  Called with no arguments: returns the current proposal — hardware detected, quality tier chosen, QCDR assessment per dimension (Quality/Cost/Speed/Risk), and the five tuning levers available.  Called with one or more override parameters: runs what_if() and returns a structured diff showing exactly which QCDR dimensions improve, degrade, or stay unchanged — so you can tune with confidence before locking down.  All parameters are optional.  Example: {\"M\": 8} shows the QCDR impact of lowering graph connectivity.  Example: {\"alpha\": 0.9} shows the impact of using 90% of available RAM.",
+      "description": "Inspect the hardware-derived QCDR configuration recommendation for this Purple8 engine, and optionally simulate the impact of parameter overrides before committing.  Called with no arguments: returns the current proposal \u2014 hardware detected, quality tier chosen, QCDR assessment per dimension (Quality/Cost/Speed/Risk), and the five tuning levers available.  Called with one or more override parameters: runs what_if() and returns a structured diff showing exactly which QCDR dimensions improve, degrade, or stay unchanged \u2014 so you can tune with confidence before locking down.  All parameters are optional.  Example: {\"M\": 8} shows the QCDR impact of lowering graph connectivity.  Example: {\"alpha\": 0.9} shows the impact of using 90% of available RAM.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2650,13 +2650,13 @@
         "properties": {
           "M": {
             "type": "integer",
-            "description": "HNSW graph connectivity per node (4–32).  Higher = better recall, more RAM per segment.",
+            "description": "HNSW graph connectivity per node (4\u201332).  Higher = better recall, more RAM per segment.",
             "minimum": 4,
             "maximum": 32
           },
           "ef_construction": {
             "type": "integer",
-            "description": "ef during HNSW build (8–1024).  Higher = better recall, slower ingest.",
+            "description": "ef during HNSW build (8\u20131024).  Higher = better recall, slower ingest.",
             "minimum": 8,
             "maximum": 1024
           },
@@ -2677,7 +2677,7 @@
           },
           "alpha": {
             "type": "number",
-            "description": "Target RAM fraction (0.1–1.0).  Higher = more budget, higher peak RSS risk.",
+            "description": "Target RAM fraction (0.1\u20131.0).  Higher = more budget, higher peak RSS risk.",
             "minimum": 0.1,
             "maximum": 1.0
           }
@@ -2697,7 +2697,7 @@
     {
       "name": "graph.delete_node",
       "namespace": "graph",
-      "description": "Delete a node and all its incident edges from the graph.  Returns ``{\"deleted\": true}`` when the node existed and was removed, or ``{\"deleted\": false}`` when no node with that ID was found.  Requires editor role.  For source Files set file=true to use the lineage-safe file lifecycle. Set erase=true with a documented reason for explicit erasure (super_admin only); surviving derivatives are reported for review, not silently erased. ⚠ human_only — agents are blocked; a human operator must perform this action directly.",
+      "description": "Delete a node from the graph. The node must have no active incident edges; otherwise the call returns ``node_has_active_edges`` and the edges must be removed or soft-deleted first (it does not cascade).  Returns ``{\"deleted\": true}`` when the node existed and was removed, or ``{\"deleted\": false}`` when no node with that ID was found.  Requires editor role.  For source Files set file=true to use the lineage-safe file lifecycle. Set erase=true with a documented reason for explicit erasure (super_admin only); surviving derivatives are reported for review, not silently erased. \u26a0 human_only \u2014 agents are blocked; a human operator must perform this action directly.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2750,7 +2750,7 @@
     {
       "name": "graph.acquire_lease",
       "namespace": "graph",
-      "description": "Acquire an exclusive, TTL-bounded lease on an arbitrary key.  Use leases instead of claim nodes for single-flight work (e.g. 'only one agent processes document X').  Returns the lease with its secret token — keep it to renew or release.  The lease expires automatically after ttl_s seconds, so a crashed holder never blocks forever.  409 if another owner holds a live lease.",
+      "description": "Acquire an exclusive, TTL-bounded lease on an arbitrary key.  Use leases instead of claim nodes for single-flight work (e.g. 'only one agent processes document X').  Returns the lease with its secret token \u2014 keep it to renew or release.  The lease expires automatically after ttl_s seconds, so a crashed holder never blocks forever.  409 if another owner holds a live lease.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2869,7 +2869,7 @@
     {
       "name": "rag.rerank",
       "namespace": "rag",
-      "description": "Graph-signal reranking of vector / hybrid search candidates.  Takes a list of ``{node_id, score, ...}`` candidates (as returned by graph.vector_search or rag.hybrid_query), blends their base cosine score with a graph-neighbourhood density signal, and returns them sorted by the combined final score.  alpha=1.0 = pure base score (no-op rerank).  alpha=0.0 = pure graph signal.  Default alpha=0.7 — strongly favours base score while rewarding hubs.",
+      "description": "Graph-signal reranking of vector / hybrid search candidates.  Takes a list of ``{node_id, score, ...}`` candidates (as returned by graph.vector_search or rag.hybrid_query), blends their base cosine score with a graph-neighbourhood density signal, and returns them sorted by the combined final score.  alpha=1.0 = pure base score (no-op rerank).  alpha=0.0 = pure graph signal.  Default alpha=0.7 \u2014 strongly favours base score while rewarding hubs.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2916,7 +2916,7 @@
     {
       "name": "quantum.anneal",
       "namespace": "quantum",
-      "description": "Run Simulated Annealing (optionally with greedy refinement) on a QUBO problem and return the best binary solution found.  Suitable for combinatorial optimisation problems including VRP, scheduling, and binary portfolio selection.  hybrid=true (default) runs a greedy descent pass after SA which typically reduces residual energy by 2–15 %.  Requires editor role.",
+      "description": "Run Simulated Annealing (optionally with greedy refinement) on a QUBO problem and return the best binary solution found.  Suitable for combinatorial optimisation problems including VRP, scheduling, and binary portfolio selection.  hybrid=true (default) runs a greedy descent pass after SA which typically reduces residual energy by 2\u201315 %.  Requires editor role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -2940,7 +2940,7 @@
                 "type": "number"
               }
             },
-            "description": "n×n QUBO coupling matrix (row-major list of lists)."
+            "description": "n\u00d7n QUBO coupling matrix (row-major list of lists)."
           },
           "problem_id": {
             "type": "string",
@@ -3012,7 +3012,7 @@
     {
       "name": "quantum.optimize",
       "namespace": "quantum",
-      "description": "Topology-aware QUBO solver dispatch — automatically selects between greedy descent, simulated annealing, tabu search, and hybrid SA+greedy based on problem size and density.  Prefer this over quantum.anneal when you don't need explicit solver control.  Returns the solution, energy, and the solver profile that was used.  Requires editor role.",
+      "description": "Topology-aware QUBO solver dispatch \u2014 automatically selects between greedy descent, simulated annealing, tabu search, and hybrid SA+greedy based on problem size and density.  Prefer this over quantum.anneal when you don't need explicit solver control.  Returns the solution, energy, and the solver profile that was used.  Requires editor role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -3036,7 +3036,7 @@
                 "type": "number"
               }
             },
-            "description": "n×n QUBO coupling matrix."
+            "description": "n\u00d7n QUBO coupling matrix."
           },
           "problem_id": {
             "type": "string",
@@ -3081,7 +3081,7 @@
     {
       "name": "quantum.simulate",
       "namespace": "quantum",
-      "description": "Construct a random Matrix Product State (MPS) tensor network and optionally compute the expectation value ⟨ψ|O|ψ⟩ for a given MPO operator.  Useful for validating tensor network calculations without a quantum hardware backend.  operator='identity' verifies norm preservation; operator='transverse_ising' computes the Ising Hamiltonian expectation.  Requires editor role.",
+      "description": "Construct a random Matrix Product State (MPS) tensor network and optionally compute the expectation value \u27e8\u03c8|O|\u03c8\u27e9 for a given MPO operator.  Useful for validating tensor network calculations without a quantum hardware backend.  operator='identity' verifies norm preservation; operator='transverse_ising' computes the Ising Hamiltonian expectation.  Requires editor role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -3321,7 +3321,7 @@
             "items": {
               "type": "number"
             },
-            "description": "Flattened (n_visible×n_hidden) weight matrix from prior step."
+            "description": "Flattened (n_visible\u00d7n_hidden) weight matrix from prior step."
           }
         },
         "required": [
@@ -3349,7 +3349,7 @@
     {
       "name": "quantum.compare",
       "namespace": "quantum",
-      "description": "Compute the quantum fidelity F = |⟨ψ_A|ψ_B⟩|² between two stored quantum states.  Both states must have been previously encoded via quantum.encode_state.  Returns fidelity in [0, 1]: 1.0 = identical states, 0.0 = orthogonal.  Useful for checking whether two optimisation solutions correspond to the same quantum state, or for nearest-state retrieval workflows.  Requires viewer role.",
+      "description": "Compute the quantum fidelity F = |\u27e8\u03c8_A|\u03c8_B\u27e9|\u00b2 between two stored quantum states.  Both states must have been previously encoded via quantum.encode_state.  Returns fidelity in [0, 1]: 1.0 = identical states, 0.0 = orthogonal.  Useful for checking whether two optimisation solutions correspond to the same quantum state, or for nearest-state retrieval workflows.  Requires viewer role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -3384,7 +3384,7 @@
     {
       "name": "quantum.profile",
       "namespace": "quantum",
-      "description": "Recommend the optimal QUBO solver for a given problem size and density.  No computation is performed — this is a pure advisory call.  Returns the recommended solver method, an anneal config dict ready to pass to quantum.anneal, and a rationale.  Call this before quantum.optimize when you need explicit time/quality trade-off control.  Requires viewer role.",
+      "description": "Recommend the optimal QUBO solver for a given problem size and density.  No computation is performed \u2014 this is a pure advisory call.  Returns the recommended solver method, an anneal config dict ready to pass to quantum.anneal, and a rationale.  Call this before quantum.optimize when you need explicit time/quality trade-off control.  Requires viewer role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -3403,7 +3403,7 @@
           },
           "density": {
             "type": "number",
-            "description": "Fraction of non-zero off-diagonal entries (0.0–1.0).  Default 0.5.",
+            "description": "Fraction of non-zero off-diagonal entries (0.0\u20131.0).  Default 0.5.",
             "default": 0.5,
             "minimum": 0.0,
             "maximum": 1.0
@@ -4261,7 +4261,7 @@
     {
       "name": "graph.delete_edge",
       "namespace": "graph",
-      "description": "Delete a single edge (relationship) by its edge_id.  The edge counterpart of graph.delete_node — completes graph CRUD so an agent can remove a relationship without deleting either endpoint.  ⚠ human_only — agents are blocked; a human operator must perform this action directly.",
+      "description": "Delete a single edge (relationship) by its edge_id.  The edge counterpart of graph.delete_node \u2014 completes graph CRUD so an agent can remove a relationship without deleting either endpoint.  \u26a0 human_only \u2014 agents are blocked; a human operator must perform this action directly.",
       "required_roles": [
         "admin",
         "contributor",
@@ -4289,7 +4289,7 @@
     {
       "name": "graph.edges_exist",
       "namespace": "graph",
-      "description": "Batch relationship-existence check (up to 500 pairs per call).  Given a list of directed pairs (each source_id + target_id, optional edge_type), returns which relationships already exist.  Use this before bulk edge creation to avoid duplicate relationships — the single most useful primitive for iterative graph building by an agent.",
+      "description": "Batch relationship-existence check (up to 500 pairs per call).  Given a list of directed pairs (each source_id + target_id, optional edge_type), returns which relationships already exist.  Use this before bulk edge creation to avoid duplicate relationships \u2014 the single most useful primitive for iterative graph building by an agent.",
       "required_roles": [
         "admin",
         "contributor",
@@ -4321,7 +4321,7 @@
     {
       "name": "graph.shortest_path",
       "namespace": "graph",
-      "description": "Find the shortest weighted path from one node to another (Dijkstra).  Returns the ordered node sequence and total cost, or a 404 if the target is unreachable.  A core reasoning primitive — 'how is X connected to Y'.",
+      "description": "Find the shortest weighted path from one node to another (Dijkstra).  Returns the ordered node sequence and total cost, or a 404 if the target is unreachable.  A core reasoning primitive \u2014 'how is X connected to Y'.",
       "required_roles": [
         "admin",
         "contributor",
@@ -4367,7 +4367,7 @@
     {
       "name": "graph.morans_i",
       "namespace": "graph",
-      "description": "Compute Moran's I global spatial autocorrelation statistic over a set of nodes.  Measures whether nodes with similar *value_property* cluster together (I > 0), are dispersed (I < 0), or are randomly arranged (I ≈ 0) across the adjacency graph defined by *weight_edge_type* edges.  Returns I, z-score, analytical p-value, permutation p-value, and a human-readable interpretation string.  Ideal for detecting geographic or structural clustering in knowledge graphs before running LISA (graph.local_morans_i).",
+      "description": "Compute Moran's I global spatial autocorrelation statistic over a set of nodes.  Measures whether nodes with similar *value_property* cluster together (I > 0), are dispersed (I < 0), or are randomly arranged (I \u2248 0) across the adjacency graph defined by *weight_edge_type* edges.  Returns I, z-score, analytical p-value, permutation p-value, and a human-readable interpretation string.  Ideal for detecting geographic or structural clustering in knowledge graphs before running LISA (graph.local_morans_i).",
       "required_roles": [
         "admin",
         "contributor",
@@ -4426,7 +4426,7 @@
     {
       "name": "graph.local_morans_i",
       "namespace": "graph",
-      "description": "Compute LISA (Local Indicators of Spatial Association) for every node in the graph — the local version of Moran's I.  Classifies each node as HH (hot spot), LL (cold spot), HL or LH (spatial outlier), or NS (not significant).  Returns per-node LISA scores, cluster types, p-values, and a cluster_summary dict.  Use after graph.morans_i confirms global clustering — LISA pinpoints exactly which nodes drive the pattern.",
+      "description": "Compute LISA (Local Indicators of Spatial Association) for every node in the graph \u2014 the local version of Moran's I.  Classifies each node as HH (hot spot), LL (cold spot), HL or LH (spatial outlier), or NS (not significant).  Returns per-node LISA scores, cluster types, p-values, and a cluster_summary dict.  Use after graph.morans_i confirms global clustering \u2014 LISA pinpoints exactly which nodes drive the pattern.",
       "required_roles": [
         "admin",
         "contributor",
@@ -4492,7 +4492,7 @@
     {
       "name": "graph.centrality",
       "namespace": "graph",
-      "description": "Betweenness-centrality ranking (Brandes' algorithm, exact or approximate) — the nodes that lie on the most shortest paths, i.e. the graph's structural bottlenecks / brokers.  Pass sample_size > 0 and pivot_strategy ('random' or 'degree') for O(S·E) approximate betweenness on large graphs (Phase 7.4).  Scores are normalised 0–1 by default.",
+      "description": "Betweenness-centrality ranking (Brandes' algorithm, exact or approximate) \u2014 the nodes that lie on the most shortest paths, i.e. the graph's structural bottlenecks / brokers.  Pass sample_size > 0 and pivot_strategy ('random' or 'degree') for O(S\u00b7E) approximate betweenness on large graphs (Phase 7.4).  Scores are normalised 0\u20131 by default.",
       "required_roles": [
         "admin",
         "contributor",
@@ -4511,11 +4511,11 @@
           },
           "normalise": {
             "type": "boolean",
-            "description": "Normalise scores to 0–1.  Default true."
+            "description": "Normalise scores to 0\u20131.  Default true."
           },
           "sample_size": {
             "type": "integer",
-            "description": "Number of pivot nodes to sample for O(S·E) approximate betweenness (0 = exact Brandes).",
+            "description": "Number of pivot nodes to sample for O(S\u00b7E) approximate betweenness (0 = exact Brandes).",
             "minimum": 0
           },
           "pivot_strategy": {
@@ -4540,7 +4540,7 @@
     {
       "name": "graph.link_prediction",
       "namespace": "graph",
-      "description": "Predict likely-but-missing edges for a node using a chosen similarity method: jaccard, adamic_adar, resource_allocation, preferential_attachment, common_neighbours, or personalised_pagerank.  Returns ranked candidate target nodes with scores — directly useful for recommendation, entity resolution, and knowledge-graph completion.",
+      "description": "Predict likely-but-missing edges for a node using a chosen similarity method: jaccard, adamic_adar, resource_allocation, preferential_attachment, common_neighbours, or personalised_pagerank.  Returns ranked candidate target nodes with scores \u2014 directly useful for recommendation, entity resolution, and knowledge-graph completion.",
       "required_roles": [
         "admin",
         "contributor",
@@ -4605,7 +4605,7 @@
           },
           "alpha": {
             "type": "number",
-            "description": "Damping factor (0.0–1.0). Default 0.85.",
+            "description": "Damping factor (0.0\u20131.0). Default 0.85.",
             "default": 0.85
           },
           "max_iterations": {
@@ -4727,7 +4727,7 @@
     {
       "name": "graph.bipartite_matching",
       "namespace": "graph",
-      "description": "Compute maximum cardinality bipartite matching between two node label partitions via Hopcroft-Karp in O(E √V) (Phase 7.11).",
+      "description": "Compute maximum cardinality bipartite matching between two node label partitions via Hopcroft-Karp in O(E \u221aV) (Phase 7.11).",
       "required_roles": [
         "admin",
         "contributor",
@@ -4814,7 +4814,7 @@
           },
           "node_limit": {
             "type": "integer",
-            "description": "Max nodes to sample (10–5000). Default 500.",
+            "description": "Max nodes to sample (10\u20135000). Default 500.",
             "default": 500
           }
         },
@@ -4829,7 +4829,7 @@
     {
       "name": "graph.temporal_pagerank",
       "namespace": "graph",
-      "description": "Compute PageRank with exponential recency decay exp(-λ × age) on edge timestamps so recent relationships carry higher authority (Phase 7.3).",
+      "description": "Compute PageRank with exponential recency decay exp(-\u03bb \u00d7 age) on edge timestamps so recent relationships carry higher authority (Phase 7.3).",
       "required_roles": [
         "admin",
         "contributor",
@@ -4843,7 +4843,7 @@
         "properties": {
           "decay_lambda": {
             "type": "number",
-            "description": "Exponential decay rate λ. Default 0.01.",
+            "description": "Exponential decay rate \u03bb. Default 0.01.",
             "default": 0.01
           },
           "reference_time": {
@@ -4852,7 +4852,7 @@
           },
           "damping": {
             "type": "number",
-            "description": "Damping factor (0.0–1.0). Default 0.85.",
+            "description": "Damping factor (0.0\u20131.0). Default 0.85.",
             "default": 0.85
           },
           "max_iterations": {
@@ -5055,7 +5055,7 @@
     {
       "name": "graph.rolesim",
       "namespace": "graph",
-      "description": "Find nodes with the highest structural role similarity to a query node (Phase 7.4 RoleSim) — identifies structurally equivalent brokers, hubs, or leaves even when they share no neighbours.",
+      "description": "Find nodes with the highest structural role similarity to a query node (Phase 7.4 RoleSim) \u2014 identifies structurally equivalent brokers, hubs, or leaves even when they share no neighbours.",
       "required_roles": [
         "admin",
         "contributor",
@@ -5099,7 +5099,7 @@
     {
       "name": "graph.fraud_rings",
       "namespace": "graph",
-      "description": "Detect dense-subgraph communities likely to represent collusive fraud rings (Phase 7.5).  Runs label propagation and returns communities whose internal edge density ≥ min_density.",
+      "description": "Detect dense-subgraph communities likely to represent collusive fraud rings (Phase 7.5).  Runs label propagation and returns communities whose internal edge density \u2265 min_density.",
       "required_roles": [
         "admin",
         "contributor",
@@ -5116,7 +5116,7 @@
             "default": 0.5,
             "minimum": 0.0,
             "maximum": 1.0,
-            "description": "Minimum internal edge density (0.0–1.0). Default 0.5."
+            "description": "Minimum internal edge density (0.0\u20131.0). Default 0.5."
           },
           "min_ring_size": {
             "type": "integer",
@@ -5712,7 +5712,7 @@
     {
       "name": "graph.labels",
       "namespace": "graph",
-      "description": "List every node type (label) in the graph with how many nodes carry it, largest first.  Cheap — O(types), not O(nodes).  Call this first to learn what the graph contains (e.g. Person, Account, Invoice) before querying or filtering by label.",
+      "description": "List every node type (label) in the graph with how many nodes carry it, largest first.  Cheap \u2014 O(types), not O(nodes).  Call this first to learn what the graph contains (e.g. Person, Account, Invoice) before querying or filtering by label.",
       "required_roles": [
         "admin",
         "contributor",
@@ -5732,7 +5732,7 @@
     {
       "name": "schema.get",
       "namespace": "schema",
-      "description": "Return the full graph schema snapshot for the current tenant — all node-type and edge-type definitions plus constraints and version.  Call this first to discover the data model before querying or ingesting.",
+      "description": "Return the full graph schema snapshot for the current tenant \u2014 all node-type and edge-type definitions plus constraints and version.  Call this first to discover the data model before querying or ingesting.",
       "required_roles": [
         "admin",
         "contributor",
@@ -5832,7 +5832,7 @@
         "properties": {
           "type_name": {
             "type": "string",
-            "description": "Canonical node label (1–100 chars)."
+            "description": "Canonical node label (1\u2013100 chars)."
           },
           "description": {
             "type": "string",
@@ -5840,7 +5840,7 @@
           },
           "app_id": {
             "type": "string",
-            "description": "Owning application ID — makes this type an app-level IAM boundary.  Omit for tenant-wide types."
+            "description": "Owning application ID \u2014 makes this type an app-level IAM boundary.  Omit for tenant-wide types."
           },
           "data_classification": {
             "type": "string",
@@ -5849,7 +5849,7 @@
           },
           "properties": {
             "type": "object",
-            "description": "Map of property name → definition.  Each definition may set: type (string|str|integer|int|float|number|boolean|bool|datetime|list|array|dict|object), required (bool), description, enum (list of allowed values), default, indexed (bool).",
+            "description": "Map of property name \u2192 definition.  Each definition may set: type (string|str|integer|int|float|number|boolean|bool|datetime|list|array|dict|object), required (bool), description, enum (list of allowed values), default, indexed (bool).",
             "additionalProperties": {
               "type": "object"
             }
@@ -5901,7 +5901,7 @@
     {
       "name": "schema.update_node_type",
       "namespace": "schema",
-      "description": "Update an existing node-type definition (full replace).  The type_name must match an existing type.  Does not migrate existing nodes — only the schema entry changes.  Fails 404 if the type is not defined.",
+      "description": "Update an existing node-type definition (full replace).  The type_name must match an existing type.  Does not migrate existing nodes \u2014 only the schema entry changes.  Fails 404 if the type is not defined.",
       "required_roles": [
         "admin",
         "super_admin"
@@ -5912,7 +5912,7 @@
         "properties": {
           "type_name": {
             "type": "string",
-            "description": "Canonical node label — must match an existing type."
+            "description": "Canonical node label \u2014 must match an existing type."
           },
           "description": {
             "type": "string"
@@ -5926,7 +5926,7 @@
           },
           "properties": {
             "type": "object",
-            "description": "Map of property name → definition.  Each definition may set: type (string|str|integer|int|float|number|boolean|bool|datetime|list|array|dict|object), required (bool), description, enum (list of allowed values), default, indexed (bool).",
+            "description": "Map of property name \u2192 definition.  Each definition may set: type (string|str|integer|int|float|number|boolean|bool|datetime|list|array|dict|object), required (bool), description, enum (list of allowed values), default, indexed (bool).",
             "additionalProperties": {
               "type": "object"
             }
@@ -5970,7 +5970,7 @@
     {
       "name": "schema.delete_node_type",
       "namespace": "schema",
-      "description": "Remove a node-type definition.  Does NOT delete existing nodes — it only removes the schema entry, so nodes of this type become orphan-labelled until redefined.  ⚠ human_only — agents are blocked; a human operator must perform this action directly.",
+      "description": "Remove a node-type definition.  Does NOT delete existing nodes \u2014 it only removes the schema entry, so nodes of this type become orphan-labelled until redefined.  \u26a0 human_only \u2014 agents are blocked; a human operator must perform this action directly.",
       "required_roles": [
         "admin",
         "super_admin"
@@ -6056,7 +6056,7 @@
         "properties": {
           "type_name": {
             "type": "string",
-            "description": "Canonical edge type name (1–100 chars)."
+            "description": "Canonical edge type name (1\u2013100 chars)."
           },
           "description": {
             "type": "string"
@@ -6080,7 +6080,7 @@
           },
           "properties": {
             "type": "object",
-            "description": "Map of property name → definition.  Each definition may set: type (string|str|integer|int|float|number|boolean|bool|datetime|list|array|dict|object), required (bool), description, enum (list of allowed values), default, indexed (bool).",
+            "description": "Map of property name \u2192 definition.  Each definition may set: type (string|str|integer|int|float|number|boolean|bool|datetime|list|array|dict|object), required (bool), description, enum (list of allowed values), default, indexed (bool).",
             "additionalProperties": {
               "type": "object"
             }
@@ -6127,7 +6127,7 @@
         "properties": {
           "type_name": {
             "type": "string",
-            "description": "Canonical edge type name — must match an existing type."
+            "description": "Canonical edge type name \u2014 must match an existing type."
           },
           "description": {
             "type": "string"
@@ -6149,7 +6149,7 @@
           },
           "properties": {
             "type": "object",
-            "description": "Map of property name → definition.  Each definition may set: type (string|str|integer|int|float|number|boolean|bool|datetime|list|array|dict|object), required (bool), description, enum (list of allowed values), default, indexed (bool).",
+            "description": "Map of property name \u2192 definition.  Each definition may set: type (string|str|integer|int|float|number|boolean|bool|datetime|list|array|dict|object), required (bool), description, enum (list of allowed values), default, indexed (bool).",
             "additionalProperties": {
               "type": "object"
             }
@@ -6183,7 +6183,7 @@
     {
       "name": "schema.delete_edge_type",
       "namespace": "schema",
-      "description": "Remove an edge-type definition.  Does NOT delete existing edges — only the schema entry is removed.  ⚠ human_only — agents are blocked; a human operator must perform this action directly.",
+      "description": "Remove an edge-type definition.  Does NOT delete existing edges \u2014 only the schema entry is removed.  \u26a0 human_only \u2014 agents are blocked; a human operator must perform this action directly.",
       "required_roles": [
         "admin",
         "super_admin"
@@ -6280,7 +6280,7 @@
     {
       "name": "memory.search",
       "namespace": "memory",
-      "description": "Semantic search across closed session summaries using vector similarity.  Returns the k most relevant past sessions for a given query.  Optionally filter by entity_id to scope to one user or agent.  This is the long-term memory recall path — query embeddings are compared against ChatSessionSummary nodes only (one per closed session).  Requires viewer role.",
+      "description": "Semantic search across closed session summaries using vector similarity.  Returns the k most relevant past sessions for a given query.  Optionally filter by entity_id to scope to one user or agent.  This is the long-term memory recall path \u2014 query embeddings are compared against ChatSessionSummary nodes only (one per closed session).  Requires viewer role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -6600,7 +6600,7 @@
     {
       "name": "feedback.record",
       "namespace": "feedback",
-      "description": "Record human or agent feedback about any graph entity — a RAG answer, a retrieved node, an inferred edge, or a journey.  Stored as an immutable graph record that flows through CDC (so egress sinks and scheduler drift-triggers can react) and feeds learning loops.  Give a rating, a label ('correct'/'incorrect'), a free-text comment, or a suggested correction.  Requires editor role.",
+      "description": "Record human or agent feedback about any graph entity \u2014 a RAG answer, a retrieved node, an inferred edge, or a journey.  Stored as an immutable graph record that flows through CDC (so egress sinks and scheduler drift-triggers can react) and feeds learning loops.  Give a rating, a label ('correct'/'incorrect'), a free-text comment, or a suggested correction.  Requires editor role.",
       "required_roles": [
         "admin",
         "contributor",
@@ -6633,7 +6633,7 @@
           },
           "rating": {
             "type": "number",
-            "description": "Numeric score (e.g. 1–5 or 0/1 thumbs)."
+            "description": "Numeric score (e.g. 1\u20135 or 0/1 thumbs)."
           },
           "label": {
             "type": "string",
@@ -6986,7 +6986,7 @@
     {
       "name": "sentinel.list_findings",
       "namespace": "sentinel",
-      "description": "List Sentinel findings — data drift, SOC threshold proposals, emerging threats — most severe first.  Each finding carries evidence, a DecisionGate trace and a proposed change awaiting HUMAN approval.  Agents cannot approve; surface open findings to the operator.",
+      "description": "List Sentinel findings \u2014 data drift, SOC threshold proposals, emerging threats \u2014 most severe first.  Each finding carries evidence, a DecisionGate trace and a proposed change awaiting HUMAN approval.  Agents cannot approve; surface open findings to the operator.",
       "required_roles": [
         "admin",
         "contributor",
@@ -7175,7 +7175,7 @@
     {
       "name": "evolution.routing_policy",
       "namespace": "evolution",
-      "description": "Internal intelligence: evolve the tenant's model-routing policy against observed outcomes ({profile: TaskProfile fields, tier: small|default|flagship, success: bool}, ≥10).  Optimises quality − cost_weight×cost.  Never applies: an improvement opens a Sentinel finding a human must approve.",
+      "description": "Internal intelligence: evolve the tenant's model-routing policy against observed outcomes ({profile: TaskProfile fields, tier: small|default|flagship, success: bool}, \u226510).  Optimises quality \u2212 cost_weight\u00d7cost.  Never applies: an improvement opens a Sentinel finding a human must approve.",
       "required_roles": [
         "admin",
         "super_admin"
@@ -7273,7 +7273,7 @@
     {
       "name": "evolution.create_experiment",
       "namespace": "evolution",
-      "description": "External intelligence: create an online experiment that evolves any parameters of your application from reported outcomes.  genes: list of {name, gene_type: float|int|bool, lo, hi, default} — defaults are today's production config.  Then loop evolution.suggest → use config → evolution.report.",
+      "description": "External intelligence: create an online experiment that evolves any parameters of your application from reported outcomes.  genes: list of {name, gene_type: float|int|bool, lo, hi, default} \u2014 defaults are today's production config.  Then loop evolution.suggest \u2192 use config \u2192 evolution.report.",
       "required_roles": [
         "admin",
         "contributor",
@@ -7412,7 +7412,7 @@
     {
       "name": "evolution.production",
       "namespace": "evolution",
-      "description": "The human-approved production config of an experiment — serve this outside the experiment.",
+      "description": "The human-approved production config of an experiment \u2014 serve this outside the experiment.",
       "required_roles": [
         "admin",
         "contributor",
@@ -7812,7 +7812,7 @@
     {
       "name": "guardrails.evaluate",
       "namespace": "guardrails",
-      "description": "Run Purple8 AI guardrail checks on a text payload before writing it to the graph or passing it to an LLM.  Checks for prompt injection, scope escape, PII, token bombing, credential leaks (input); schema violations, credential leaks, and toxic content (output); and agent loop / cost runaway (structural).  Returns a GuardrailResult with passed, blocked, and a list of violations — each with guard name, severity (warn/flag/block), message, and evidence snippet.  REQUIRED: text (the payload to scan), check_type ('input'|'output'|'structural'). OPTIONAL: source_context (for hallucination probe), expected_schema (JSON Schema object for schema-violation check), call_stack (list of tool names for loop detection), total_tokens / retry_count / elapsed_s (for cost runaway). Agents SHOULD call this before data.ingest_text / data.ingest_file to catch prompt injection and credential leaks in user-supplied documents.",
+      "description": "Run Purple8 AI guardrail checks on a text payload before writing it to the graph or passing it to an LLM.  Checks for prompt injection, scope escape, PII, token bombing, credential leaks (input); schema violations, credential leaks, and toxic content (output); and agent loop / cost runaway (structural).  Returns a GuardrailResult with passed, blocked, and a list of violations \u2014 each with guard name, severity (warn/flag/block), message, and evidence snippet.  REQUIRED: text (the payload to scan), check_type ('input'|'output'|'structural'). OPTIONAL: source_context (for hallucination probe), expected_schema (JSON Schema object for schema-violation check), call_stack (list of tool names for loop detection), total_tokens / retry_count / elapsed_s (for cost runaway). Agents SHOULD call this before data.ingest_text / data.ingest_file to catch prompt injection and credential leaks in user-supplied documents.",
       "required_roles": [
         "admin",
         "contributor",
@@ -7915,12 +7915,12 @@
           },
           "port": {
             "type": "integer",
-            "description": "SMTP port — 587 for STARTTLS (default), 465 for SSL",
+            "description": "SMTP port \u2014 587 for STARTTLS (default), 465 for SSL",
             "default": 587
           },
           "username": {
             "type": "string",
-            "description": "SMTP username — usually the full FROM email address"
+            "description": "SMTP username \u2014 usually the full FROM email address"
           },
           "password": {
             "type": "string",
@@ -8154,7 +8154,7 @@
     {
       "name": "admin.agent_health",
       "namespace": "admin",
-      "description": "AG-11 agent waste and health summary.  Per agent: live budget-window writes and violations, eliminated no-op writes, dedupe-rejected duplicates, budget throttles, and quarantine state — plus a waste-ranked top list so the most wasteful agents are identifiable in one call, without ad hoc queries.",
+      "description": "AG-11 agent waste and health summary.  Per agent: live budget-window writes and violations, eliminated no-op writes, dedupe-rejected duplicates, budget throttles, and quarantine state \u2014 plus a waste-ranked top list so the most wasteful agents are identifiable in one call, without ad hoc queries.",
       "required_roles": [
         "admin",
         "super_admin"
@@ -8180,7 +8180,7 @@
     {
       "name": "admin.bulk_delete",
       "namespace": "admin",
-      "description": "Safe bulk deletion (AG-8).  Select nodes by label (plus optional property equality filter) or explicit node_ids.  dry_run=true (default) returns the count and a sample of IDs without deleting.  A real run first writes a SHA-256 metadata manifest under the engine's archives/ directory, then deletes in bounded batches with verification after each batch.  Legal holds and system/governance records are never deleted — they are skipped and reported.  ⚠ human_only — a human operator must perform real deletions.",
+      "description": "Safe bulk deletion (AG-8).  Select nodes by label (plus optional property equality filter) or explicit node_ids.  dry_run=true (default) returns the count and a sample of IDs without deleting.  A real run first writes a SHA-256 metadata manifest under the engine's archives/ directory, then deletes in bounded batches with verification after each batch.  Legal holds and system/governance records are never deleted \u2014 they are skipped and reported.  \u26a0 human_only \u2014 a human operator must perform real deletions.",
       "required_roles": [
         "admin",
         "super_admin"
@@ -8491,7 +8491,7 @@
     {
       "name": "aec.buildings_delete",
       "namespace": "aec",
-      "description": "Delete a stored BIM building and all its constituent elements.  ⚠ human_only — agents are blocked; a human operator must perform this action directly.",
+      "description": "Delete a stored BIM building and all its constituent elements.  \u26a0 human_only \u2014 agents are blocked; a human operator must perform this action directly.",
       "required_roles": [
         "admin",
         "super_admin"
@@ -9197,7 +9197,7 @@
     {
       "name": "aec.spectral_fiedler",
       "namespace": "aec",
-      "description": "Compute the Graph Laplacian algebraic connectivity (λ₂ Fiedler value and Fiedler vector) for structural robustness (Phase 8.7).",
+      "description": "Compute the Graph Laplacian algebraic connectivity (\u03bb\u2082 Fiedler value and Fiedler vector) for structural robustness (Phase 8.7).",
       "required_roles": [
         "admin",
         "contributor",
@@ -10042,7 +10042,7 @@
     {
       "name": "project.apply",
       "namespace": "project",
-      "description": "Apply a current project plan's supported schema and Journey definitions as a content-addressed project revision. Requires the exact plan hash and an idempotency key.",
+      "description": "Apply a current project plan's supported schema and Journey definitions as a content-addressed project revision. Requires the exact plan hash and an idempotency key. Approval-required plans also require an interactive human session and an approval_reference naming a completed approved Journey whose metadata.plan_hash and metadata.project_id match the plan.",
       "required_roles": [
         "admin",
         "super_admin"
@@ -11053,7 +11053,7 @@
     {
       "name": "transform.doe",
       "namespace": "transform",
-      "description": "Generate and optionally analyse a 2-level full-factorial design. Use to find significant factors and interactions with 2-7 factors. Returns run matrix, effects, coefficients, R², and centre points.",
+      "description": "Generate and optionally analyse a 2-level full-factorial design. Use to find significant factors and interactions with 2-7 factors. Returns run matrix, effects, coefficients, R\u00b2, and centre points.",
       "required_roles": [
         "admin",
         "contributor",
@@ -11279,7 +11279,7 @@
     {
       "name": "transform.msa",
       "namespace": "transform",
-      "description": "Run crossed average-and-range Gage R&R. Use before trusting capability or control-chart data. Input is parts × operators × replicates (2-10 each). Returns variance components, % study variation, % tolerance, ndc, and acceptability.",
+      "description": "Run crossed average-and-range Gage R&R. Use before trusting capability or control-chart data. Input is parts \u00d7 operators \u00d7 replicates (2-10 each). Returns variance components, % study variation, % tolerance, ndc, and acceptability.",
       "required_roles": [
         "admin",
         "contributor",
@@ -11475,7 +11475,7 @@
     {
       "name": "transform.multivariate_control",
       "namespace": "transform",
-      "description": "Run a Hotelling T² Phase II multivariate control chart. Use when several correlated variables must be monitored together. Returns the F-based UCL, per-observation T² values, signals, and top variable contributions.",
+      "description": "Run a Hotelling T\u00b2 Phase II multivariate control chart. Use when several correlated variables must be monitored together. Returns the F-based UCL, per-observation T\u00b2 values, signals, and top variable contributions.",
       "required_roles": [
         "admin",
         "contributor",

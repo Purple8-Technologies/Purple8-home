@@ -4,6 +4,18 @@ description: "What's new in Purple8 Hyper Graph and Purple8 DocIntel: bug fixes,
 date: "2026-12-15"
 ---
 
+## Hyper Graph v1.0.10 — 2026-12-17
+
+- **Correctness hardening across the MCP surface**: edge weights now survive
+  single and bulk writes; soft-deleted records are excluded from Cypher,
+  counts, traversal, and graph algorithms; `graph.explain_query` works with
+  security policies; PageRank and community detection honour label filters;
+  personalised PageRank, Moran's I, `quantum.optimize`, and `quantum.profile`
+  now return their documented results. Tenant-scoped paging and count methods
+  accept `include_deleted` consistently.
+- Hyper Graph continues to expose **222 MCP tools across 24 namespaces** on
+  `https://core.purple8.ai/mcp`.
+
 ## Hyper Graph v1.0.6 — 2026-12-16
 
 - **Transformation MCP namespace (`transform.*`)**: Added 24 Lean Six Sigma and
@@ -19,7 +31,7 @@ Every release shipped to the free developer tier is listed here. We follow [Sema
 
 ## MCP documentation refresh - 15 December 2026
 
-- **Current GitHub `main` MCP inventory**: Purple8 Hyper Graph / AI Engine is
+- **GitHub `main` MCP inventory at that time**: Purple8 Hyper Graph / AI Engine was
   `v1.0.6` with **222 MCP tools across 24 namespaces**. Purple8 DocIntel is
   `v0.12.7` with **13 MCP tools**. The hosted server table, registry manifest,
   discovery manifest, agent card, and generated tool manifest now use these
