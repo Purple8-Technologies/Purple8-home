@@ -19,7 +19,7 @@
     },
     {
       "id": "ops",
-      "name": "Operations & Governance (37 tools)",
+      "name": "Operations & Governance (39 tools)",
       "description": "Operational monitoring, SLA alerts, HITL approvals, Sentinel findings, guardrails, and audit/retention compliance.",
       "tool_count": 39
     },

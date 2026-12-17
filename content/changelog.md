@@ -1,7 +1,7 @@
 ---
 title: "Changelog"
 description: "What's new in Purple8 Hyper Graph and Purple8 DocIntel: bug fixes, new features, and improvements shipped to the developer tier."
-date: "2026-12-15"
+date: "2026-12-17"
 ---
 
 ## Hyper Graph v1.0.10 — 2026-12-17
