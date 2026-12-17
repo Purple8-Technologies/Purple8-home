@@ -2,7 +2,7 @@
 title: Self-Hosted AI, Explained for Legal and Risk Teams
 description: 'What does self-hosted AI mean for your data? A plain-English guide for legal and risk teams: what stays inside, what can leave, and what to ask.'
 date: '2026-12-17'
-author: Mithun
+author: Mithun - Team Purple8
 tags:
 - self-hosted-ai
 - data-privacy
