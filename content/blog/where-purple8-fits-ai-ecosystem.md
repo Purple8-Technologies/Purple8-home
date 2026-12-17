@@ -4,6 +4,7 @@ description: 'An AI model writes the answer. The AI application backend decides 
 
   '
 date: '2026-12-11'
+author: Mithun - Team Purple8
 tags:
 - ai-application-backend
 - ai-ecosystem
