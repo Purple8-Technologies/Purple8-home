@@ -2,6 +2,7 @@
 title: 'From Pilot to Production: Why AI Projects Stall'
 description: Most AI projects stall after the demo, in the backend layer nobody budgets for. Here is why, and how Purple8 brings that layer into one platform.
 date: '2026-12-11'
+author: Mithun - Team Purple8
 tags:
 - ai-application-backend
 - enterprise-ai
