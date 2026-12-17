@@ -4,6 +4,15 @@ description: "What's new in Purple8 Hyper Graph and Purple8 DocIntel: bug fixes,
 date: "2026-12-17"
 ---
 
+## Hyper Graph v1.0.11 — 2026-12-17
+
+- **Sharded and shared-tenant count correctness**: mirrored cross-shard edges
+  are counted once, and live tenant node counts/label listings use the
+  tenant-prefixed storage page API rather than scanning the whole shared
+  store.
+- Hyper Graph continues to expose **222 MCP tools across 24 namespaces** on
+  `https://core.purple8.ai/mcp`.
+
 ## Hyper Graph v1.0.10 — 2026-12-17
 
 - **Correctness hardening across the MCP surface**: edge weights now survive
