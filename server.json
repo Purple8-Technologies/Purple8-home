@@ -4,7 +4,7 @@
   "title": "Purple8 — AI-Native Application Backend",
   "description": "AI-native app backend with graph, vector search, tables, workflows, human approvals, and RAG.",
   "websiteUrl": "https://www.purple8.ai/products/hyper-graph/",
-  "version": "1.0.6",
+  "version": "1.0.8",
   "remotes": [
     {
       "type": "streamable-http",
