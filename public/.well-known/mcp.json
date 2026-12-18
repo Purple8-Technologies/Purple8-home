@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "name": "purple8-hyper-graph",
   "title": "Purple8 AI Engine — AI-Native Complete Backend",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "In-process multi-model AI execution engine: Unified LPG (openCypher) + RDF (N-Quads) + Hypergraph, HNSW Vector Search, Structured Table & Document Store, Hybrid GraphRAG, Stateful Journey Workflows with SLAs & HITL Gates, AEC/BIM Engineering, SOC & SuperGraph, Event Scheduler, Signed Webhooks, Quantum-Inspired QUBO Optimisation, Project Lifecycle, and Cryptographic Audit Governance exposed via 222 RBAC-governed MCP tools across 24 namespaces.",
   "provider": {
     "organization": "Purple8, Inc.",

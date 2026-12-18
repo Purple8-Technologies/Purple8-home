@@ -4,6 +4,19 @@ description: "What's new in Purple8 Hyper Graph and Purple8 DocIntel: bug fixes,
 date: "2026-12-17"
 ---
 
+## Hyper Graph v1.0.12 — 2026-12-18
+
+- **Linear-time count paths**: shared-tenant live node counts and label
+  listings now stream tenant-prefixed IDs once, and sharded edge counts stream
+  the de-duplicated edge iterator instead of materialising every edge and
+  property payload.
+- **UBI9 release artifact**: each release now publishes a native amd64/arm64
+  multi-arch UBI image to GHCR (`<version>-rhel`, `<version>-ubi`,
+  `<version>-ubi9`), smoke-tested under an arbitrary UID/GID 0 and signed with
+  an SPDX SBOM attestation.
+- Hyper Graph continues to expose **222 MCP tools across 24 namespaces** on
+  `https://core.purple8.ai/mcp`.
+
 ## Hyper Graph v1.0.11 — 2026-12-17
 
 - **Sharded and shared-tenant count correctness**: mirrored cross-shard edges

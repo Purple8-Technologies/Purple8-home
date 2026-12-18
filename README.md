@@ -8,7 +8,7 @@ build, so its MCP `tools/list` response is authoritative.
 
 | Server | Streamable HTTP endpoint | MCP tools | Source |
 |---|---|---|---|
-| **Purple8 Hyper Graph / AI Engine (v1.0.11)** | `https://core.purple8.ai/mcp` | 222 across 24 namespaces | [Server manifest](https://github.com/Purple8-Technologies/Purple8-home/blob/main/server.json) · [Discovery manifest](https://github.com/Purple8-Technologies/Purple8-home/blob/main/public/.well-known/mcp.json) |
+| **Purple8 Hyper Graph / AI Engine (v1.0.12)** | `https://core.purple8.ai/mcp` | 222 across 24 namespaces | [Server manifest](https://github.com/Purple8-Technologies/Purple8-home/blob/main/server.json) · [Discovery manifest](https://github.com/Purple8-Technologies/Purple8-home/blob/main/public/.well-known/mcp.json) |
 | **Purple8 DocIntel (v0.12.7)** | `https://docintel.purple8.ai/mcp` | 13 | [DocIntel changelog](https://github.com/Purple8-Technologies/Purple8-DocIntel/blob/main/CHANGELOG.md) · [Hosted service](https://github.com/Purple8-Technologies/Purple8-home/blob/main/README.md#unified-docintel-workspace) |
 
 Both also expose a legacy SSE endpoint at `/mcp/sse`. Hyper Graph accepts
