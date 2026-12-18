@@ -4,6 +4,15 @@ description: "What's new in Purple8 Hyper Graph and Purple8 DocIntel: bug fixes,
 date: "2026-12-17"
 ---
 
+## Hyper Graph v1.0.13 — 2026-12-18
+
+- **Cross-shard count correctness**: edge iteration now de-duplicates by actual
+  emission, so target-only mirror copies cannot suppress the source copy in
+  either shard direction. Sharded counts also preserve record-level deny
+  filtering for blocked edges and endpoint nodes.
+- Hyper Graph continues to expose **222 MCP tools across 24 namespaces** on
+  `https://core.purple8.ai/mcp`.
+
 ## Hyper Graph v1.0.12 — 2026-12-18
 
 - **Linear-time count paths**: shared-tenant live node counts and label
