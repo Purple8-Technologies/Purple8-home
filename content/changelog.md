@@ -4,6 +4,21 @@ description: "What's new in Purple8 Hyper Graph and Purple8 DocIntel: bug fixes,
 date: "2026-12-17"
 ---
 
+## Hyper Graph v1.0.14 — 2026-12-18
+
+- **Bounded sharded count memory**: native sharded edge counts now stream
+  paged source-node adjacency directly, avoiding all-edge ID retention; other
+  shard implementations use a disk-backed de-duplication fallback. Outgoing
+  adjacency resolves the owning shard directly for Journey/SLA history.
+- **Cross-shard correctness and authorization**: mirror copies no longer
+  suppress source edges, and counts preserve record-level deny filtering for
+  blocked edges and endpoint nodes.
+- **UBI9 release artifact**: native amd64/arm64 UBI images are published to
+  GHCR (`<version>-rhel`, `<version>-ubi`, `<version>-ubi9`) with smoke tests,
+  cosign signatures, and SBOM attestation.
+- Hyper Graph continues to expose **222 MCP tools across 24 namespaces** on
+  `https://core.purple8.ai/mcp`.
+
 ## Hyper Graph v1.0.13 — 2026-12-18
 
 - **Cross-shard count correctness**: edge iteration now de-duplicates by actual

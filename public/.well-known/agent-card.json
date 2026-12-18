@@ -12,7 +12,7 @@
     "organization": "Purple8 Inc.",
     "url": "https://www.purple8.ai"
   },
-  "version": "1.0.13",
+  "version": "1.0.14",
   "documentationUrl": "https://docs.graph.purple8.ai/guides/a2a",
   "capabilities": {
     "streaming": true,
