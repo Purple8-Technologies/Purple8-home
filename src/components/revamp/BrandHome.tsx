@@ -87,12 +87,12 @@ export default function BrandHome() {
             <section className="flex flex-col rounded-3xl border border-[var(--p8-border)] bg-[var(--p8-surface)] p-6">
               <h2 className="text-xl font-semibold">DocIntel</h2>
               <p className="mb-5 mt-2 flex-1 text-[var(--p8-muted)]">
-                Find the parties in a contract or extract tables from a PDF. Start with a sample file in the free sandbox.
+                Find the parties in a contract or extract tables from a PDF. Preview a sample below or sign in for a free extraction.
               </p>
               <DocIntelWorkspaceLink view="playground" className="rounded-full bg-[var(--p8-button)] px-4 py-3 text-center font-semibold text-white hover:opacity-90">
                 Try DocIntel
               </DocIntelWorkspaceLink>
-              <Link className="mt-4 text-center text-sm underline underline-offset-4" href="/products/docintel/entity-extraction/">See a worked example</Link>
+              <Link className="mt-4 text-center text-sm underline underline-offset-4" href="/products/docintel/entity-extraction/">Explore a sample PDF · No sign-in</Link>
             </section>
             <section className="flex flex-col rounded-3xl border border-[var(--p8-border)] bg-[var(--p8-surface)] p-6">
               <h2 className="text-xl font-semibold">Purple8 AI Engine</h2>

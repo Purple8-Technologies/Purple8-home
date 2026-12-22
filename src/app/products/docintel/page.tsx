@@ -1,3 +1,4 @@
+import DocIntelExample from "@/components/DocIntelExample";
 import type { Metadata } from "next";
 import BrandShell from "@/components/revamp/BrandShell";
 import DocIntelWorkspaceLink from "@/components/DocIntelWorkspaceLink";
@@ -69,29 +70,20 @@ export default function DocIntelPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* What is it? */}
-      <section className="mx-auto max-w-3xl px-4 pt-28 pb-24 text-center sm:px-6">
+      <section className="mx-auto max-w-5xl px-4 py-12 text-center sm:px-6">
         <p className="text-sm font-semibold uppercase tracking-widest text-[var(--p8-accent)]">Purple8 DocIntel</p>
-        <h1 className="mt-5 text-4xl font-bold tracking-tight sm:text-6xl">Any document. Structured knowledge.</h1>
-        <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-[var(--p8-muted)]">
-          Turns every document into the people, money, dates and relationships inside it, ready for your graph.
-        </p>
-        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          <DocIntelWorkspaceLink view="playground" className="rounded-full bg-[var(--p8-button)] px-7 py-3 text-sm font-semibold text-white hover:opacity-90">
-            Try DocIntel
-          </DocIntelWorkspaceLink>
-          <a href="/products/docintel/api/" className="rounded-full border border-[var(--p8-accent)] px-7 py-3 text-sm font-semibold text-[var(--p8-accent)] hover:bg-[var(--p8-hover)]">
-            Use the API
-          </a>
-          <a href="https://docs.docintel.purple8.ai" target="_blank" rel="noopener noreferrer" className="rounded-full border border-[var(--p8-border)] px-7 py-3 text-sm font-semibold hover:border-[var(--p8-accent)] hover:text-[var(--p8-accent)]">
-            DocIntel Docs ↗
-          </a>
-          <a href="#start" className="rounded-full border border-[var(--p8-border)] px-7 py-3 text-sm font-semibold hover:border-[var(--p8-accent)] hover:text-[var(--p8-accent)]">
-            All ways to start
-          </a>
+        <h1 className="mx-auto mt-4 max-w-4xl text-balance text-4xl font-bold tracking-tight sm:text-5xl">Extract entities and relationships from documents</h1>
+        <p className="mx-auto mt-5 max-w-2xl text-lg text-[var(--p8-muted)]">Find people, organisations, amounts and dates across {F.docFormats} formats. Review results in your browser or integrate the API into your application.</p>
+        <div className="mt-6 grid grid-cols-3 items-center gap-4 text-sm font-semibold sm:flex sm:justify-center sm:gap-6">
+          <DocIntelWorkspaceLink view="playground" className="col-span-3 rounded-full bg-[var(--p8-button)] px-6 py-3 text-white">Try DocIntel free</DocIntelWorkspaceLink>
+          <a href="/products/docintel/api/" className="underline">Use the API</a>
+          <a href="/pricing/#docintel" className="underline">Pricing</a>
+          <a href="https://docs.docintel.purple8.ai" className="underline">Docs</a>
         </div>
+        <DocIntelExample />
+        <a className="underline underline-offset-4" href="/products/docintel/entity-extraction/">How to check payment terms in a PDF contract →</a>
       </section>
 
-      <p className="px-4 pb-8 text-center"><a className="underline underline-offset-4" href="/products/docintel/entity-extraction/">See how to extract parties and payment terms from a PDF contract →</a></p>
       {/* How it works */}
       <div className="border-t border-[var(--p8-border)]">
         <DocIntelFlow />

@@ -169,3 +169,14 @@ test("exported homepage and product share cards reference the same valid PNG", a
   const { format, width, height } = await sharp(data).metadata();
   assert.deepEqual({ format, width, height }, { format: "png", width: 1200, height: 630 });
 });
+
+test("DocIntel entry pages offer the fictional PDF before sign-in", () => {
+  const pdf = readFileSync(new URL("out/samples/payment-agreement.pdf", root));
+  assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
+  for (const path of ["try/docintel", "products/docintel", "products/docintel/entity-extraction"]) {
+    const html = readFileSync(new URL(`out/${path}/index.html`, root), "utf8");
+    assert.match(html, /href="\/samples\/payment-agreement.pdf"/);
+    assert.match(html, /hand-labelled/);
+    assert.match(html, /view=playground/);
+  }
+});
