@@ -33,7 +33,9 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: Metadata
   { path: "/industries", priority: 0.8, changeFrequency: "monthly" },
   { path: "/benchmarks", priority: 0.8, changeFrequency: "weekly" },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
-  { path: "/blog/quantum-ai-classical-computing", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/try/docintel", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/architecture", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/products/docintel/entity-extraction", priority: 0.8, changeFrequency: "monthly" },
   { path: "/case-studies", priority: 0.7, changeFrequency: "weekly" },
   { path: "/quickstart", priority: 0.7, changeFrequency: "monthly" },
   { path: "/about", priority: 0.6, changeFrequency: "monthly" },
@@ -46,35 +48,38 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: Metadata
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
 
   const staticEntries = STATIC_ROUTES.map(({ path, priority, changeFrequency }) => ({
     url: path === "/" ? SITE_ORIGIN : `${SITE_ORIGIN}${path}`,
-    lastModified,
     changeFrequency,
     priority,
   }));
 
   const careerEntries = activeRoles.map((role) => ({
     url: `${SITE_ORIGIN}/careers/${role.slug}`,
-    lastModified,
     changeFrequency: "weekly" as const,
     priority: 0.5,
   }));
 
   const blogEntries = getAllMeta("blog").map((post) => ({
     url: `${SITE_ORIGIN}/blog/${post.slug}`,
-    lastModified: post.date ? new Date(post.date) : lastModified,
+    lastModified: post.date ? new Date(post.date) : undefined,
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
 
   const caseStudyEntries = getAllMeta("case-studies").map((study) => ({
     url: `${SITE_ORIGIN}/case-studies/${study.slug}`,
-    lastModified: study.date ? new Date(study.date) : lastModified,
+    lastModified: study.date ? new Date(study.date) : undefined,
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
 
-  return [...staticEntries, ...careerEntries, ...blogEntries, ...caseStudyEntries];
+  const entries = [...staticEntries, ...careerEntries, ...blogEntries, ...caseStudyEntries];
+  const unique = new Map<string, MetadataRoute.Sitemap[number]>();
+  for (const entry of entries) {
+    const url = entry.url.replace(/\/?$/, "/");
+    unique.set(url, { ...entry, url });
+  }
+  return [...unique.values()];
 }

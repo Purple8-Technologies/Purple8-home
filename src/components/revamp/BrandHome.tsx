@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import DocIntelWorkspaceLink from "@/components/DocIntelWorkspaceLink";
 import Purple8Logo from "@/components/Purple8Logo";
 import NvidiaInceptionBadge from "@/components/NvidiaInceptionBadge";
 import SiteHeader from "@/components/revamp/SiteHeader";
@@ -70,44 +71,43 @@ export default function BrandHome() {
       <style>{CSS}</style>
       <SiteHeader />
 
-      <main id="main-content" className="relative flex min-h-[calc(100vh-6rem)] flex-col items-center justify-center overflow-hidden px-4 pb-24 text-center">
+      <main id="main-content" className="relative flex min-h-[calc(100vh-6rem)] flex-col items-center justify-center overflow-hidden px-4 py-10 text-center">
         <PurpleWave />
 
         <div className="relative z-10 flex w-full flex-col items-center">
-          <Purple8Logo className="h-36 w-72 sm:h-56 sm:w-[28rem]" animated />
-          <h1 className="mt-2 text-5xl font-bold tracking-tight text-[var(--p8-fg)] sm:text-7xl">
-            Purple<span className="text-[var(--p8-accent)]">8</span>
+          <Purple8Logo className="h-24 w-48 sm:h-32 sm:w-64" animated />
+          <h1 className="mt-3 max-w-4xl text-balance text-4xl font-bold tracking-tight sm:text-6xl">
+            Turn documents into data your <span className="text-[var(--p8-accent)]">AI agents can use</span>
           </h1>
-
-          <p className="mt-8 flex flex-col gap-1 text-xl font-medium sm:flex-row sm:gap-4 sm:text-2xl">
-            <span className="p8-beat" style={{ animationDelay: "0.3s" }}>Less Complexity.</span>
-            <span className="p8-beat" style={{ animationDelay: "1.1s" }}>Infinite Possibility.</span>
-            <span className="p8-beat text-[var(--p8-accent)]" style={{ animationDelay: "1.9s" }}>Real Impact.</span>
+          <p className="mt-5 max-w-2xl text-pretty leading-relaxed text-[var(--p8-muted)] sm:text-lg">
+            Extract entities and relationships with DocIntel. Build applications that search
+            those connections with the Purple8 AI Engine. Use either product independently.
           </p>
-
-          <p className="mt-4 text-sm font-semibold tracking-wide text-[var(--p8-accent)] sm:text-base">
-            Built for AI, Operated by AI and Supervised by Humans.
-          </p>
-          <p className="mt-1.5 max-w-2xl text-xs tracking-wider text-[var(--p8-muted)] sm:text-sm">
-            Read · Remember · Reason · Answer · Run · Protect · Prove · One Engine built to solve complex problems.
-          </p>
-          <p className="mt-3 max-w-2xl text-xs leading-relaxed text-[var(--p8-muted)] sm:text-sm">
-            The complete AI-native application backend (220+ MCP tools across 24 namespaces) &amp; 70+ format document intelligence - available as <strong className="text-[var(--p8-fg)]">Purple8 Cloud (from $39/mo)</strong> for builders &amp; startups, or <strong className="text-[var(--p8-fg)]">Self-Hosted / Sovereign VPC &amp; Air-Gapped</strong> for enterprises.
-          </p>
-
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Link href="/try/docintel/" className="rounded-full bg-[var(--p8-button)] px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-purple-500/20 hover:opacity-90">
-              Try DocIntel
-            </Link>
-            <Link href="/try/graph/" className="rounded-full border border-[var(--p8-accent)] px-7 py-3 text-sm font-semibold text-[var(--p8-accent)] hover:bg-[var(--p8-hover)]">
-              Try AI Engine
-            </Link>
-            <Link href="/pricing/" className="rounded-full border border-[var(--p8-border)] px-7 py-3 text-sm font-semibold text-[var(--p8-fg)] hover:border-[var(--p8-accent)] hover:text-[var(--p8-accent)]">
-              Cloud SaaS &amp; Pricing
-            </Link>
+          <div className="mt-8 grid w-full max-w-3xl gap-4 text-left sm:grid-cols-2">
+            <section className="flex flex-col rounded-3xl border border-[var(--p8-border)] bg-[var(--p8-surface)] p-6">
+              <h2 className="text-xl font-semibold">DocIntel</h2>
+              <p className="mb-5 mt-2 flex-1 text-[var(--p8-muted)]">
+                Find the parties in a contract or extract tables from a PDF. Start with a sample file in the free sandbox.
+              </p>
+              <DocIntelWorkspaceLink view="playground" className="rounded-full bg-[var(--p8-button)] px-4 py-3 text-center font-semibold text-white hover:opacity-90">
+                Try DocIntel
+              </DocIntelWorkspaceLink>
+              <Link className="mt-4 text-center text-sm underline underline-offset-4" href="/products/docintel/entity-extraction/">See a worked example</Link>
+            </section>
+            <section className="flex flex-col rounded-3xl border border-[var(--p8-border)] bg-[var(--p8-surface)] p-6">
+              <h2 className="text-xl font-semibold">Purple8 AI Engine</h2>
+              <p className="mb-5 mt-2 flex-1 text-[var(--p8-muted)]">
+                Give agents memory and search across documents, vectors and graphs in one process. Run in the cloud or on your own infrastructure.
+              </p>
+              <Link href="/try/graph/" className="rounded-full border border-[var(--p8-accent)] px-4 py-3 text-center font-semibold text-[var(--p8-accent)] hover:bg-[var(--p8-hover)]">
+                Try AI Engine
+              </Link>
+              <Link className="mt-4 text-center text-sm underline underline-offset-4" href="/quickstart/">Open the developer quickstart</Link>
+            </section>
           </div>
+          <Link href="/pricing/" className="mt-6 text-sm font-semibold hover:underline">Compare plans and pricing →</Link>
 
-          <div className="mt-12 flex flex-col items-center gap-3">
+          <div className="mt-8 flex flex-col items-center gap-3">
             <div className="flex flex-wrap items-center justify-center gap-4">
               <NvidiaInceptionBadge className="h-12" variant="auto" />
             </div>
@@ -138,9 +138,7 @@ html[data-p8-theme="night"] .p8-shell {
 }
 .p8-wave { animation: p8-drift linear infinite; }
 @keyframes p8-drift { from { transform: translateX(0); } to { transform: translateX(-1200px); } }
-.p8-beat { opacity: 0; animation: p8-fade 0.9s ease-out forwards; }
-@keyframes p8-fade { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform:none; } }
 @media (prefers-reduced-motion: reduce) {
-  .p8-wave, .p8-beat { animation: none !important; opacity: 1; }
+  .p8-wave { animation: none !important; opacity: 1; }
 }
 `;
