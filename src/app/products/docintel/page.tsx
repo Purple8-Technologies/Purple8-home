@@ -91,6 +91,7 @@ export default function DocIntelPage() {
         </div>
       </section>
 
+      <p className="px-4 pb-8 text-center"><a className="underline underline-offset-4" href="/products/docintel/entity-extraction/">See how to extract parties and payment terms from a PDF contract →</a></p>
       {/* How it works */}
       <div className="border-t border-[var(--p8-border)]">
         <DocIntelFlow />

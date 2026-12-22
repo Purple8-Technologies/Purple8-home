@@ -1,4 +1,8 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Purple8 AI Engine and DocIntel
+
+[Try DocIntel](https://www.purple8.ai/try/docintel/?utm_source=github&utm_medium=referral&utm_campaign=readme) to extract entities and relationships from documents. [Follow the AI Engine quickstart](https://www.purple8.ai/quickstart/?utm_source=github&utm_medium=referral&utm_campaign=readme) to build applications with graph, vector and full-text search in one process.
+
+This repository contains the Purple8 marketing website. For agent integrations, start with the hosted MCP endpoints below.
 
 ## Hosted MCP servers
 

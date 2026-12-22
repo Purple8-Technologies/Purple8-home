@@ -1,3 +1,4 @@
+import Campaign from "@/components/Campaign";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
@@ -27,7 +28,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: "Purple8 - AI-Native Infrastructure",
+    default: "Purple8 AI Engine and DocIntel | Document extraction and search",
     template: "%s | Purple8",
   },
   description:
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true },
   },
   openGraph: {
-    title: "Purple8 - AI-Native Infrastructure",
+    title: "Purple8 AI Engine and DocIntel | Document extraction and search",
     description:
       "Unified graph + vector + document engine with Journey Engine, native MCP tools, and 70-format document intelligence. Built AI-native from the ground up.",
     url: "https://www.purple8.ai",
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Purple8 - AI-Native Infrastructure",
+    title: "Purple8 AI Engine and DocIntel | Document extraction and search",
     description:
       "Unified graph + vector + document engine with Journey Engine, native MCP tools, and 70-format document intelligence.",
     creator: "@purple8ai",
@@ -154,6 +155,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col overflow-x-hidden">
+        <Campaign />
         <ParticleNetworkLoader />
         <div className="relative z-10 flex min-h-full w-full max-w-full flex-col overflow-x-hidden">{children}</div>
       </body>
